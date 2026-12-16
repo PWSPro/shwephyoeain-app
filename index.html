@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0b0d12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Shwe Phyo Eain — Ultimate POS</title>
+    <title>Shwe Phyo Eain — Ultimate POS v2.0</title>
     <script>
         // Dynamic PWA Manifest with Custom Shwe Phyo Eain Gold Logo
         (function() {
@@ -68,8 +68,9 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 92px;
+            padding-bottom: 88px;
             overflow-x: hidden;
+            touch-action: manipulation;
         }
 
         body.privacy-mode .sensitive {
@@ -77,7 +78,7 @@
             user-select: none;
         }
 
-        /* ==================== LUXURY LOADING SCREEN ==================== */
+        /* ==================== FAST SPLASH SCREEN ==================== */
         #splashScreen {
             position: fixed;
             inset: 0;
@@ -88,7 +89,7 @@
             align-items: center;
             justify-content: center;
             padding: 24px;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
         }
 
         #splashScreen.hide {
@@ -98,26 +99,20 @@
         }
 
         .splash-emblem {
-            width: 110px;
-            height: 110px;
-            border-radius: 28px;
+            width: 96px;
+            height: 96px;
+            border-radius: 26px;
             background: linear-gradient(145deg, #191e2b, #0e1118);
             border: 1.5px solid rgba(212, 175, 55, 0.55);
-            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.24);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 18px;
-            animation: pulseGold 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseGold {
-            0%, 100% { transform: scale(1); box-shadow: 0 12px 35px rgba(212, 175, 55, 0.2); }
-            50% { transform: scale(1.04); box-shadow: 0 16px 48px rgba(212, 175, 55, 0.38); }
+            margin-bottom: 14px;
         }
 
         .splash-title {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 900;
             letter-spacing: 2px;
             color: var(--gold-light);
@@ -125,33 +120,47 @@
 
         .splash-sub {
             font-size: 11px;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             color: var(--text-muted);
             margin-top: 4px;
-            margin-bottom: 24px;
             text-transform: uppercase;
         }
 
-        .splash-bar-wrap {
-            width: 210px;
-            height: 4px;
-            background: #1e2433;
-            border-radius: 99px;
-            overflow: hidden;
-            margin-bottom: 10px;
+        /* ==================== TOAST NOTIFICATION ==================== */
+        #toastContainer {
+            position: fixed;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9500;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: calc(100% - 28px);
+            max-width: 420px;
+            pointer-events: none;
         }
 
-        .splash-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--gold), var(--gold-light));
-            border-radius: 99px;
-            transition: width 0.25s ease;
+        .toast {
+            background: rgba(20, 24, 34, 0.96);
+            border: 1px solid var(--gold);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            animation: toastIn 0.18s ease;
         }
 
-        .splash-status {
-            font-size: 11px;
-            color: var(--gold);
+        .toast.ok { border-color: var(--success); color: #a7f3d0; }
+        .toast.warn { border-color: var(--warning); color: #fde68a; }
+        .toast.err { border-color: var(--danger); color: #fecaca; }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ==================== PIN LOCK OVERLAY ==================== */
@@ -167,9 +176,7 @@
             padding: 20px;
         }
 
-        #pinLockScreen.show {
-            display: flex;
-        }
+        #pinLockScreen.show { display: flex; }
 
         .pin-dots {
             display: flex;
@@ -183,7 +190,7 @@
             border-radius: 50%;
             border: 2px solid var(--gold);
             background: transparent;
-            transition: 0.15s;
+            transition: 0.12s;
         }
 
         .pin-dot.filled {
@@ -208,24 +215,21 @@
             cursor: pointer;
         }
 
-        .pin-key:active {
-            background: var(--gold);
-            color: #000;
-        }
+        .pin-key:active { background: var(--gold); color: #000; }
 
         /* ==================== HEADER ==================== */
         header {
-            background: rgba(20, 24, 34, 0.95);
+            background: rgba(20, 24, 34, 0.96);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
-            padding: 10px 14px;
+            padding: 9px 12px;
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
         .header-inner {
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -239,8 +243,8 @@
         }
 
         .header-logo {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
             background: var(--gold-soft);
             border: 1px solid rgba(212, 175, 55, 0.45);
@@ -251,22 +255,19 @@
         }
 
         .brand-name {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 900;
             color: var(--gold-light);
             letter-spacing: 0.5px;
         }
 
         .brand-tag {
-            font-size: 10px;
+            font-size: 9.5px;
             color: var(--text-muted);
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
         }
 
-        .hdr-tools {
-            display: flex;
-            gap: 5px;
-        }
+        .hdr-tools { display: flex; gap: 5px; }
 
         .icon-btn {
             background: var(--bg-elevated);
@@ -279,14 +280,12 @@
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
-        .icon-btn:active {
-            transform: scale(0.94);
-        }
+        .icon-btn:active { transform: scale(0.93); }
 
         #langBtn {
             border-color: rgba(212, 175, 55, 0.6);
@@ -296,46 +295,41 @@
 
         /* ==================== LAYOUT & CARDS ==================== */
         .container {
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
-            padding: 12px;
+            padding: 11px;
         }
 
-        .page {
-            display: none;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .page.active {
-            display: block;
-        }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.14s ease; }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 13px;
+            margin-bottom: 11px;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
         }
 
         .card-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 11px;
-            padding-bottom: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 7px;
             border-bottom: 1px solid var(--border);
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .card-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             color: var(--gold-light);
             display: flex;
@@ -347,46 +341,37 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 9px 12px;
+            padding: 8px 11px;
             border-radius: 12px;
             background: var(--gold-soft);
             border: 1px solid rgba(212, 175, 55, 0.35);
-            margin-bottom: 12px;
-            font-size: 12px;
+            margin-bottom: 10px;
+            font-size: 11.5px;
+            gap: 8px;
         }
 
         /* Inputs & Buttons */
         input, select {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 11px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: 10px;
             color: var(--text-main);
             font-size: 13px;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
             outline: none;
         }
 
-        input:focus, select:focus {
-            border-color: var(--gold);
-        }
+        input:focus, select:focus { border-color: var(--gold); }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
         .btn {
             width: 100%;
-            padding: 12px;
+            padding: 11px;
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
             color: #090b10;
             border: none;
@@ -394,36 +379,20 @@
             font-size: 13px;
             font-weight: 900;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
         }
 
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-        }
-
-        .btn-warn {
-            background: rgba(245, 158, 11, 0.16);
-            border: 1px solid var(--warning);
-            color: var(--warning);
-        }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid var(--danger);
-            color: var(--danger);
-        }
+        .btn:active { transform: scale(0.97); }
+        .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold-light); }
+        .btn-warn { background: rgba(245, 158, 11, 0.16); border: 1px solid var(--warning); color: var(--warning); }
+        .btn-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger); color: var(--danger); }
+        .btn-sm { padding: 7px 10px; font-size: 11.5px; border-radius: 8px; }
 
         .pill-btn {
-            padding: 5px 10px;
+            padding: 5px 9px;
             font-size: 11px;
             font-weight: 800;
             border-radius: 8px;
@@ -433,53 +402,52 @@
             cursor: pointer;
             white-space: nowrap;
         }
+        .pill-btn:active { transform: scale(0.95); }
 
         /* Cart & Product Cards */
         .cart-area {
             background: var(--bg-main);
             border: 1px dashed rgba(212, 175, 55, 0.45);
             border-radius: 12px;
-            padding: 10px;
-            margin-bottom: 11px;
-            min-height: 70px;
+            padding: 9px;
+            margin-bottom: 10px;
+            min-height: 62px;
+            max-height: 240px;
+            overflow-y: auto;
         }
 
         .cart-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 7px 0;
+            padding: 6px 0;
             border-bottom: 1px solid var(--border);
+            gap: 8px;
         }
+        .cart-row:last-child { border-bottom: none; }
 
-        .cart-row:last-child {
-            border-bottom: none;
-        }
-
-        .qty-box {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .qty-box { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
         .qty-btn {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             border: 1px solid var(--gold);
             background: var(--bg-card);
             color: var(--gold-light);
             font-weight: 900;
+            font-size: 15px;
             cursor: pointer;
         }
+        .qty-btn:active { background: var(--gold); color: #000; }
 
         .qty-num {
-            min-width: 26px;
+            min-width: 28px;
             text-align: center;
             font-weight: 900;
             font-size: 13px;
-            padding: 3px 5px;
-            border-radius: 6px;
+            padding: 4px 6px;
+            border-radius: 7px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             cursor: pointer;
@@ -489,13 +457,44 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 11px 12px;
+            padding: 10px 11px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-left: 3px solid var(--gold);
             border-radius: 11px;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             gap: 8px;
+            transition: border-color 0.12s, background 0.12s;
+        }
+
+        .pos-card {
+            cursor: pointer;
+            user-select: none;
+        }
+        .pos-card:active {
+            transform: scale(0.985);
+            background: #232b3d;
+        }
+        .pos-card.in-cart {
+            border-color: rgba(212, 175, 55, 0.7);
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .pos-card.out-stock {
+            opacity: 0.65;
+            border-left-color: var(--danger);
+        }
+
+        .cart-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gold);
+            color: #000;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 99px;
+            margin-left: 6px;
         }
 
         .badge {
@@ -513,20 +512,23 @@
             background: rgba(239, 68, 68, 0.12);
         }
 
+        .badge-warn {
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.5);
+            background: rgba(245, 158, 11, 0.12);
+        }
+
         .chips {
             display: flex;
             gap: 6px;
             overflow-x: auto;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
             scrollbar-width: none;
         }
-
-        .chips::-webkit-scrollbar {
-            display: none;
-        }
+        .chips::-webkit-scrollbar { display: none; }
 
         .chip {
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 700;
@@ -536,20 +538,37 @@
             white-space: nowrap;
             cursor: pointer;
         }
+        .chip.active { background: var(--gold); color: #000; border-color: var(--gold); }
 
-        .chip.active {
-            background: var(--gold);
-            color: #000;
-            border-color: var(--gold);
+        .held-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-bottom: 9px;
+            scrollbar-width: none;
+        }
+        .held-bar::-webkit-scrollbar { display: none; }
+
+        .progress-track {
+            height: 5px;
+            background: var(--bg-main);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            border-radius: 99px;
         }
 
-        /* Bottom Navigation (5 Tabs) */
+        /* Bottom Navigation */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(20, 24, 34, 0.97);
+            background: rgba(20, 24, 34, 0.98);
             backdrop-filter: blur(10px);
             border-top: 1px solid var(--border);
             display: flex;
@@ -567,58 +586,65 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
             flex: 1;
             cursor: pointer;
+            position: relative;
         }
+        .nav-btn.active { color: var(--gold-light); }
 
-        .nav-btn.active {
-            color: var(--gold-light);
+        .nav-dot {
+            position: absolute;
+            top: 0;
+            right: calc(50% - 16px);
+            min-width: 15px;
+            height: 15px;
+            padding: 0 4px;
+            border-radius: 99px;
+            background: var(--danger);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
         }
 
         /* Modals */
         .modal-bg {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.84);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 14px;
             z-index: 500;
         }
-
-        .modal-bg.open {
-            display: flex;
-        }
+        .modal-bg.open { display: flex; }
 
         .modal-box {
             background: var(--bg-card);
             border: 1px solid var(--gold);
             border-radius: 18px;
-            padding: 18px;
+            padding: 16px;
             width: 100%;
-            max-width: 410px;
+            max-width: 420px;
             max-height: 90vh;
             overflow-y: auto;
         }
 
         .scanner-frame {
             width: 100%;
-            height: 210px;
+            height: 200px;
             background: #000;
             border-radius: 12px;
             overflow: hidden;
             position: relative;
             border: 2px solid var(--gold);
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
-
-        .scanner-frame video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .scanner-frame video { width: 100%; height: 100%; object-fit: cover; }
 
         .scan-laser {
             position: absolute;
@@ -633,7 +659,7 @@
         .calc-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 7px;
         }
 
         .c-key {
@@ -642,18 +668,40 @@
             border: 1px solid var(--border);
             background: var(--bg-elevated);
             color: var(--text-main);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 800;
             cursor: pointer;
+        }
+        .c-key:active { transform: scale(0.95); }
+
+        /* Thermal / Browser Print Styles */
+        #printReceiptArea { display: none; }
+        @media print {
+            body * { visibility: hidden !important; }
+            #printReceiptArea, #printReceiptArea * { visibility: visible !important; }
+            #printReceiptArea {
+                display: block !important;
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #fff;
+                color: #000;
+                padding: 12px;
+                font-family: monospace;
+                font-size: 13px;
+                white-space: pre-wrap;
+                line-height: 1.5;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==================== 1. LUXURY LOADING SCREEN ==================== -->
+    <!-- FAST SPLASH -->
     <div id="splashScreen">
         <div class="splash-emblem">
-            <svg width="66" height="66" viewBox="0 0 120 120" fill="none">
+            <svg width="58" height="58" viewBox="0 0 120 120" fill="none">
                 <path d="M22 52 L60 20 L98 52" stroke="#d4af37" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M35 41 V26 H46 V32" stroke="#d4af37" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M88 22 L91 30 L99 33 L91 36 L88 44 L85 36 L77 33 L85 30 Z" fill="#f3d266"/>
@@ -664,17 +712,19 @@
             </svg>
         </div>
         <div class="splash-title">SHWE PHYO EAIN</div>
-        <div class="splash-sub">Ultimate Mini Mart POS</div>
-        <div class="splash-bar-wrap">
-            <div class="splash-bar-fill" id="splashBar"></div>
-        </div>
-        <div class="splash-status" id="splashStatus">Initializing Store System...</div>
+        <div class="splash-sub">Ultimate Mini Mart POS v2.0</div>
     </div>
 
-    <!-- ==================== 2. PIN LOCK SCREEN ==================== -->
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer"></div>
+
+    <!-- PRINT AREA -->
+    <div id="printReceiptArea"></div>
+
+    <!-- PIN LOCK SCREEN -->
     <div id="pinLockScreen">
-        <div class="splash-emblem" style="width: 74px; height: 74px; border-radius: 20px; margin-bottom: 12px;">
-            <svg width="44" height="44" viewBox="0 0 120 120" fill="none">
+        <div class="splash-emblem" style="width: 72px; height: 72px; border-radius: 20px; margin-bottom: 12px;">
+            <svg width="42" height="42" viewBox="0 0 120 120" fill="none">
                 <path d="M22 52 L60 20 L98 52" stroke="#d4af37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M34 58 H86 L79 86 H41 Z" stroke="#f8fafc" stroke-width="6" stroke-linejoin="round"/>
                 <path d="M43 79 C52 63, 71 60, 80 66 C74 79, 57 83, 43 79 Z" fill="#d4af37"/>
@@ -706,12 +756,12 @@
         </div>
     </div>
 
-    <!-- ==================== 3. TOP HEADER ==================== -->
+    <!-- HEADER -->
     <header>
         <div class="header-inner">
             <div class="brand-wrap">
                 <div class="header-logo">
-                    <svg width="22" height="22" viewBox="0 0 120 120" fill="none">
+                    <svg width="21" height="21" viewBox="0 0 120 120" fill="none">
                         <path d="M22 52 L60 20 L98 52" stroke="#d4af37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M34 58 H86 L79 86 H41 Z" stroke="#f8fafc" stroke-width="6.5" stroke-linejoin="round"/>
                         <path d="M43 79 C52 63, 71 60, 80 66 C74 79, 57 83, 43 79 Z" fill="#d4af37"/>
@@ -719,7 +769,7 @@
                 </div>
                 <div>
                     <div class="brand-name">SHWE PHYO EAIN</div>
-                    <div class="brand-tag" data-i18n="brandSub">ULTIMATE MINI MART</div>
+                    <div class="brand-tag" data-i18n="brandSub">ULTIMATE MINI MART v2.0</div>
                 </div>
             </div>
 
@@ -737,51 +787,55 @@
 
         <!-- ==================== PAGE 1: POS BILLING ==================== -->
         <section id="page-pos" class="page active">
-            <!-- Cloud Sync Status Banner -->
             <div class="cloud-bar">
                 <span id="cloudStatusText" style="color: var(--gold-light); font-weight: 700;">☁️ Local Mode</span>
                 <button class="pill-btn" onclick="downloadFromCloud(false)" data-i18n="syncNowBtn">🔄 Sync Now</button>
             </div>
 
+            <!-- Held Bills Bar -->
+            <div class="held-bar" id="heldBillsBar" style="display: none;"></div>
+
             <!-- Current Bill Card -->
             <div class="card">
                 <div class="card-head">
-                    <span class="card-title">🛒 <span data-i18n="currentBill">အရောင်းဘောင်ချာ</span></span>
-                    <div style="display: flex; gap: 6px;">
+                    <span class="card-title">🛒 <span data-i18n="currentBill">အရောင်းဘောင်ချာ</span> <span id="cartItemCount" class="badge" style="color: var(--gold-light);">0</span></span>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="pill-btn" onclick="holdCurrentBill()" title="Park Bill">⏸️ <span data-i18n="holdBtn">ခဏသိမ်း</span></button>
                         <button class="pill-btn" onclick="openScanner('pos')">📷 <span data-i18n="scanBtn">Scan</span></button>
-                        <button class="pill-btn" style="color: var(--danger); border-color: var(--danger);" onclick="clearCart()" data-i18n="clearBtn">Clear</button>
+                        <button class="pill-btn" style="color: var(--danger); border-color: var(--danger);" onclick="clearCart()" data-i18n="clearBtn">ရှင်းမည်</button>
                     </div>
                 </div>
 
                 <div class="cart-area" id="cartContainer"></div>
 
-                <!-- Discount & Customer Paid -->
+                <!-- Discount & Paid -->
                 <div class="grid-2">
                     <div>
                         <label style="font-size: 11px; color: var(--text-muted);" data-i18n="discountLbl">လျှော့ဈေး (Discount Ks)</label>
-                        <input type="number" id="cartDiscount" placeholder="0" oninput="renderCart()">
+                        <input type="number" min="0" id="cartDiscount" placeholder="0" oninput="renderCartTotalsOnly()">
                     </div>
                     <div>
                         <label style="font-size: 11px; color: var(--text-muted);" data-i18n="paidLbl">ဝယ်သူပေးငွေ (Paid Ks)</label>
-                        <input type="number" id="customerPaid" placeholder="0" oninput="renderCart()">
+                        <input type="number" min="0" id="customerPaid" placeholder="0" oninput="renderCartTotalsOnly()">
                     </div>
                 </div>
 
-                <div style="display: flex; gap: 5px; margin-bottom: 10px; overflow-x: auto;">
+                <div class="chips" style="margin-bottom: 9px;">
                     <button class="chip" onclick="setQuickPaid('exact')" data-i18n="exactBtn">အတိအကျ</button>
+                    <button class="chip" onclick="setQuickPaid(1000)">1,000</button>
                     <button class="chip" onclick="setQuickPaid(5000)">5,000</button>
                     <button class="chip" onclick="setQuickPaid(10000)">10,000</button>
                     <button class="chip" onclick="setQuickPaid(20000)">20,000</button>
                     <button class="chip" onclick="setQuickPaid(50000)">50,000</button>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 13px;">
                     <span style="color: var(--text-muted);" data-i18n="grandTotal">ကျသင့်ငွေ စုစုပေါင်း:</span>
                     <span style="font-size: 21px; font-weight: 900; color: var(--gold-light);" id="cartTotal">0 Ks</span>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px;">
-                    <span style="color: var(--text-muted);" data-i18n="changeDue">ပြန်အမ်းငွေ (Change):</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-size: 13px;">
+                    <span style="color: var(--text-muted);" id="changeLabel" data-i18n="changeDue">ပြန်အမ်းငွေ (Change):</span>
                     <span style="font-size: 16px; font-weight: 800; color: var(--success);" id="changeDueDisplay">0 Ks</span>
                 </div>
 
@@ -794,8 +848,8 @@
             <!-- Product Search & Selection -->
             <div class="card">
                 <div style="display: flex; gap: 7px; margin-bottom: 9px;">
-                    <input type="text" id="searchInput" style="margin-bottom: 0;" data-i18n-ph="searchPosPh" placeholder="🔍 ပစ္စည်းအမည် / Barcode ရှာရန်..." oninput="renderProducts()">
-                    <button class="btn" style="width: auto; padding: 0 14px;" onclick="openScanner('pos')">📷</button>
+                    <input type="text" id="searchInput" style="margin-bottom: 0;" data-i18n-ph="searchPosPh" placeholder="🔍 ပစ္စည်းအမည် / Barcode ရှာရန် (Enter = ထည့်မည်)..." oninput="debouncedRenderProducts()" onkeydown="handlePosSearchKey(event)">
+                    <button class="btn" style="width: auto; padding: 0 13px;" onclick="openScanner('pos')" title="Barcode Scan">📷</button>
                 </div>
 
                 <div class="chips" id="posCatChips">
@@ -811,7 +865,6 @@
 
         <!-- ==================== PAGE 2: INVENTORY & RESTOCK ==================== -->
         <section id="page-inv" class="page">
-            <!-- Low Stock Alert Banner -->
             <div class="card" style="border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(145deg, rgba(239,68,68,0.12), var(--bg-card));">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                     <div>
@@ -828,23 +881,23 @@
             <div class="card">
                 <div class="card-head">
                     <span class="card-title" id="invFormTitle">➕ <span data-i18n="addProdTitle">ကုန်ပစ္စည်း အသစ်ထည့်ရန်</span></span>
-                    <button class="pill-btn" id="cancelEditBtn" style="display: none;" onclick="resetInvForm()" data-i18n="cancelEditBtn">Cancel Edit</button>
+                    <button class="pill-btn" id="cancelEditBtn" style="display: none;" onclick="resetInvForm()" data-i18n="cancelEditBtn">မပြင်တော့ပါ</button>
                 </div>
 
                 <input type="text" id="pName" data-i18n-ph="pNamePh" placeholder="ပစ္စည်းအမည် (ဥပမာ - ဆန် ၁ ပြည်)">
 
-                <div style="display: flex; gap: 7px; margin-bottom: 9px;">
+                <div style="display: flex; gap: 7px; margin-bottom: 8px;">
                     <input type="text" id="pBarcode" style="margin-bottom: 0;" data-i18n-ph="pBarcodePh" placeholder="Barcode နံပါတ် (Optional)">
-                    <button class="btn btn-outline" style="width: auto; padding: 0 14px;" onclick="openScanner('inv')">📷 Scan</button>
+                    <button class="btn btn-outline" style="width: auto; padding: 0 13px;" onclick="openScanner('inv')">📷 Scan</button>
                 </div>
 
                 <div class="grid-2">
-                    <input type="number" id="pCost" data-i18n-ph="pCostPh" placeholder="အရင်းဈေး (Cost Ks)">
-                    <input type="number" id="pPrice" data-i18n-ph="pPricePh" placeholder="ရောင်းဈေး (Price Ks)">
+                    <input type="number" min="0" id="pCost" data-i18n-ph="pCostPh" placeholder="အရင်းဈေး (Cost Ks)">
+                    <input type="number" min="0" id="pPrice" data-i18n-ph="pPricePh" placeholder="ရောင်းဈေး (Price Ks)">
                 </div>
 
                 <div class="grid-2">
-                    <input type="number" id="pStock" data-i18n-ph="pStockPh" placeholder="လက်ကျန်အရေအတွက် (Stock)">
+                    <input type="number" min="0" id="pStock" data-i18n-ph="pStockPh" placeholder="လက်ကျန်အရေအတွက် (Stock)">
                     <select id="pCat">
                         <option value="ကုန်ခြောက်" data-i18n="catGrocery">ကုန်ခြောက်</option>
                         <option value="အချိုရည်/မုန့်" data-i18n="catSnack">အချိုရည်/မုန့်</option>
@@ -860,26 +913,26 @@
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">📦 <span data-i18n="invListTitle">ကုန်ပစ္စည်းစာရင်း</span> (<span id="invCount">0</span>)</span>
-                    <select id="invFilterMode" style="width: 122px; margin: 0; padding: 5px 8px; font-size: 11px;" onchange="renderInventory()">
+                    <select id="invFilterMode" style="width: 132px; margin: 0; padding: 5px 8px; font-size: 11px;" onchange="resetPaginationAndRender('inv')">
                         <option value="ALL" data-i18n="filterAllItems">အားလုံးပြမည်</option>
                         <option value="LOW" data-i18n="filterLowItems">ပြတ်လပ်ခါနီး (≤5)</option>
+                        <option value="OUT" data-i18n="filterOutItems">ပြတ်လပ်ပြီး (0)</option>
                     </select>
                 </div>
-                <input type="text" id="invSearch" data-i18n-ph="searchInvPh" placeholder="🔍 ပစ္စည်းအမည် သို့မဟုတ် Barcode ရှာရန်..." oninput="renderInventory()">
+                <input type="text" id="invSearch" data-i18n-ph="searchInvPh" placeholder="🔍 ပစ္စည်းအမည် သို့မဟုတ် Barcode ရှာရန်..." oninput="debouncedRenderInventory()">
                 <div id="invList"></div>
             </div>
         </section>
 
         <!-- ==================== PAGE 3: CUSTOMER CREDIT BOOK ==================== -->
         <section id="page-credit" class="page">
-            <!-- Total Credit Receivable -->
             <div class="card" style="border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(145deg, rgba(245,158,11,0.14), var(--bg-card));">
                 <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px;" data-i18n="totalCreditTitle">စုစုပေါင်း ရရန်ရှိ အကြွေးငွေ</div>
-                <div style="font-size: 28px; font-weight: 900; color: var(--warning); margin: 4px 0 8px;" id="totalCreditDue">0 Ks</div>
+                <div style="font-size: 27px; font-weight: 900; color: var(--warning); margin: 4px 0 6px;" id="totalCreditDue">0 Ks</div>
                 <div style="font-size: 12px; color: var(--text-muted);"><span data-i18n="creditCustSub">အကြွေးကျန် ဖောက်သည်:</span> <strong id="creditCustomerCount" style="color: var(--text-main);">0</strong></div>
             </div>
 
-            <!-- Manual Add Credit Entry -->
+            <!-- Manual Add Credit -->
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">✍️ <span data-i18n="addCreditTitle">အကြွေးစာရင်း အသစ်မှတ်ရန်</span></span>
@@ -889,7 +942,7 @@
                     <input type="tel" id="cPhone" data-i18n-ph="cPhonePh" placeholder="ဖုန်းနံပါတ် (Optional)">
                 </div>
                 <div class="grid-2">
-                    <input type="number" id="cAmount" data-i18n-ph="cAmtPh" placeholder="အကြွေးပမာဏ (Ks)">
+                    <input type="number" min="0" id="cAmount" data-i18n-ph="cAmtPh" placeholder="အကြွေးပမာဏ (Ks)">
                     <input type="text" id="cNote" data-i18n-ph="cNotePh" placeholder="ယူသွားသည့်ပစ္စည်း / မှတ်ချက်">
                 </div>
                 <button class="btn btn-warn" onclick="addManualCredit()">📒 <span data-i18n="saveCreditBtn">အကြွေးစာရင်း သွင်းမည်</span></button>
@@ -899,15 +952,19 @@
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">📋 <span data-i18n="creditListTitle">အကြွေးစာရင်း မှတ်တမ်းများ</span></span>
+                    <select id="creditFilterMode" style="width: 122px; margin: 0; padding: 5px 8px; font-size: 11px;" onchange="renderCredits()">
+                        <option value="UNPAID" data-i18n="creditUnpaid">အကြွေးကျန်သာ</option>
+                        <option value="ALL" data-i18n="filterAllItems">အားလုံးပြမည်</option>
+                    </select>
                 </div>
-                <input type="text" id="creditSearch" data-i18n-ph="searchCreditPh" placeholder="🔍 ဖောက်သည်အမည် ရှာရန်..." oninput="renderCredits()">
+                <input type="text" id="creditSearch" data-i18n-ph="searchCreditPh" placeholder="🔍 ဖောက်သည်အမည် ရှာရန်..." oninput="debouncedRenderCredits()">
                 <div id="creditList"></div>
             </div>
         </section>
 
-        <!-- ==================== PAGE 4: PROFIT, EXPENSES & END-OF-DAY REPORT ==================== -->
+        <!-- ==================== PAGE 4: PROFIT, EXPENSES & REPORT ==================== -->
         <section id="page-sales" class="page">
-            <!-- Today's End-of-Day Closing Report -->
+            <!-- Today's Closing Report -->
             <div class="card" style="border-color: rgba(212, 175, 55, 0.55); background: linear-gradient(145deg, rgba(212,175,55,0.15), var(--bg-card));">
                 <div class="card-head">
                     <span class="card-title">🌙 <span data-i18n="eodTitle">ယနေ့ ဆိုင်ပိတ်စာရင်းချုပ်</span></span>
@@ -921,32 +978,40 @@
                 </div>
             </div>
 
-            <!-- Overall Metrics (4 Cards: Revenue, Gross Profit, Shop Expenses, True Net Profit) -->
-            <div class="grid-2" style="margin-bottom: 12px;">
-                <div class="card" style="margin-bottom: 0; padding: 12px;">
+            <!-- Date Period Filter -->
+            <div class="chips" id="salesPeriodChips">
+                <button class="chip active" onclick="setSalesPeriod('ALL', this)" data-i18n="periodAll">အားလုံး</button>
+                <button class="chip" onclick="setSalesPeriod('TODAY', this)" data-i18n="periodToday">ယနေ့</button>
+                <button class="chip" onclick="setSalesPeriod('WEEK', this)" data-i18n="periodWeek">၇ ရက်အတွင်း</button>
+                <button class="chip" onclick="setSalesPeriod('MONTH', this)" data-i18n="periodMonth">ဒီလ</button>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="grid-2" style="margin-bottom: 11px;">
+                <div class="card" style="margin-bottom: 0; padding: 11px;">
                     <div style="font-size: 11px; color: var(--text-muted);" data-i18n="revLbl">စုစုပေါင်းရောင်းရငွေ</div>
                     <div class="sensitive" style="font-size: 15px; font-weight: 900; color: var(--gold-light); margin-top: 4px;" id="statRevenue">0 Ks</div>
                 </div>
-                <div class="card" style="margin-bottom: 0; padding: 12px;">
+                <div class="card" style="margin-bottom: 0; padding: 11px;">
                     <div style="font-size: 11px; color: var(--text-muted);" data-i18n="grossProfitLbl">အရောင်းအမြတ် (Gross)</div>
                     <div class="sensitive" style="font-size: 15px; font-weight: 900; color: var(--text-main); margin-top: 4px;" id="statGrossProfit">0 Ks</div>
                 </div>
-                <div class="card" style="margin-bottom: 0; padding: 12px;">
+                <div class="card" style="margin-bottom: 0; padding: 11px;">
                     <div style="font-size: 11px; color: var(--text-muted);" data-i18n="shopExpLbl">ဆိုင်အသုံးစရိတ်</div>
                     <div class="sensitive" style="font-size: 15px; font-weight: 900; color: var(--danger); margin-top: 4px;" id="statShopExp">0 Ks</div>
                 </div>
-                <div class="card" style="margin-bottom: 0; padding: 12px;">
+                <div class="card" style="margin-bottom: 0; padding: 11px;">
                     <div style="font-size: 11px; color: var(--text-muted);" data-i18n="netProfitLbl">အသားတင်အမြတ်စစ်စစ်</div>
                     <div class="sensitive" style="font-size: 15px; font-weight: 900; color: var(--success); margin-top: 4px;" id="statProfit">0 Ks</div>
                 </div>
             </div>
 
-            <!-- Canvas Chart -->
+            <!-- Crisp High-DPI Chart -->
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">📊 <span data-i18n="chartTitle">အရောင်း၊ အသုံးစရိတ် နှင့် အမြတ် နှိုင်းယှဉ်ချက်</span></span>
                 </div>
-                <canvas id="salesChart" width="460" height="165" style="width: 100%; height: 150px;"></canvas>
+                <canvas id="salesChart" style="width: 100%; height: 155px; display: block;"></canvas>
             </div>
 
             <!-- Shop Expenses Tracker -->
@@ -956,13 +1021,13 @@
                 </div>
                 <div class="grid-2">
                     <input type="text" id="expTitle" data-i18n-ph="expTitlePh" placeholder="အကြောင်းအရာ (ဥပမာ - အိတ်ဖိုး၊ မီးဖိုး)">
-                    <input type="number" id="expAmt" data-i18n-ph="expAmtPh" placeholder="ကုန်ကျငွေ (Ks)">
+                    <input type="number" min="0" id="expAmt" data-i18n-ph="expAmtPh" placeholder="ကုန်ကျငွေ (Ks)">
                 </div>
-                <button class="btn btn-outline" style="margin-bottom: 10px;" onclick="addShopExpense()">+ <span data-i18n="addExpBtn">အသုံးစရိတ် ထည့်မည်</span></button>
+                <button class="btn btn-outline" style="margin-bottom: 9px;" onclick="addShopExpense()">+ <span data-i18n="addExpBtn">အသုံးစရိတ် ထည့်မည်</span></button>
                 <div id="shopExpenseList"></div>
             </div>
 
-            <!-- Top Best-Selling Products -->
+            <!-- Top Sellers -->
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">🏆 <span data-i18n="topProductsTitle">အရောင်းရဆုံး ပစ္စည်းများ (Top Sellers)</span></span>
@@ -970,7 +1035,7 @@
                 <div id="topProductsList"></div>
             </div>
 
-            <!-- Sales History Log -->
+            <!-- Sales History -->
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">🧾 <span data-i18n="salesLogTitle">အရောင်းဘောင်ချာ မှတ်တမ်းများ</span> (<span id="salesCount">0</span>)</span>
@@ -981,12 +1046,11 @@
 
         <!-- ==================== PAGE 5: CLOUD SYNC & SETTINGS ==================== -->
         <section id="page-cloud" class="page">
-            <!-- Cloud Sync Setup -->
             <div class="card">
                 <div class="card-head">
                     <span class="card-title">☁️ <span data-i18n="cloudTitle">Cloud Database (ဖုန်းများစွာ ချိတ်ဆက်ရန်)</span></span>
                 </div>
-                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;" data-i18n="cloudDesc">
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 11px; line-height: 1.5;" data-i18n="cloudDesc">
                     JSONBin.io မှ Bin ID နှင့် API Master Key ထည့်ထားပါက ဆိုင်ရှိ ဖုန်းတိုင်းတွင် ပစ္စည်းစာရင်း၊ အရောင်းနှင့် အကြွေးစာရင်းအားလုံး တိုက်ရိုက်ချိတ်ဆက်သွားပါမည်။
                 </p>
 
@@ -1001,17 +1065,28 @@
                     <span data-i18n="autoSyncLbl">စာရင်းသွင်းတိုင်း Cloud သို့ Auto-Upload တင်မည်</span>
                 </label>
 
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 12px; cursor: pointer;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 11px; cursor: pointer;">
                     <input type="checkbox" id="livePollCheck" style="width: auto; margin: 0;" onchange="toggleLivePoll()">
                     <span data-i18n="livePollLbl">🔄 Live Auto-Refresh (၁၅ စက္ကန့်တိုင်း အလိုအလျောက် စာရင်းစစ်မည်)</span>
                 </label>
 
-                <button class="btn" style="margin-bottom: 10px;" onclick="saveCloudSettings()">💾 <span data-i18n="saveCloudBtn">Save Cloud Settings</span></button>
+                <button class="btn" style="margin-bottom: 9px;" onclick="saveCloudSettings()">💾 <span data-i18n="saveCloudBtn">Save Cloud Settings</span></button>
 
                 <div class="grid-2">
                     <button class="btn btn-outline" onclick="uploadToCloud(false)">⬆️ <span data-i18n="uploadBtn">Upload Cloud</span></button>
                     <button class="btn btn-outline" onclick="downloadFromCloud(false)">⬇️ <span data-i18n="downloadBtn">Download Data</span></button>
                 </div>
+            </div>
+
+            <!-- Sound & Preferences -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">⚙️ <span data-i18n="prefTitle">အသုံးပြုမှု ဆက်တင်များ</span></span>
+                </div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                    <input type="checkbox" id="soundCheck" style="width: auto; margin: 0;" onchange="toggleSound()">
+                    <span data-i18n="soundLbl">🔊 ပစ္စည်းနှိပ်/Scan ဖတ်တိုင်း Beep အသံဖွင့်မည်</span>
+                </label>
             </div>
 
             <!-- PIN Lock Security -->
@@ -1044,45 +1119,48 @@
 
     </main>
 
-    <!-- ==================== 4. BOTTOM NAVIGATION ==================== -->
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
-        <button class="nav-btn active" onclick="switchPage('pos', this)">
+        <button class="nav-btn active" data-page="pos" onclick="switchPage('pos', this)">
             <span style="font-size: 18px;">🛒</span>
             <span data-i18n="navPos">POS</span>
         </button>
-        <button class="nav-btn" onclick="switchPage('inv', this)">
+        <button class="nav-btn" data-page="inv" onclick="switchPage('inv', this)">
             <span style="font-size: 18px;">📦</span>
             <span data-i18n="navInv">ပစ္စည်း</span>
+            <span class="nav-dot" id="lowStockNavDot"></span>
         </button>
-        <button class="nav-btn" onclick="switchPage('credit', this)">
+        <button class="nav-btn" data-page="credit" onclick="switchPage('credit', this)">
             <span style="font-size: 18px;">📒</span>
             <span data-i18n="navCredit">အကြွေး</span>
+            <span class="nav-dot" id="creditNavDot" style="background: var(--warning); color: #000;"></span>
         </button>
-        <button class="nav-btn" onclick="switchPage('sales', this)">
+        <button class="nav-btn" data-page="sales" onclick="switchPage('sales', this)">
             <span style="font-size: 18px;">📈</span>
             <span data-i18n="navProfit">အမြတ်</span>
         </button>
-        <button class="nav-btn" onclick="switchPage('cloud', this)">
+        <button class="nav-btn" data-page="cloud" onclick="switchPage('cloud', this)">
             <span style="font-size: 18px;">☁️</span>
             <span data-i18n="navSettings">ဆက်တင်</span>
         </button>
     </nav>
 
-    <!-- ==================== 5. RECEIPT MODAL (TEXT + PNG IMAGE) ==================== -->
+    <!-- RECEIPT MODAL -->
     <div class="modal-bg" id="receiptModal" onclick="if(event.target===this) closeModal('receiptModal')">
         <div class="modal-box" style="text-align: center;">
             <div style="font-size: 17px; font-weight: 900; color: var(--gold-light);">SHWE PHYO EAIN</div>
             <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">ULTIMATE MINI MART • RECEIPT</div>
             <div id="receiptContent" style="text-align: left; background: var(--bg-main); border: 1px dashed var(--gold); border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.7; margin-bottom: 12px; white-space: pre-wrap;"></div>
-            <div class="grid-3">
-                <button class="btn btn-outline" style="font-size: 11px;" onclick="copyReceiptText()">📋 Copy</button>
-                <button class="btn btn-outline" style="font-size: 11px;" onclick="downloadReceiptPNG()">🖼️ Save PNG</button>
-                <button class="btn" style="font-size: 11px;" onclick="closeModal('receiptModal')">Done</button>
+            <div class="grid-4">
+                <button class="btn btn-outline btn-sm" onclick="copyReceiptText()">📋 Copy</button>
+                <button class="btn btn-outline btn-sm" onclick="downloadReceiptPNG()">🖼️ PNG</button>
+                <button class="btn btn-outline btn-sm" onclick="printReceipt()">🖨️ Print</button>
+                <button class="btn btn-sm" onclick="closeModal('receiptModal')">Done</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 6. CREDIT CHECKOUT MODAL ==================== -->
+    <!-- CREDIT CHECKOUT MODAL -->
     <div class="modal-bg" id="creditCheckoutModal" onclick="if(event.target===this) closeModal('creditCheckoutModal')">
         <div class="modal-box">
             <div class="card-head">
@@ -1099,7 +1177,7 @@
         </div>
     </div>
 
-    <!-- ==================== 7. CAMERA BARCODE SCANNER MODAL ==================== -->
+    <!-- CAMERA BARCODE SCANNER MODAL -->
     <div class="modal-bg" id="scannerModal" onclick="if(event.target===this) closeScanner()">
         <div class="modal-box">
             <div class="card-head">
@@ -1110,15 +1188,19 @@
                 <video id="scannerVideo" playsinline muted></video>
                 <div class="scan-laser"></div>
             </div>
-            <div id="scannerStatus" style="font-size: 11px; color: var(--gold-light); text-align: center; margin-bottom: 10px;"></div>
+            <div id="scannerStatus" style="font-size: 11px; color: var(--gold-light); text-align: center; margin-bottom: 8px;"></div>
+            <label id="continuousScanWrap" style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-muted); margin-bottom: 9px; cursor: pointer;">
+                <input type="checkbox" id="continuousScanCheck" style="width: auto; margin: 0;">
+                <span data-i18n="continuousScanLbl">⚡ ဆက်တိုက် Scan ဖတ်မည် (ကင်မရာ မပိတ်ပါ)</span>
+            </label>
             <div style="display: flex; gap: 6px;">
-                <input type="text" id="manualBarcodeInput" style="margin-bottom: 0;" data-i18n-ph="manualBarcodePh" placeholder="သို့မဟုတ် Barcode နံပါတ် ရိုက်ထည့်ပါ">
+                <input type="text" id="manualBarcodeInput" style="margin-bottom: 0;" data-i18n-ph="manualBarcodePh" placeholder="သို့မဟုတ် Barcode နံပါတ် ရိုက်ထည့်ပါ" onkeydown="if(event.key==='Enter') submitManualBarcode()">
                 <button class="btn" style="width: auto; padding: 0 14px;" onclick="submitManualBarcode()">OK</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 8. RESTOCK LIST MODAL ==================== -->
+    <!-- RESTOCK LIST MODAL -->
     <div class="modal-bg" id="restockModal" onclick="if(event.target===this) closeModal('restockModal')">
         <div class="modal-box">
             <div class="card-head">
@@ -1133,7 +1215,7 @@
         </div>
     </div>
 
-    <!-- ==================== 9. CALCULATOR MODAL ==================== -->
+    <!-- CALCULATOR MODAL -->
     <div class="modal-bg" id="calcModal" onclick="if(event.target===this) closeModal('calcModal')">
         <div class="modal-box">
             <div class="card-head">
@@ -1141,7 +1223,7 @@
                 <button class="icon-btn" onclick="closeModal('calcModal')">✖</button>
             </div>
             <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: right; margin-bottom: 10px;">
-                <div style="font-size: 11px; color: var(--text-muted);" id="calcExpr">0</div>
+                <div style="font-size: 12px; color: var(--text-muted); min-height: 16px;" id="calcExpr">0</div>
                 <div style="font-size: 24px; font-weight: 900; color: var(--gold-light);" id="calcRes">0</div>
             </div>
             <div class="calc-grid">
@@ -1164,13 +1246,13 @@
                 <button class="c-key" onclick="calcKey('0')">0</button>
                 <button class="c-key" onclick="calcKey('00')">00</button>
                 <button class="c-key" onclick="calcKey('000')">000</button>
-                <button class="c-key" style="font-size: 12px;" onclick="closeModal('calcModal')">OK</button>
+                <button class="c-key" style="font-size: 11px; color: var(--success);" onclick="sendCalcToPaid()">→ Paid</button>
             </div>
         </div>
     </div>
 
     <script>
-        // --- SAFE STORAGE & HELPERS ---
+        // ==================== SAFE HELPERS & PERFORMANCE CORE ====================
         function getStore(k, def) {
             try {
                 const v = localStorage.getItem(k);
@@ -1178,37 +1260,132 @@
             } catch (e) { return def; }
         }
         function setStore(k, v) {
-            try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+            try {
+                localStorage.setItem(k, JSON.stringify(v));
+                return true;
+            } catch (e) {
+                showToast(lang === 'mm' ? '⚠️ ဖုန်း Storage ပြည့်နေပါသည်! Backup ထုတ်ထားပါ။' : '⚠️ Local storage full! Please export backup.', 'err');
+                return false;
+            }
         }
         function esc(s) {
-            return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+            return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
         }
 
-        // Subtle Audio Beep for Scanner & Checkout
-        function playBeep(freq = 880, dur = 0.08) {
+        // Local Timezone YYYY-MM-DD (Fixes UTC timezone bug for Myanmar UTC+6:30)
+        function getLocalISODate(d = new Date()) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        // Non-blocking Toast Notification
+        function showToast(msg, type = 'info') {
+            const wrap = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.innerText = msg;
+            wrap.appendChild(el);
+            while (wrap.children.length > 3) wrap.removeChild(wrap.firstChild);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.2s';
+                setTimeout(() => el.remove(), 220);
+            }, 2200);
+        }
+
+        // Reliable Clipboard Copy (Works on file:// & HTTP/HTTPS)
+        async function copyText(str, okMsg) {
+            let copied = false;
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(str);
+                    copied = true;
+                } catch (e) {}
+            }
+            if (!copied) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = str;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    ta.remove();
+                } catch (e) {}
+            }
+            if (copied) showToast(okMsg, 'ok');
+            else showToast(lang === 'mm' ? 'Copy ကူးမရပါ' : 'Copy failed', 'err');
+        }
+
+        // Shared Single AudioContext (Fixes AudioContext memory leak)
+        let sharedAudioCtx = null;
+        let soundEnabled = localStorage.getItem('spe_mute') !== 'true';
+        function playBeep(freq = 880, dur = 0.06) {
+            if (!soundEnabled) return;
             try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
+                if (!sharedAudioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    sharedAudioCtx = new Ctx();
+                }
+                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
                 osc.type = 'sine';
                 osc.frequency.value = freq;
-                gain.gain.value = 0.08;
+                gain.gain.value = 0.07;
                 osc.connect(gain);
-                gain.connect(ctx.destination);
+                gain.connect(sharedAudioCtx.destination);
                 osc.start();
-                osc.stop(ctx.currentTime + dur);
+                osc.stop(sharedAudioCtx.currentTime + dur);
             } catch (e) {}
         }
 
-        // --- DATA STATE (Compatible with spe_* storage) ---
+        // Debounce Utility
+        function debounce(fn, ms = 110) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn(...args), ms);
+            };
+        }
+
+        // ==================== DATA STATE (100% COMPATIBLE WITH spe_* KEYS) ====================
         let products = getStore('spe_products', []);
         let sales = getStore('spe_sales', []);
         let credits = getStore('spe_credits', []);
         let expenses = getStore('spe_expenses', []);
+        let heldBills = getStore('spe_held_bills', []);
         let cart = [];
+
+        // Fast O(1) Lookup Indexes
+        let productById = new Map();
+        let productByBarcode = new Map();
+        function rebuildProductIndex() {
+            productById.clear();
+            productByBarcode.clear();
+            for (let i = 0; i < products.length; i++) {
+                const p = products[i];
+                productById.set(p.id, p);
+                if (p.barcode) productByBarcode.set(String(p.barcode).trim(), p);
+            }
+            updateNavBadges();
+        }
+
         let posCategory = 'ALL';
+        let salesPeriod = 'ALL';
         let editingProductId = null;
         let lang = localStorage.getItem('spe_lang') || 'mm';
+        let activePage = 'pos';
+        const dirtyPages = { pos: false, inv: true, credit: true, sales: true, cloud: true };
+
+        // Pagination limits to keep DOM blazing fast even with 1000+ records
+        const PAGE_SIZE = 40;
+        const viewLimit = { pos: PAGE_SIZE, inv: PAGE_SIZE, credit: PAGE_SIZE, sales: PAGE_SIZE };
 
         // Cloud & Security Settings
         let cloudBin = localStorage.getItem('spe_binId') || '';
@@ -1220,24 +1397,26 @@
         let lockOnStart = localStorage.getItem('spe_lockStart') === 'true';
         let enteredPin = '';
 
-        // --- COMPLETE BILINGUAL DICTIONARY (MM / EN) ---
+        // ==================== BILINGUAL DICTIONARY ====================
         const dict = {
             mm: {
-                brandSub: "ULTIMATE MINI MART",
+                brandSub: "ULTIMATE MINI MART v2.0",
                 enterPin: "ဆိုင်လုံခြုံရေး PIN ဂဏန်း ၄ လုံး ရိုက်ထည့်ပါ",
                 syncNowBtn: "🔄 Sync Now",
                 currentBill: "အရောင်းဘောင်ချာ",
+                holdBtn: "ခဏသိမ်း",
                 scanBtn: "Scan",
                 clearBtn: "ရှင်းမည်",
-                emptyCart: "အောက်မှ ပစ္စည်းများကို နှိပ်၍ ထည့်ပါ (သို့) 📷 Scan ဖတ်ပါ",
+                emptyCart: "အောက်မှ ပစ္စည်းကတ်ကို နှိပ်၍ ထည့်ပါ (သို့) 📷 Scan ဖတ်ပါ",
                 discountLbl: "လျှော့ဈေး (Discount Ks)",
                 paidLbl: "ဝယ်သူပေးငွေ (Paid Ks)",
                 exactBtn: "အတိအကျ",
                 grandTotal: "ကျသင့်ငွေ စုစုပေါင်း:",
                 changeDue: "ပြန်အမ်းငွေ (Change):",
+                shortageDue: "လိုငွေ (Shortage):",
                 checkoutBtn: "ငွေရှင်းမည်",
                 creditBtn: "အကြွေးမှတ်မည်",
-                searchPosPh: "🔍 ပစ္စည်းအမည် / Barcode ရှာရန်...",
+                searchPosPh: "🔍 ပစ္စည်းအမည် / Barcode ရှာရန် (Enter = ထည့်မည်)...",
                 catAll: "အားလုံး",
                 catGrocery: "ကုန်ခြောက်",
                 catSnack: "အချိုရည်/မုန့်",
@@ -1259,6 +1438,7 @@
                 invListTitle: "ကုန်ပစ္စည်းစာရင်း",
                 filterAllItems: "အားလုံးပြမည်",
                 filterLowItems: "ပြတ်လပ်ခါနီး (≤5)",
+                filterOutItems: "ပြတ်လပ်ပြီး (0)",
                 searchInvPh: "🔍 ပစ္စည်းအမည် သို့မဟုတ် Barcode ရှာရန်...",
                 noInvFound: "ပစ္စည်းစာရင်း မရှိပါ",
                 totalCreditTitle: "စုစုပေါင်း ရရန်ရှိ အကြွေးငွေ",
@@ -1270,16 +1450,22 @@
                 cNotePh: "ယူသွားသည့်ပစ္စည်း / မှတ်ချက်",
                 saveCreditBtn: "အကြွေးစာရင်း သွင်းမည်",
                 creditListTitle: "အကြွေးစာရင်း မှတ်တမ်းများ",
+                creditUnpaid: "အကြွေးကျန်သာ",
                 searchCreditPh: "🔍 ဖောက်သည်အမည် ရှာရန်...",
                 noCreditFound: "အကြွေးမှတ်တမ်း မရှိပါ",
                 creditSettled: "✅ အကြွေးကျေပြီး",
-                repayBtn: "ငွေဆပ်မည်",
+                repayBtn: "ငွေဆပ်",
+                fullPayBtn: "အကျေ",
                 eodTitle: "ယနေ့ ဆိုင်ပိတ်စာရင်းချုပ်",
                 eodBillsLbl: "ယနေ့ဘောင်ချာ:",
                 eodRevLbl: "ယနေ့ရောင်းရငွေ:",
                 eodProfitLbl: "ယနေ့အသားတင်အမြတ်:",
                 eodCreditLbl: "ယနေ့အကြွေးပေးငွေ:",
-                revLbl: "စုစုပေါင်းရောင်းရငွေ",
+                periodAll: "အားလုံး",
+                periodToday: "ယနေ့",
+                periodWeek: "၇ ရက်အတွင်း",
+                periodMonth: "ဒီလ",
+                revLbl: "ရောင်းရငွေ",
                 grossProfitLbl: "အရောင်းအမြတ် (Gross)",
                 shopExpLbl: "ဆိုင်အသုံးစရိတ်",
                 netProfitLbl: "အသားတင်အမြတ်စစ်စစ်",
@@ -1299,6 +1485,8 @@
                 saveCloudBtn: "Save Cloud Settings",
                 uploadBtn: "Upload Cloud",
                 downloadBtn: "Download Data",
+                prefTitle: "အသုံးပြုမှု ဆက်တင်များ",
+                soundLbl: "🔊 ပစ္စည်းနှိပ်/Scan ဖတ်တိုင်း Beep အသံဖွင့်မည်",
                 pinTitle: "ဆိုင်လုံခြုံရေး (PIN Lock)",
                 pinDesc: "App ဖွင့်တိုင်း ဂဏန်း ၄ လုံး PIN တောင်းစေရန် သတ်မှတ်နိုင်ပါသည်။ (လက်ရှိ PIN:",
                 changePinBtn: "✏️ Change PIN",
@@ -1314,25 +1502,29 @@
                 ccNamePh: "ဖောက်သည်အမည် (မဖြစ်မနေထည့်ပါ)",
                 ccNotePh: "မှတ်ချက် (Optional)",
                 confirmCreditBtn: "အကြွေးဘောင်ချာ အတည်ပြုမည်",
+                continuousScanLbl: "⚡ ဆက်တိုက် Scan ဖတ်မည် (ကင်မရာ မပိတ်ပါ)",
                 manualBarcodePh: "သို့မဟုတ် Barcode နံပါတ် ရိုက်ထည့်ပါ",
-                restockModalTitle: "ဈေးဝယ်ထွက်ရန် အဝယ်စာရင်း"
+                restockModalTitle: "ဈေးဝယ်ထွက်ရန် အဝယ်စာရင်း",
+                showMore: "နောက်ထပ်ပြမည်"
             },
             en: {
-                brandSub: "ULTIMATE MINI MART",
+                brandSub: "ULTIMATE MINI MART v2.0",
                 enterPin: "Enter 4-Digit Store PIN",
                 syncNowBtn: "🔄 Sync Now",
                 currentBill: "Current Bill",
+                holdBtn: "Hold",
                 scanBtn: "Scan",
                 clearBtn: "Clear",
-                emptyCart: "Tap products below to add to bill or tap 📷 Scan",
+                emptyCart: "Tap any product card below or tap 📷 Scan",
                 discountLbl: "Discount (Ks)",
                 paidLbl: "Customer Paid (Ks)",
                 exactBtn: "Exact",
                 grandTotal: "Grand Total:",
                 changeDue: "Change Due:",
+                shortageDue: "Balance Needed:",
                 checkoutBtn: "Cash Checkout",
                 creditBtn: "Save as Credit",
-                searchPosPh: "🔍 Search product name or barcode...",
+                searchPosPh: "🔍 Search product / barcode (Enter to add)...",
                 catAll: "All",
                 catGrocery: "Grocery",
                 catSnack: "Drinks & Snacks",
@@ -1354,6 +1546,7 @@
                 invListTitle: "Inventory List",
                 filterAllItems: "All Items",
                 filterLowItems: "Low Stock (≤5)",
+                filterOutItems: "Out of Stock (0)",
                 searchInvPh: "🔍 Search product name or barcode...",
                 noInvFound: "No inventory items found",
                 totalCreditTitle: "Total Receivable Credit",
@@ -1365,16 +1558,22 @@
                 cNotePh: "Items taken / Note",
                 saveCreditBtn: "Save Credit Entry",
                 creditListTitle: "Customer Credit Records",
+                creditUnpaid: "Unpaid Only",
                 searchCreditPh: "🔍 Search customer name...",
                 noCreditFound: "No credit records found",
                 creditSettled: "✅ Settled",
                 repayBtn: "Repay",
+                fullPayBtn: "Full",
                 eodTitle: "Today's Closing Report",
                 eodBillsLbl: "Today's Bills:",
                 eodRevLbl: "Today's Revenue:",
-                eodProfitLbl: "Today's Profit:",
+                eodProfitLbl: "Today's Net Profit:",
                 eodCreditLbl: "Today's Credit Given:",
-                revLbl: "Total Revenue",
+                periodAll: "All Time",
+                periodToday: "Today",
+                periodWeek: "Last 7 Days",
+                periodMonth: "This Month",
+                revLbl: "Revenue",
                 grossProfitLbl: "Gross Sales Profit",
                 shopExpLbl: "Shop Expenses",
                 netProfitLbl: "True Net Profit",
@@ -1394,6 +1593,8 @@
                 saveCloudBtn: "Save Cloud Settings",
                 uploadBtn: "Upload Cloud",
                 downloadBtn: "Download Data",
+                prefTitle: "App Preferences",
+                soundLbl: "🔊 Play Beep Sound on Tap / Scan",
                 pinTitle: "Store Security (PIN Lock)",
                 pinDesc: "Require a 4-digit PIN when opening the POS app. (Current PIN:",
                 changePinBtn: "✏️ Change PIN",
@@ -1409,13 +1610,15 @@
                 ccNamePh: "Customer Name (Required)",
                 ccNotePh: "Note (Optional)",
                 confirmCreditBtn: "Confirm Credit Receipt",
+                continuousScanLbl: "⚡ Continuous Scan Mode (Keep camera open)",
                 manualBarcodePh: "Or type barcode number manually",
-                restockModalTitle: "Restock Shopping List"
+                restockModalTitle: "Restock Shopping List",
+                showMore: "Show More"
             }
         };
 
         function t(key) {
-            return (dict[lang] && dict[lang][key]) || (dict.mm[key]) || key;
+            return (dict[lang] && dict[lang][key]) || dict.mm[key] || key;
         }
 
         const catDisplayMap = {
@@ -1429,8 +1632,49 @@
             return fn ? fn() : (rawCat || t('catGrocery'));
         }
 
+        function markAllDirtyExcept(pageId) {
+            for (const k in dirtyPages) dirtyPages[k] = (k !== pageId);
+        }
+
+        function renderActivePage() {
+            if (activePage === 'pos') {
+                renderHeldBills();
+                renderCart();
+                renderProducts();
+            } else if (activePage === 'inv') {
+                renderInventory();
+            } else if (activePage === 'credit') {
+                renderCredits();
+            } else if (activePage === 'sales') {
+                renderSalesAnalytics();
+            } else if (activePage === 'cloud') {
+                updateSettingsUI();
+            }
+            dirtyPages[activePage] = false;
+        }
+
+        function updateNavBadges() {
+            const lowCount = products.filter(p => typeof p.stock === 'number' && p.stock <= 5).length;
+            const lowDot = document.getElementById('lowStockNavDot');
+            if (lowCount > 0) {
+                lowDot.style.display = 'flex';
+                lowDot.innerText = lowCount > 99 ? '99+' : lowCount;
+            } else {
+                lowDot.style.display = 'none';
+            }
+
+            const unpaidCount = credits.filter(c => !c.settled && (c.amount - (c.paid || 0)) > 0).length;
+            const cDot = document.getElementById('creditNavDot');
+            if (unpaidCount > 0) {
+                cDot.style.display = 'flex';
+                cDot.innerText = unpaidCount > 99 ? '99+' : unpaidCount;
+            } else {
+                cDot.style.display = 'none';
+            }
+        }
+
         function applyLang() {
-            document.documentElement.lang = lang;
+            document.documentElement.lang = lang === 'mm' ? 'my' : 'en';
             document.getElementById('langBtn').innerText = lang === 'mm' ? 'EN' : 'MM';
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const k = el.getAttribute('data-i18n');
@@ -1440,12 +1684,13 @@
                 const k = el.getAttribute('data-i18n-ph');
                 if (dict[lang][k]) el.placeholder = dict[lang][k];
             });
-            renderCart();
-            renderProducts();
-            renderInventory();
-            renderCredits();
-            renderSalesAnalytics();
+            if (editingProductId) {
+                const ep = productById.get(editingProductId);
+                if (ep) document.getElementById('invFormTitle').innerHTML = `✏️ ${t('editProdTitle')} ${esc(ep.name)}`;
+            }
+            markAllDirtyExcept(activePage);
             updateSettingsUI();
+            renderActivePage();
         }
 
         function toggleLang() {
@@ -1454,26 +1699,23 @@
             applyLang();
         }
 
-        // --- SPLASH SCREEN ---
-        (function runSplash() {
-            const bar = document.getElementById('splashBar');
-            const status = document.getElementById('splashStatus');
-            setTimeout(() => { bar.style.width = '45%'; status.innerText = 'Loading POS, Inventory & Credit Book...'; }, 150);
-            setTimeout(() => { bar.style.width = '88%'; status.innerText = cloudBin ? 'Connecting Cloud Store...' : 'Ready!'; }, 500);
-            setTimeout(() => {
-                bar.style.width = '100%';
-                document.getElementById('splashScreen').classList.add('hide');
-                if (lockOnStart) lockStoreNow();
-            }, 850);
+        // ==================== INSTANT STARTUP ====================
+        (function runFastBoot() {
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    document.getElementById('splashScreen').classList.add('hide');
+                    if (lockOnStart) lockStoreNow();
+                }, 160);
+            });
         })();
 
-        // --- FULLSCREEN & PRIVACY ---
+        // ==================== FULLSCREEN & PRIVACY ====================
         function toggleFullScreen() {
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(() => {
-                    alert(lang === 'mm'
-                        ? "Chrome ညာဘက်အပေါ်ထောင့် အစက် ၃ စက် ➔ Add to Home screen နှိပ်ပြီး Full-Screen App အဖြစ် သွင်းသုံးနိုင်ပါသည်။"
-                        : "Tap Chrome menu (⋮) ➔ Add to Home screen to install as a true full-screen app.");
+                    showToast(lang === 'mm'
+                        ? "Chrome Menu (⋮) ➔ Add to Home screen ဖြင့် App အဖြစ် သွင်းသုံးနိုင်ပါသည်"
+                        : "Use Chrome menu (⋮) ➔ Add to Home screen for full-screen app", 'info');
                 });
             } else {
                 document.exitFullscreen();
@@ -1485,7 +1727,7 @@
             document.getElementById('privacyBtn').innerText = document.body.classList.contains('privacy-mode') ? '🙈' : '👁️';
         }
 
-        // --- PIN LOCK ---
+        // ==================== PIN LOCK ====================
         function lockStoreNow() {
             enteredPin = '';
             updatePinDots();
@@ -1507,7 +1749,7 @@
                 } else {
                     document.getElementById('pinHint').innerText = lang === 'mm' ? 'PIN မှားယွင်းနေပါသည်!' : 'Incorrect PIN! Try again.';
                     document.getElementById('pinHint').style.color = 'var(--danger)';
-                    setTimeout(() => { enteredPin = ''; updatePinDots(); }, 300);
+                    setTimeout(() => { enteredPin = ''; updatePinDots(); }, 260);
                 }
             }
         }
@@ -1524,41 +1766,158 @@
             updateSettingsUI();
         }
 
+        function toggleSound() {
+            soundEnabled = document.getElementById('soundCheck').checked;
+            localStorage.setItem('spe_mute', !soundEnabled);
+            if (soundEnabled) playBeep(880, 0.06);
+        }
+
         function changeStorePin() {
             const p = prompt(lang === 'mm' ? "PIN အသစ် (ဂဏန်း ၄ လုံး) ရိုက်ထည့်ပါ:" : "Enter new 4-digit Store PIN:");
             if (p && /^\d{4}$/.test(p)) {
                 storePin = p;
                 localStorage.setItem('spe_pin', storePin);
                 updateSettingsUI();
-                alert((lang === 'mm' ? "PIN အသစ်ပြောင်းပြီးပါပြီ: " : "PIN updated to ") + p);
+                showToast((lang === 'mm' ? "PIN အသစ်ပြောင်းပြီး: " : "PIN updated: ") + p, 'ok');
             } else if (p !== null) {
-                alert(lang === 'mm' ? "ဂဏန်း ၄ လုံး အတိအကျ ထည့်ပါ။" : "Please enter exactly 4 digits.");
+                showToast(lang === 'mm' ? "ဂဏန်း ၄ လုံး အတိအကျ ထည့်ပါ" : "Please enter exactly 4 digits", 'err');
             }
         }
 
-        // --- PAGE SWITCHING ---
+        // ==================== PAGE SWITCHING (LAZY RENDER) ====================
         function switchPage(pageId, btn) {
+            activePage = pageId;
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('page-' + pageId).classList.add('active');
             btn.classList.add('active');
-            if (pageId === 'sales') renderSalesAnalytics();
-            if (pageId === 'credit') renderCredits();
+            if (dirtyPages[pageId]) renderActivePage();
+            else if (pageId === 'sales') drawSalesChart();
         }
 
-        // --- POS & CART ---
+        function resetPaginationAndRender(section) {
+            viewLimit[section] = PAGE_SIZE;
+            if (section === 'pos') renderProducts();
+            else if (section === 'inv') renderInventory();
+            else if (section === 'credit') renderCredits();
+            else if (section === 'sales') renderSalesAnalytics();
+        }
+
+        function loadMore(section) {
+            viewLimit[section] += PAGE_SIZE;
+            if (section === 'pos') renderProducts();
+            else if (section === 'inv') renderInventory();
+            else if (section === 'credit') renderCredits();
+            else if (section === 'sales') renderSalesAnalytics();
+        }
+
+        // ==================== HOLD / PARK BILLS ====================
+        function holdCurrentBill() {
+            if (cart.length === 0) {
+                showToast(lang === 'mm' ? 'သိမ်းထားရန် ပစ္စည်းမရှိသေးပါ' : 'Cart is empty', 'warn');
+                return;
+            }
+            const tTotals = getCartTotals();
+            heldBills.unshift({
+                id: Date.now(),
+                time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+                items: JSON.parse(JSON.stringify(cart)),
+                discount: tTotals.discount,
+                total: tTotals.grandTotal
+            });
+            setStore('spe_held_bills', heldBills);
+            clearCart();
+            renderHeldBills();
+            showToast(lang === 'mm' ? '⏸️ ဘောင်ချာ ခဏသိမ်းထားပြီးပါပြီ' : '⏸️ Bill parked', 'ok');
+        }
+
+        function restoreHeldBill(id) {
+            const idx = heldBills.findIndex(b => b.id === id);
+            if (idx === -1) return;
+            if (cart.length > 0 && !confirm(lang === 'mm' ? 'လက်ရှိဘောင်ချာကို အစားထိုးမလား?' : 'Replace current cart?')) return;
+            const bill = heldBills.splice(idx, 1)[0];
+            cart = bill.items;
+            document.getElementById('cartDiscount').value = bill.discount || '';
+            document.getElementById('customerPaid').value = '';
+            setStore('spe_held_bills', heldBills);
+            renderHeldBills();
+            renderCart();
+            renderProducts();
+            showToast(lang === 'mm' ? '▶️ သိမ်းထားသည့်ဘောင်ချာ ပြန်ဖွင့်ပြီး' : '▶️ Held bill restored', 'ok');
+        }
+
+        function deleteHeldBill(e, id) {
+            e.stopPropagation();
+            heldBills = heldBills.filter(b => b.id !== id);
+            setStore('spe_held_bills', heldBills);
+            renderHeldBills();
+        }
+
+        function renderHeldBills() {
+            const bar = document.getElementById('heldBillsBar');
+            if (heldBills.length === 0) {
+                bar.style.display = 'none';
+                bar.innerHTML = '';
+                return;
+            }
+            bar.style.display = 'flex';
+            bar.innerHTML = heldBills.map(b => `
+                <button class="chip" style="border-color: var(--warning); color: #fde68a;" onclick="restoreHeldBill(${b.id})">
+                    ⏸️ ${b.time} (${b.items.length} • ${b.total.toLocaleString()} Ks)
+                    <span style="margin-left:5px; color:var(--danger);" onclick="deleteHeldBill(event, ${b.id})">✖</span>
+                </button>
+            `).join('');
+        }
+
+        // ==================== POS & CART ====================
         function setPosCategory(cat, btn) {
             posCategory = cat;
+            viewLimit.pos = PAGE_SIZE;
             document.querySelectorAll('#posCatChips .chip').forEach(c => c.classList.remove('active'));
             btn.classList.add('active');
             renderProducts();
         }
 
+        const debouncedRenderProducts = debounce(() => {
+            viewLimit.pos = PAGE_SIZE;
+            renderProducts();
+        }, 90);
+
+        // Hardware / Keyboard Fast Barcode Enter Support
+        function handlePosSearchKey(e) {
+            if (e.key !== 'Enter') return;
+            const input = document.getElementById('searchInput');
+            const q = input.value.trim();
+            if (!q) return;
+            const exactBarcode = productByBarcode.get(q);
+            if (exactBarcode) {
+                addToCart(exactBarcode.id);
+                input.value = '';
+                renderProducts();
+                return;
+            }
+            const ql = q.toLowerCase();
+            const matches = products.filter(p => p.name.toLowerCase().includes(ql) || (p.barcode && p.barcode.toLowerCase().includes(ql)));
+            if (matches.length === 1) {
+                addToCart(matches[0].id);
+                input.value = '';
+                renderProducts();
+            }
+        }
+
+        function getCartQtyMap() {
+            const map = new Map();
+            for (let i = 0; i < cart.length; i++) map.set(cart[i].id, cart[i].qty);
+            return map;
+        }
+
         function renderProducts() {
             const q = document.getElementById('searchInput').value.toLowerCase().trim();
             const grid = document.getElementById('productGrid');
+            const cartQty = getCartQtyMap();
+
             const filtered = products.filter(p => {
-                const matchText = p.name.toLowerCase().includes(q) || (p.barcode && p.barcode.toLowerCase().includes(q));
+                const matchText = !q || p.name.toLowerCase().includes(q) || (p.barcode && String(p.barcode).toLowerCase().includes(q));
                 const matchCat = posCategory === 'ALL' || (p.category || 'ကုန်ခြောက်') === posCategory;
                 return matchText && matchCat;
             });
@@ -1568,35 +1927,60 @@
                 return;
             }
 
-            grid.innerHTML = filtered.map(p => {
-                const stock = p.stock !== undefined ? Number(p.stock) : '∞';
+            const slice = filtered.slice(0, viewLimit.pos);
+            let html = slice.map(p => {
+                const hasStock = p.stock !== undefined && p.stock !== null && p.stock !== '';
+                const stock = hasStock ? Number(p.stock) : '∞';
                 const low = typeof stock === 'number' && stock <= 5;
+                const out = typeof stock === 'number' && stock <= 0;
+                const inQty = cartQty.get(p.id) || 0;
                 return `
-                    <div class="item-card">
-                        <div>
-                            <div style="font-weight: 800; font-size: 14px;">${esc(p.name)}</div>
+                    <div class="item-card pos-card ${inQty > 0 ? 'in-cart' : ''} ${out ? 'out-stock' : ''}" onclick="addToCart(${p.id})">
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="font-weight: 800; font-size: 14px; display: flex; align-items: center; flex-wrap: wrap;">
+                                <span>${esc(p.name)}</span>
+                                ${inQty > 0 ? `<span class="cart-badge">×${inQty}</span>` : ''}
+                            </div>
                             <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px;">
                                 <span class="badge">${esc(getCatLabel(p.category))}</span>
                                 <span class="badge ${low ? 'badge-low' : ''}">Stock: ${stock}</span>
                                 ${p.barcode ? `<span class="badge">🏷️ ${esc(p.barcode)}</span>` : ''}
                             </div>
                         </div>
-                        <button class="btn" style="width: auto; padding: 8px 13px; font-size: 12px;" onclick="addToCart(${p.id})">
-                            + ${Number(p.price).toLocaleString()} Ks
-                        </button>
+                        <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;">
+                            ${inQty > 0 ? `<button class="qty-btn" style="border-color: var(--danger); color: var(--danger);" onclick="event.stopPropagation(); updateQty(${p.id}, -1)">-</button>` : ''}
+                            <span style="background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #090b10; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 900; white-space: nowrap;">
+                                ${Number(p.price).toLocaleString()} Ks
+                            </span>
+                        </div>
                     </div>
                 `;
             }).join('');
+
+            if (filtered.length > viewLimit.pos) {
+                html += `<button class="btn btn-outline btn-sm" style="margin-top: 4px;" onclick="loadMore('pos')">${t('showMore')} (${filtered.length - viewLimit.pos})</button>`;
+            }
+            grid.innerHTML = html;
         }
 
         function addToCart(id) {
-            const prod = products.find(p => p.id === id);
+            const prod = productById.get(id);
             if (!prod) return;
             const exists = cart.find(c => c.id === id);
+            const nextQty = exists ? exists.qty + 1 : 1;
+
+            if (typeof prod.stock === 'number' && nextQty > prod.stock) {
+                showToast(lang === 'mm'
+                    ? `⚠️ ${prod.name} လက်ကျန် (${prod.stock}) ထက် ကျော်နေပါသည်`
+                    : `⚠️ ${prod.name} exceeds stock (${prod.stock})`, 'warn');
+            }
+
             if (exists) exists.qty++;
             else cart.push({ id: prod.id, name: prod.name, cost: Number(prod.cost || 0), price: Number(prod.price), qty: 1 });
-            playBeep(760, 0.05);
+
+            playBeep(760, 0.045);
             renderCart();
+            renderProducts();
         }
 
         function updateQty(id, delta) {
@@ -1605,6 +1989,7 @@
             item.qty += delta;
             if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
             renderCart();
+            renderProducts();
         }
 
         function setExactQty(id) {
@@ -1613,12 +1998,10 @@
             const val = prompt(lang === 'mm' ? `${item.name} အရေအတွက် ရိုက်ထည့်ပါ:` : `Enter quantity for ${item.name}:`, item.qty);
             if (val === null) return;
             const n = parseInt(val, 10);
-            if (isNaN(n) || n <= 0) {
-                cart = cart.filter(c => c.id !== id);
-            } else {
-                item.qty = n;
-            }
+            if (isNaN(n) || n <= 0) cart = cart.filter(c => c.id !== id);
+            else item.qty = n;
             renderCart();
+            renderProducts();
         }
 
         function clearCart() {
@@ -1626,33 +2009,54 @@
             document.getElementById('cartDiscount').value = '';
             document.getElementById('customerPaid').value = '';
             renderCart();
+            renderProducts();
         }
 
         function getCartTotals() {
             const subtotal = cart.reduce((s, c) => s + (c.price * c.qty), 0);
             const totalCost = cart.reduce((s, c) => s + (c.cost * c.qty), 0);
-            const discount = Math.max(0, Number(document.getElementById('cartDiscount').value) || 0);
+            const rawDiscount = Math.max(0, Number(document.getElementById('cartDiscount').value) || 0);
+            const discount = Math.min(subtotal, rawDiscount);
             const grandTotal = Math.max(0, subtotal - discount);
             const paid = Math.max(0, Number(document.getElementById('customerPaid').value) || 0);
-            const change = paid >= grandTotal ? (paid - grandTotal) : 0;
-            return { subtotal, totalCost, discount, grandTotal, paid, change };
+            const diff = paid - grandTotal;
+            return { subtotal, totalCost, discount, grandTotal, paid, change: Math.max(0, diff), shortage: paid > 0 && diff < 0 ? Math.abs(diff) : 0 };
         }
 
         function setQuickPaid(val) {
             const { grandTotal } = getCartTotals();
             document.getElementById('customerPaid').value = val === 'exact' ? grandTotal : val;
-            renderCart();
+            renderCartTotalsOnly();
+        }
+
+        function renderCartTotalsOnly() {
+            const tTotals = getCartTotals();
+            document.getElementById('cartTotal').innerText = tTotals.grandTotal.toLocaleString() + ' Ks';
+            const lbl = document.getElementById('changeLabel');
+            const disp = document.getElementById('changeDueDisplay');
+            if (tTotals.shortage > 0) {
+                lbl.innerText = t('shortageDue');
+                disp.innerText = '-' + tTotals.shortage.toLocaleString() + ' Ks';
+                disp.style.color = 'var(--danger)';
+            } else {
+                lbl.innerText = t('changeDue');
+                disp.innerText = tTotals.change.toLocaleString() + ' Ks';
+                disp.style.color = 'var(--success)';
+            }
         }
 
         function renderCart() {
             const box = document.getElementById('cartContainer');
+            const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+            document.getElementById('cartItemCount').innerText = totalQty;
+
             if (cart.length === 0) {
-                box.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 16px 0;">${t('emptyCart')}</div>`;
+                box.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 14px 0;">${t('emptyCart')}</div>`;
             } else {
                 box.innerHTML = cart.map(c => `
                     <div class="cart-row">
-                        <div>
-                            <div style="font-size: 13px; font-weight: 800;">${esc(c.name)}</div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
                             <div style="font-size: 11px; color: var(--gold-light);">${c.price.toLocaleString()} × ${c.qty} = ${(c.price * c.qty).toLocaleString()} Ks</div>
                         </div>
                         <div class="qty-box">
@@ -1663,18 +2067,15 @@
                     </div>
                 `).join('');
             }
-
-            const tTotals = getCartTotals();
-            document.getElementById('cartTotal').innerText = tTotals.grandTotal.toLocaleString() + ' Ks';
-            document.getElementById('changeDueDisplay').innerText = tTotals.change.toLocaleString() + ' Ks';
+            renderCartTotalsOnly();
         }
 
-        // --- CASH & CREDIT CHECKOUT + RECEIPT ---
+        // ==================== CASH & CREDIT CHECKOUT + RECEIPT ====================
         let lastReceiptObj = null;
 
         function openCreditCheckoutModal() {
             if (cart.length === 0) {
-                alert(lang === 'mm' ? "ဘောင်ချာထဲတွင် ပစ္စည်းမရှိသေးပါ။" : "Cart is empty.");
+                showToast(lang === 'mm' ? "ဘောင်ချာထဲတွင် ပစ္စည်းမရှိသေးပါ" : "Cart is empty", 'warn');
                 return;
             }
             const tTotals = getCartTotals();
@@ -1683,12 +2084,13 @@
             document.getElementById('ccPhone').value = '';
             document.getElementById('ccNote').value = '';
             document.getElementById('creditCheckoutModal').classList.add('open');
+            setTimeout(() => document.getElementById('ccName').focus(), 60);
         }
 
         function confirmCreditCheckout() {
             const customerName = document.getElementById('ccName').value.trim();
             if (!customerName) {
-                alert(lang === 'mm' ? "ဖောက်သည်အမည် ထည့်သွင်းပါ။" : "Please enter customer name.");
+                showToast(lang === 'mm' ? "ဖောက်သည်အမည် ထည့်သွင်းပါ" : "Please enter customer name", 'err');
                 return;
             }
             const phone = document.getElementById('ccPhone').value.trim();
@@ -1699,46 +2101,56 @@
 
         function checkout(mode = 'cash', creditInfo = null) {
             if (cart.length === 0) {
-                alert(lang === 'mm' ? "ဘောင်ချာထဲတွင် ပစ္စည်းမရှိသေးပါ။" : "Cart is empty.");
+                showToast(lang === 'mm' ? "ဘောင်ချာထဲတွင် ပစ္စည်းမရှိသေးပါ" : "Cart is empty", 'warn');
                 return;
             }
             const tTotals = getCartTotals();
+            if (mode === 'cash' && tTotals.shortage > 0) {
+                const ok = confirm(lang === 'mm'
+                    ? `ပေးငွေ ${tTotals.shortage.toLocaleString()} Ks လိုနေပါသည်။ ဆက်လက်ငွေရှင်းမလား?`
+                    : `Customer paid is short by ${tTotals.shortage.toLocaleString()} Ks. Continue anyway?`);
+                if (!ok) return;
+            }
+
             const profit = tTotals.grandTotal - tTotals.totalCost;
-            const receiptNo = 'SPE-' + String(Date.now()).slice(-6);
             const now = new Date();
-            const isoDate = now.toISOString().slice(0, 10);
+            const receiptNo = 'SPE-' + String(now.getTime()).slice(-6);
+            const isoDate = getLocalISODate(now);
             const dateStr = now.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
 
-            // Deduct Stock
+            // Deduct Stock using O(1) Map
             cart.forEach(item => {
-                const p = products.find(x => x.id === item.id);
+                const p = productById.get(item.id);
                 if (p && typeof p.stock === 'number') {
                     p.stock = Math.max(0, p.stock - item.qty);
                 }
             });
 
-            // Save Sale Record
+            const actualPaid = mode === 'credit' ? 0 : (tTotals.paid || tTotals.grandTotal);
+            const actualChange = mode === 'credit' ? 0 : tTotals.change;
             const itemsSummary = cart.map(c => `${c.name} x${c.qty}`).join(', ');
+
             const saleRecord = {
-                id: Date.now(),
+                id: now.getTime(),
                 receiptNo,
                 isoDate,
                 date: dateStr,
                 payMode: mode,
                 customer: creditInfo ? creditInfo.customerName : 'Cash Customer',
-                items: [...cart],
+                items: JSON.parse(JSON.stringify(cart)),
                 subtotal: tTotals.subtotal,
                 discount: tTotals.discount,
                 total: tTotals.grandTotal,
+                paid: actualPaid,
+                change: actualChange,
                 cost: tTotals.totalCost,
                 profit
             };
             sales.unshift(saleRecord);
 
-            // If Credit Sale, add to Customer Credit Book
             if (mode === 'credit' && creditInfo) {
                 credits.unshift({
-                    id: Date.now() + 2,
+                    id: now.getTime() + 2,
                     customer: creditInfo.customerName,
                     phone: creditInfo.phone,
                     amount: tTotals.grandTotal,
@@ -1753,28 +2165,26 @@
 
             setStore('spe_products', products);
             setStore('spe_sales', sales);
+            updateNavBadges();
+            markAllDirtyExcept('pos');
 
-            playBeep(1040, 0.12);
+            playBeep(1040, 0.1);
 
             lastReceiptObj = {
                 receiptNo,
                 dateStr,
                 mode,
                 customer: creditInfo ? creditInfo.customerName : '',
-                items: [...cart],
+                items: saleRecord.items,
                 discount: tTotals.discount,
                 total: tTotals.grandTotal,
-                paid: mode === 'credit' ? 0 : (tTotals.paid || tTotals.grandTotal),
-                change: mode === 'credit' ? 0 : tTotals.change
+                paid: actualPaid,
+                change: actualChange
             };
 
             showReceiptModal(lastReceiptObj);
-
             clearCart();
-            renderProducts();
-            renderInventory();
-            renderCredits();
-            if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+            triggerAutoUpload();
         }
 
         function formatReceiptText(r) {
@@ -1785,8 +2195,7 @@ Date: ${r.dateStr}${r.customer ? `\nCustomer: ${r.customer} (CREDIT)` : ''}
 ------------------------
 ${lines.join('\n')}
 ------------------------
-Discount: -${r.discount.toLocaleString()} Ks
-TOTAL: ${r.total.toLocaleString()} Ks
+${r.discount > 0 ? `Discount: -${r.discount.toLocaleString()} Ks\n` : ''}TOTAL: ${r.total.toLocaleString()} Ks
 ${r.mode === 'credit' ? 'STATUS: UNPAID (အကြွေးမှတ်ထားသည်)' : `Paid: ${r.paid.toLocaleString()} Ks\nChange: ${r.change.toLocaleString()} Ks`}
 Thank you for shopping!`;
         }
@@ -1798,15 +2207,20 @@ Thank you for shopping!`;
 
         function copyReceiptText() {
             if (!lastReceiptObj) return;
-            navigator.clipboard?.writeText(formatReceiptText(lastReceiptObj));
-            alert(lang === 'mm' ? "ဘောင်ချာ Copy ကူးပြီးပါပြီ!" : "Receipt copied!");
+            copyText(formatReceiptText(lastReceiptObj), lang === 'mm' ? "📋 ဘောင်ချာ Copy ကူးပြီးပါပြီ" : "📋 Receipt copied!");
+        }
+
+        function printReceipt() {
+            if (!lastReceiptObj) return;
+            document.getElementById('printReceiptArea').innerText = formatReceiptText(lastReceiptObj);
+            window.print();
         }
 
         function downloadReceiptPNG() {
             if (!lastReceiptObj) return;
             const r = lastReceiptObj;
             const lineHeight = 24;
-            const height = 270 + r.items.length * lineHeight;
+            const height = 275 + r.items.length * lineHeight;
             const canvas = document.createElement('canvas');
             canvas.width = 420;
             canvas.height = height;
@@ -1851,7 +2265,18 @@ Thank you for shopping!`;
             ctx.moveTo(24, y);
             ctx.lineTo(396, y);
             ctx.stroke();
-            y += 26;
+            y += 24;
+
+            if (r.discount > 0) {
+                ctx.font = '13px sans-serif';
+                ctx.fillStyle = '#dc2626';
+                ctx.fillText('Discount:', 24, y);
+                ctx.textAlign = 'right';
+                ctx.fillText(`-${r.discount.toLocaleString()} Ks`, 396, y);
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#111827';
+                y += 22;
+            }
 
             ctx.font = 'bold 17px sans-serif';
             ctx.fillText('TOTAL:', 24, y);
@@ -1872,26 +2297,31 @@ Thank you for shopping!`;
             ctx.textAlign = 'center';
             ctx.fillStyle = '#6b7280';
             ctx.font = '12px sans-serif';
-            ctx.fillText('ကျေးဇူးတင်ပါသည် — Shwe Phyo Eain', 210, height - 24);
+            ctx.fillText('ကျေးဇူးတင်ပါသည် — Shwe Phyo Eain', 210, height - 22);
 
             const a = document.createElement('a');
             a.href = canvas.toDataURL('image/png');
             a.download = `${r.receiptNo}.png`;
             a.click();
+            showToast(lang === 'mm' ? '🖼️ PNG ဘောင်ချာ သိမ်းပြီးပါပြီ' : '🖼️ Receipt PNG saved', 'ok');
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('open');
         }
 
-        // --- CAMERA BARCODE SCANNER ---
+        // ==================== THROTTLED CAMERA BARCODE SCANNER ====================
         let scannerStream = null;
         let scannerTarget = 'pos';
         let scanLoopActive = false;
+        let scanTimer = null;
+        let lastScanCode = '';
+        let lastScanAt = 0;
 
         async function openScanner(target) {
             scannerTarget = target;
             document.getElementById('manualBarcodeInput').value = '';
+            document.getElementById('continuousScanWrap').style.display = target === 'pos' ? 'flex' : 'none';
             document.getElementById('scannerStatus').innerText = lang === 'mm' ? 'ကင်မရာ ဖွင့်နေပါသည်...' : 'Opening camera...';
             document.getElementById('scannerModal').classList.add('open');
 
@@ -1912,18 +2342,27 @@ Thank you for shopping!`;
                         : 'Align barcode on the red laser line';
                     scanLoopActive = true;
 
-                    const detectLoop = async () => {
+                    // Throttled 180ms loop (prevents phone overheating & lag)
+                    const detectStep = async () => {
                         if (!scanLoopActive) return;
                         try {
-                            const codes = await detector.detect(video);
-                            if (codes.length > 0 && codes[0].rawValue) {
-                                handleScannedCode(codes[0].rawValue);
-                                return;
+                            if (video.readyState >= 2) {
+                                const codes = await detector.detect(video);
+                                if (codes.length > 0 && codes[0].rawValue) {
+                                    const code = codes[0].rawValue.trim();
+                                    const now = Date.now();
+                                    if (code !== lastScanCode || now - lastScanAt > 1200) {
+                                        lastScanCode = code;
+                                        lastScanAt = now;
+                                        handleScannedCode(code);
+                                        if (!scanLoopActive) return;
+                                    }
+                                }
                             }
                         } catch (e) {}
-                        requestAnimationFrame(detectLoop);
+                        if (scanLoopActive) scanTimer = setTimeout(detectStep, 180);
                     };
-                    requestAnimationFrame(detectLoop);
+                    scanTimer = setTimeout(detectStep, 180);
                 } else {
                     document.getElementById('scannerStatus').innerText = lang === 'mm'
                         ? 'Auto-scan မရပါက အောက်တွင် Barcode နံပါတ် ရိုက်ထည့်ပါ'
@@ -1932,41 +2371,49 @@ Thank you for shopping!`;
             } catch (err) {
                 document.getElementById('scannerStatus').innerText = lang === 'mm'
                     ? 'ကင်မရာ ခွင့်ပြုချက် မရပါ (အောက်တွင် Barcode နံပါတ် ရိုက်ထည့်ပါ)'
-                    : 'Camera permission unavailable — enter barcode manually below';
+                    : 'Camera unavailable — enter barcode manually below';
             }
         }
 
         function closeScanner() {
             scanLoopActive = false;
+            if (scanTimer) { clearTimeout(scanTimer); scanTimer = null; }
             if (scannerStream) {
-                scannerStream.getTracks().forEach(t => t.stop());
+                scannerStream.getTracks().forEach(tr => tr.stop());
                 scannerStream = null;
             }
             closeModal('scannerModal');
         }
 
         function submitManualBarcode() {
-            const val = document.getElementById('manualBarcodeInput').value.trim();
-            if (val) handleScannedCode(val);
+            const input = document.getElementById('manualBarcodeInput');
+            const val = input.value.trim();
+            if (val) {
+                input.value = '';
+                handleScannedCode(val);
+            }
         }
 
         function handleScannedCode(code) {
-            playBeep(1100, 0.1);
-            closeScanner();
+            playBeep(1100, 0.08);
+            const continuous = scannerTarget === 'pos' && document.getElementById('continuousScanCheck').checked;
+            if (!continuous) closeScanner();
+
             if (scannerTarget === 'inv') {
                 document.getElementById('pBarcode').value = code;
-                alert((lang === 'mm' ? 'Barcode မှတ်ပြီးပါပြီ: ' : 'Barcode captured: ') + code);
+                showToast((lang === 'mm' ? '📷 Barcode မှတ်ပြီး: ' : '📷 Barcode captured: ') + code, 'ok');
             } else {
-                const match = products.find(p => p.barcode && p.barcode.trim() === code.trim());
+                const match = productByBarcode.get(code.trim());
                 if (match) {
                     addToCart(match.id);
-                    alert((lang === 'mm' ? '✅ ဘောင်ချာထဲ ထည့်ပြီး: ' : '✅ Added to bill: ') + match.name);
+                    showToast((lang === 'mm' ? '✅ ထည့်ပြီး: ' : '✅ Added: ') + match.name, 'ok');
                 } else {
+                    if (continuous) closeScanner();
                     const ask = lang === 'mm'
                         ? `Barcode (${code}) မတွေ့ပါ။ ပစ္စည်းအသစ်အဖြစ် ထည့်မလား?`
                         : `Barcode (${code}) not found. Add as a new product?`;
                     if (confirm(ask)) {
-                        document.querySelectorAll('.nav-btn')[1].click();
+                        document.querySelector('.nav-btn[data-page="inv"]').click();
                         document.getElementById('pBarcode').value = code;
                         document.getElementById('pName').focus();
                     }
@@ -1974,23 +2421,31 @@ Thank you for shopping!`;
             }
         }
 
-        // --- INVENTORY & RESTOCK LIST ---
+        // ==================== INVENTORY & QUICK RESTOCK ====================
         function saveProduct() {
             const name = document.getElementById('pName').value.trim();
             const barcode = document.getElementById('pBarcode').value.trim();
-            const cost = Number(document.getElementById('pCost').value) || 0;
-            const price = Number(document.getElementById('pPrice').value) || 0;
+            const cost = Math.max(0, Number(document.getElementById('pCost').value) || 0);
+            const price = Math.max(0, Number(document.getElementById('pPrice').value) || 0);
             const stockRaw = document.getElementById('pStock').value.trim();
-            const stock = stockRaw === '' ? 50 : Number(stockRaw);
+            const stock = stockRaw === '' ? 50 : Math.max(0, parseInt(stockRaw, 10) || 0);
             const category = document.getElementById('pCat').value;
 
             if (!name || price <= 0) {
-                alert(lang === 'mm' ? "ပစ္စည်းအမည်နှင့် ရောင်းဈေး ထည့်သွင်းပါ။" : "Please enter product name and selling price.");
+                showToast(lang === 'mm' ? "ပစ္စည်းအမည်နှင့် ရောင်းဈေး ထည့်သွင်းပါ" : "Enter product name & selling price", 'err');
                 return;
             }
 
+            if (barcode) {
+                const dup = productByBarcode.get(barcode);
+                if (dup && dup.id !== editingProductId) {
+                    showToast(lang === 'mm' ? `⚠️ Barcode သည် "${dup.name}" နှင့် ထပ်နေပါသည်` : `⚠️ Barcode already used by "${dup.name}"`, 'warn');
+                    return;
+                }
+            }
+
             if (editingProductId) {
-                const p = products.find(x => x.id === editingProductId);
+                const p = productById.get(editingProductId);
                 if (p) {
                     p.name = name;
                     p.barcode = barcode;
@@ -1999,19 +2454,35 @@ Thank you for shopping!`;
                     p.stock = stock;
                     p.category = category;
                 }
+                showToast(lang === 'mm' ? '✏️ ပစ္စည်းစာရင်း ပြင်ဆင်ပြီးပါပြီ' : '✏️ Product updated', 'ok');
             } else {
                 products.unshift({ id: Date.now(), name, barcode, cost, price, stock, category });
+                showToast(lang === 'mm' ? '💾 ပစ္စည်းအသစ် ထည့်သွင်းပြီးပါပြီ' : '💾 Product added', 'ok');
             }
 
             setStore('spe_products', products);
+            rebuildProductIndex();
             resetInvForm();
-            renderProducts();
+            markAllDirtyExcept('inv');
             renderInventory();
-            if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+            triggerAutoUpload();
+        }
+
+        function quickAddStock(id, delta) {
+            const p = productById.get(id);
+            if (!p) return;
+            p.stock = Math.max(0, (Number(p.stock) || 0) + delta);
+            setStore('spe_products', products);
+            updateNavBadges();
+            markAllDirtyExcept('inv');
+            renderInventory();
+            playBeep(900, 0.04);
+            showToast(`${p.name}: Stock → ${p.stock}`, 'ok');
+            triggerAutoUpload();
         }
 
         function editProduct(id) {
-            const p = products.find(x => x.id === id);
+            const p = productById.get(id);
             if (!p) return;
             editingProductId = id;
             document.getElementById('pName').value = p.name;
@@ -2040,11 +2511,18 @@ Thank you for shopping!`;
             if (confirm(lang === 'mm' ? "ဒီပစ္စည်းကို စာရင်းထဲမှ ဖျက်မှာ သေချာပါသလား?" : "Delete this product?")) {
                 products = products.filter(p => p.id !== id);
                 setStore('spe_products', products);
-                renderProducts();
+                rebuildProductIndex();
+                markAllDirtyExcept('inv');
                 renderInventory();
-                if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+                showToast(lang === 'mm' ? '🗑️ ပစ္စည်း ဖျက်ပြီးပါပြီ' : '🗑️ Product deleted', 'warn');
+                triggerAutoUpload();
             }
         }
+
+        const debouncedRenderInventory = debounce(() => {
+            viewLimit.inv = PAGE_SIZE;
+            renderInventory();
+        }, 90);
 
         function renderInventory() {
             const q = document.getElementById('invSearch').value.toLowerCase().trim();
@@ -2056,9 +2534,11 @@ Thank you for shopping!`;
             document.getElementById('lowStockCountText').innerText = `${lowItems.length} ${lang === 'mm' ? 'မျိုး' : 'items'}`;
 
             const filtered = products.filter(p => {
-                const matchText = p.name.toLowerCase().includes(q) || (p.barcode && p.barcode.toLowerCase().includes(q));
-                const matchLow = mode === 'ALL' || (typeof p.stock === 'number' && p.stock <= 5);
-                return matchText && matchLow;
+                const matchText = !q || p.name.toLowerCase().includes(q) || (p.barcode && String(p.barcode).toLowerCase().includes(q));
+                const matchMode = mode === 'ALL'
+                    || (mode === 'LOW' && typeof p.stock === 'number' && p.stock <= 5)
+                    || (mode === 'OUT' && typeof p.stock === 'number' && p.stock <= 0);
+                return matchText && matchMode;
             });
 
             if (filtered.length === 0) {
@@ -2066,29 +2546,37 @@ Thank you for shopping!`;
                 return;
             }
 
-            list.innerHTML = filtered.map(p => {
+            const slice = filtered.slice(0, viewLimit.inv);
+            let html = slice.map(p => {
                 const profit = Number(p.price) - Number(p.cost || 0);
                 const low = typeof p.stock === 'number' && p.stock <= 5;
                 return `
                     <div class="item-card">
-                        <div>
+                        <div style="min-width: 0; flex: 1;">
                             <div style="font-weight: 800; font-size: 14px;">${esc(p.name)}</div>
                             <div class="sensitive" style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">
-                                Cost: ${Number(p.cost || 0).toLocaleString()} | Price: <strong style="color: var(--gold-light);">${Number(p.price).toLocaleString()}</strong> | Profit: <span style="color: var(--success);">+${profit.toLocaleString()}</span>
+                                Cost: ${Number(p.cost || 0).toLocaleString()} | Price: <strong style="color: var(--gold-light);">${Number(p.price).toLocaleString()}</strong> | Profit: <span style="color: ${profit >= 0 ? 'var(--success)' : 'var(--danger)'};">${profit >= 0 ? '+' : ''}${profit.toLocaleString()}</span>
                             </div>
-                            <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px;">
+                            <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; align-items: center;">
                                 <span class="badge ${low ? 'badge-low' : ''}">Stock: ${p.stock ?? '∞'}</span>
                                 <span class="badge">${esc(getCatLabel(p.category))}</span>
                                 ${p.barcode ? `<span class="badge">🏷️ ${esc(p.barcode)}</span>` : ''}
+                                <button class="pill-btn" style="padding: 2px 7px; font-size: 10px;" onclick="quickAddStock(${p.id}, 1)">+1</button>
+                                <button class="pill-btn" style="padding: 2px 7px; font-size: 10px;" onclick="quickAddStock(${p.id}, 10)">+10</button>
                             </div>
                         </div>
-                        <div style="display: flex; gap: 5px;">
+                        <div style="display: flex; gap: 5px; flex-shrink: 0;">
                             <button class="icon-btn" onclick="editProduct(${p.id})">✏️</button>
                             <button class="icon-btn" style="color: var(--danger);" onclick="deleteProduct(${p.id})">🗑️</button>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            if (filtered.length > viewLimit.inv) {
+                html += `<button class="btn btn-outline btn-sm" style="margin-top: 4px;" onclick="loadMore('inv')">${t('showMore')} (${filtered.length - viewLimit.inv})</button>`;
+            }
+            list.innerHTML = html;
         }
 
         let lastRestockText = '';
@@ -2107,132 +2595,199 @@ Thank you for shopping!`;
         }
 
         function copyRestockList() {
-            navigator.clipboard?.writeText(lastRestockText);
-            alert(lang === 'mm' ? "အဝယ်စာရင်း Copy ကူးပြီးပါပြီ!" : "Restock list copied!");
+            copyText(lastRestockText, lang === 'mm' ? "📋 အဝယ်စာရင်း Copy ကူးပြီးပါပြီ" : "📋 Restock list copied!");
         }
 
-        // --- CUSTOMER CREDIT BOOK ---
+        // ==================== CUSTOMER CREDIT BOOK ====================
         function addManualCredit() {
             const customer = document.getElementById('cName').value.trim();
             const phone = document.getElementById('cPhone').value.trim();
-            const amount = Number(document.getElementById('cAmount').value) || 0;
+            const amount = Math.max(0, Number(document.getElementById('cAmount').value) || 0);
             const note = document.getElementById('cNote').value.trim();
 
             if (!customer || amount <= 0) {
-                alert(lang === 'mm' ? "ဖောက်သည်အမည်နှင့် အကြွေးပမာဏ မှန်ကန်စွာ ထည့်ပါ။" : "Enter valid customer name and amount.");
+                showToast(lang === 'mm' ? "ဖောက်သည်အမည်နှင့် အကြွေးပမာဏ ထည့်ပါ" : "Enter valid customer name and amount", 'err');
                 return;
             }
 
             const now = new Date();
             credits.unshift({
-                id: Date.now(),
+                id: now.getTime(),
                 customer,
                 phone,
                 amount,
                 paid: 0,
                 note: note || (lang === 'mm' ? 'အကြွေးစာရင်း' : 'Credit Entry'),
-                isoDate: now.toISOString().slice(0, 10),
+                isoDate: getLocalISODate(now),
                 date: now.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' }),
                 settled: false
             });
 
             setStore('spe_credits', credits);
+            updateNavBadges();
             document.getElementById('cName').value = '';
             document.getElementById('cPhone').value = '';
             document.getElementById('cAmount').value = '';
             document.getElementById('cNote').value = '';
+            markAllDirtyExcept('credit');
             renderCredits();
-            if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+            showToast(lang === 'mm' ? '📒 အကြွေးစာရင်း သွင်းပြီးပါပြီ' : '📒 Credit entry saved', 'ok');
+            triggerAutoUpload();
         }
 
-        function repayCredit(id) {
+        function repayCredit(id, full = false) {
             const c = credits.find(x => x.id === id);
             if (!c) return;
-            const remaining = c.amount - (c.paid || 0);
-            const promptMsg = lang === 'mm'
-                ? `${c.customer} ၏ ကျန်ငွေ: ${remaining.toLocaleString()} Ks\nပြန်ဆပ်ငွေ ပမာဏ ရိုက်ထည့်ပါ:`
-                : `${c.customer}'s remaining balance: ${remaining.toLocaleString()} Ks\nEnter repayment amount:`;
-            const payStr = prompt(promptMsg, remaining);
-            if (payStr === null) return;
-            const payAmt = Number(payStr) || 0;
-            if (payAmt <= 0) return;
+            const remaining = Math.max(0, c.amount - (c.paid || 0));
+            if (remaining <= 0) return;
 
-            c.paid = (c.paid || 0) + payAmt;
+            let payAmt = remaining;
+            if (!full) {
+                const promptMsg = lang === 'mm'
+                    ? `${c.customer} ၏ ကျန်ငွေ: ${remaining.toLocaleString()} Ks\nပြန်ဆပ်ငွေ ပမာဏ ရိုက်ထည့်ပါ:`
+                    : `${c.customer}'s remaining balance: ${remaining.toLocaleString()} Ks\nEnter repayment amount:`;
+                const payStr = prompt(promptMsg, remaining);
+                if (payStr === null) return;
+                payAmt = Math.min(remaining, Math.max(0, Number(payStr) || 0));
+                if (payAmt <= 0) return;
+            } else {
+                if (!confirm(lang === 'mm'
+                    ? `${c.customer} ၏ ကျန်ငွေ ${remaining.toLocaleString()} Ks အကျေဆပ်ပြီးဟု မှတ်မလား?`
+                    : `Mark ${c.customer}'s ${remaining.toLocaleString()} Ks balance as fully paid?`)) return;
+            }
+
+            c.paid = Math.min(c.amount, (c.paid || 0) + payAmt);
             if (c.paid >= c.amount) c.settled = true;
+            c.lastPaidDate = getLocalISODate();
             setStore('spe_credits', credits);
+            updateNavBadges();
+            markAllDirtyExcept('credit');
             renderCredits();
-            if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+            playBeep(1040, 0.08);
+            showToast(lang === 'mm' ? `✅ ${payAmt.toLocaleString()} Ks ပြန်ဆပ်မှတ်ပြီး` : `✅ Recorded ${payAmt.toLocaleString()} Ks repayment`, 'ok');
+            triggerAutoUpload();
         }
 
         function deleteCredit(id) {
             if (confirm(lang === 'mm' ? "ဒီအကြွေးမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?" : "Delete this credit record?")) {
                 credits = credits.filter(x => x.id !== id);
                 setStore('spe_credits', credits);
+                updateNavBadges();
+                markAllDirtyExcept('credit');
                 renderCredits();
-                if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+                showToast(lang === 'mm' ? '🗑️ အကြွေးမှတ်တမ်း ဖျက်ပြီး' : '🗑️ Credit record deleted', 'warn');
+                triggerAutoUpload();
             }
         }
 
+        const debouncedRenderCredits = debounce(() => {
+            viewLimit.credit = PAGE_SIZE;
+            renderCredits();
+        }, 90);
+
         function renderCredits() {
             const q = document.getElementById('creditSearch').value.toLowerCase().trim();
+            const filterMode = document.getElementById('creditFilterMode').value;
             const activeCredits = credits.filter(c => !c.settled && (c.amount - (c.paid || 0)) > 0);
             const totalDue = activeCredits.reduce((s, c) => s + (c.amount - (c.paid || 0)), 0);
 
             document.getElementById('totalCreditDue').innerText = totalDue.toLocaleString() + ' Ks';
             document.getElementById('creditCustomerCount').innerText = `${activeCredits.length} ${lang === 'mm' ? 'ဦး' : ''}`;
 
-            const filtered = credits.filter(c => c.customer.toLowerCase().includes(q));
+            const filtered = credits.filter(c => {
+                const matchText = !q || c.customer.toLowerCase().includes(q) || (c.phone && c.phone.includes(q));
+                const isUnpaid = !c.settled && (c.amount - (c.paid || 0)) > 0;
+                const matchMode = filterMode === 'ALL' || isUnpaid;
+                return matchText && matchMode;
+            });
+
             const box = document.getElementById('creditList');
             if (filtered.length === 0) {
                 box.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 14px;">${t('noCreditFound')}</div>`;
                 return;
             }
 
-            box.innerHTML = filtered.map(c => {
-                const rem = Math.max(0, c.amount - (c.paid || 0));
+            const slice = filtered.slice(0, viewLimit.credit);
+            let html = slice.map(c => {
+                const paid = Number(c.paid || 0);
+                const rem = Math.max(0, c.amount - paid);
                 const done = c.settled || rem === 0;
+                const pct = c.amount > 0 ? Math.min(100, Math.round((paid / c.amount) * 100)) : 100;
                 const dueLabel = lang === 'mm'
                     ? `ကျန်ငွေ: ${rem.toLocaleString()} Ks (မူလ: ${c.amount.toLocaleString()})`
                     : `Balance: ${rem.toLocaleString()} Ks (Total: ${c.amount.toLocaleString()})`;
                 return `
                     <div class="item-card" style="border-left-color: ${done ? 'var(--success)' : 'var(--warning)'};">
-                        <div>
-                            <div style="font-weight: 800; font-size: 14px;">${esc(c.customer)} ${c.phone ? `<span style="font-size:11px; color:var(--text-muted);">(${esc(c.phone)})</span>` : ''}</div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="font-weight: 800; font-size: 14px;">
+                                ${esc(c.customer)}
+                                ${c.phone ? `<a href="tel:${esc(c.phone)}" style="font-size:11px; color:var(--gold-light); text-decoration:none; margin-left:4px;">📞 ${esc(c.phone)}</a>` : ''}
+                            </div>
                             <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${esc(c.note)} • ${esc(c.date)}</div>
                             <div style="font-size: 12px; font-weight: 800; margin-top: 4px; color: ${done ? 'var(--success)' : 'var(--warning)'};">
                                 ${done ? t('creditSettled') : dueLabel}
                             </div>
+                            ${!done && paid > 0 ? `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>` : ''}
                         </div>
-                        <div style="display: flex; gap: 5px;">
-                            ${!done ? `<button class="pill-btn" onclick="repayCredit(${c.id})">${t('repayBtn')}</button>` : ''}
+                        <div style="display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end;">
+                            ${!done ? `<button class="pill-btn" onclick="repayCredit(${c.id}, false)">${t('repayBtn')}</button>` : ''}
+                            ${!done ? `<button class="pill-btn" style="color: var(--success); border-color: var(--success);" onclick="repayCredit(${c.id}, true)">${t('fullPayBtn')}</button>` : ''}
                             <button class="icon-btn" style="color: var(--danger);" onclick="deleteCredit(${c.id})">🗑️</button>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            if (filtered.length > viewLimit.credit) {
+                html += `<button class="btn btn-outline btn-sm" style="margin-top: 4px;" onclick="loadMore('credit')">${t('showMore')} (${filtered.length - viewLimit.credit})</button>`;
+            }
+            box.innerHTML = html;
         }
 
-        // --- SHOP EXPENSES, TOP PRODUCTS & ANALYTICS ---
+        // ==================== SHOP EXPENSES, PERIOD FILTER & ANALYTICS ====================
+        function setSalesPeriod(period, btn) {
+            salesPeriod = period;
+            viewLimit.sales = PAGE_SIZE;
+            document.querySelectorAll('#salesPeriodChips .chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            renderSalesAnalytics();
+        }
+
+        function matchesPeriod(isoDate) {
+            if (salesPeriod === 'ALL') return true;
+            if (!isoDate) return false;
+            const today = getLocalISODate();
+            if (salesPeriod === 'TODAY') return isoDate === today;
+            if (salesPeriod === 'MONTH') return isoDate.slice(0, 7) === today.slice(0, 7);
+            if (salesPeriod === 'WEEK') {
+                const d = new Date();
+                d.setDate(d.getDate() - 6);
+                return isoDate >= getLocalISODate(d) && isoDate <= today;
+            }
+            return true;
+        }
+
         function addShopExpense() {
             const title = document.getElementById('expTitle').value.trim();
-            const amount = Number(document.getElementById('expAmt').value) || 0;
+            const amount = Math.max(0, Number(document.getElementById('expAmt').value) || 0);
             if (!title || amount <= 0) {
-                alert(lang === 'mm' ? "အသုံးစရိတ် အကြောင်းအရာနှင့် ပမာဏ ထည့်ပါ။" : "Enter expense description and amount.");
+                showToast(lang === 'mm' ? "အသုံးစရိတ် အကြောင်းအရာနှင့် ပမာဏ ထည့်ပါ" : "Enter expense description & amount", 'err');
                 return;
             }
             const now = new Date();
             expenses.unshift({
-                id: Date.now(),
+                id: now.getTime(),
                 title,
                 amount,
-                isoDate: now.toISOString().slice(0, 10),
+                isoDate: getLocalISODate(now),
                 date: now.toLocaleDateString('en-GB')
             });
             setStore('spe_expenses', expenses);
             document.getElementById('expTitle').value = '';
             document.getElementById('expAmt').value = '';
             renderSalesAnalytics();
-            if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+            showToast(lang === 'mm' ? '💸 အသုံးစရိတ် မှတ်ပြီးပါပြီ' : '💸 Expense added', 'ok');
+            triggerAutoUpload();
         }
 
         function deleteShopExpense(id) {
@@ -2240,12 +2795,75 @@ Thank you for shopping!`;
                 expenses = expenses.filter(e => e.id !== id);
                 setStore('spe_expenses', expenses);
                 renderSalesAnalytics();
-                if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
+                showToast(lang === 'mm' ? '🗑️ အသုံးစရိတ် ဖျက်ပြီး' : '🗑️ Expense deleted', 'warn');
+                triggerAutoUpload();
             }
         }
 
+        // Cross-browser rounded rect helper
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            if (ctx.roundRect) {
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, r);
+                ctx.fill();
+                return;
+            }
+            const rad = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.arcTo(x + w, y, x + w, y + h, rad);
+            ctx.arcTo(x + w, y + h, x, y + h, rad);
+            ctx.arcTo(x, y + h, x, y, rad);
+            ctx.arcTo(x, y, x + w, y, rad);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        let lastChartData = { rev: 0, exp: 0, net: 0 };
+        function drawSalesChart() {
+            const c = document.getElementById('salesChart');
+            const rect = c.getBoundingClientRect();
+            const width = Math.max(280, Math.round(rect.width || 360));
+            const height = 155;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            c.width = width * dpr;
+            c.height = height * dpr;
+            const ctx = c.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, width, height);
+
+            const { rev, exp, net } = lastChartData;
+            const max = Math.max(rev, exp, Math.abs(net), 1);
+            const barW = Math.min(62, Math.floor(width / 6));
+            const colStep = width / 3;
+
+            const bars = [
+                { label: lang === 'mm' ? 'ရောင်းရငွေ' : 'Revenue', val: rev, color: '#d4af37' },
+                { label: lang === 'mm' ? 'အသုံးစရိတ်' : 'Expenses', val: exp, color: '#ef4444' },
+                { label: lang === 'mm' ? 'အသားတင်အမြတ်' : 'Net Profit', val: Math.max(0, net), color: '#10b981' }
+            ];
+
+            bars.forEach((b, i) => {
+                const cx = colStep * i + colStep / 2;
+                const x = cx - barW / 2;
+                const h = Math.max(5, (b.val / max) * 94);
+                ctx.fillStyle = b.color;
+                drawRoundRect(ctx, x, 124 - h, barW, h, 8);
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(b.val.toLocaleString(), cx, 116 - h);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.fillText(b.label, cx, 144);
+            });
+        }
+
         function renderSalesAnalytics() {
-            const todayIso = new Date().toISOString().slice(0, 10);
+            const todayIso = getLocalISODate();
             const todaySales = sales.filter(s => (s.isoDate || '') === todayIso);
             const todayRev = todaySales.reduce((s, x) => s + Number(x.total || 0), 0);
             const todayExp = expenses.filter(e => (e.isoDate || '') === todayIso).reduce((s, e) => s + Number(e.amount || 0), 0);
@@ -2257,50 +2875,30 @@ Thank you for shopping!`;
             document.getElementById('eodProfit').innerText = `${todayProfit.toLocaleString()} Ks`;
             document.getElementById('eodCredit').innerText = `${todayCredit.toLocaleString()} Ks`;
 
-            const rev = sales.reduce((s, x) => s + Number(x.total || 0), 0);
-            const grossProfit = sales.reduce((s, x) => s + Number(x.profit || 0), 0);
-            const totalShopExp = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+            // Period-filtered metrics
+            const pSales = sales.filter(s => matchesPeriod(s.isoDate));
+            const pExpenses = expenses.filter(e => matchesPeriod(e.isoDate));
+
+            const rev = pSales.reduce((s, x) => s + Number(x.total || 0), 0);
+            const grossProfit = pSales.reduce((s, x) => s + Number(x.profit || 0), 0);
+            const totalShopExp = pExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
             const netProfit = grossProfit - totalShopExp;
 
             document.getElementById('statRevenue').innerText = rev.toLocaleString() + ' Ks';
             document.getElementById('statGrossProfit').innerText = grossProfit.toLocaleString() + ' Ks';
             document.getElementById('statShopExp').innerText = totalShopExp.toLocaleString() + ' Ks';
             document.getElementById('statProfit').innerText = netProfit.toLocaleString() + ' Ks';
-            document.getElementById('salesCount').innerText = sales.length;
+            document.getElementById('salesCount').innerText = pSales.length;
 
-            // Canvas Chart (Revenue vs Expenses vs Net Profit)
-            const c = document.getElementById('salesChart');
-            const ctx = c.getContext('2d');
-            ctx.clearRect(0, 0, c.width, c.height);
-            const max = Math.max(rev, totalShopExp, Math.abs(netProfit), 1);
-
-            const bars = [
-                { label: lang === 'mm' ? 'ရောင်းရငွေ' : 'Revenue', val: rev, color: '#d4af37', x: 75 },
-                { label: lang === 'mm' ? 'အသုံးစရိတ်' : 'Expenses', val: totalShopExp, color: '#ef4444', x: 205 },
-                { label: lang === 'mm' ? 'အသားတင်အမြတ်' : 'Net Profit', val: Math.max(0, netProfit), color: '#10b981', x: 335 }
-            ];
-
-            bars.forEach(b => {
-                const h = (b.val / max) * 100;
-                ctx.fillStyle = b.color;
-                ctx.beginPath();
-                ctx.roundRect(b.x, 130 - h, 56, Math.max(4, h), 8);
-                ctx.fill();
-
-                ctx.fillStyle = '#f8fafc';
-                ctx.font = 'bold 11px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(b.val.toLocaleString(), b.x + 28, 122 - h);
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText(b.label, b.x + 28, 150);
-            });
+            lastChartData = { rev, exp: totalShopExp, net: netProfit };
+            drawSalesChart();
 
             // Shop Expenses List
             const expBox = document.getElementById('shopExpenseList');
-            if (expenses.length === 0) {
+            if (pExpenses.length === 0) {
                 expBox.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 8px;">${t('noExpFound')}</div>`;
             } else {
-                expBox.innerHTML = expenses.slice(0, 10).map(e => `
+                expBox.innerHTML = pExpenses.slice(0, 15).map(e => `
                     <div class="item-card" style="border-left-color: var(--danger); padding: 9px 11px;">
                         <div>
                             <div style="font-size: 13px; font-weight: 800;">${esc(e.title)}</div>
@@ -2314,9 +2912,9 @@ Thank you for shopping!`;
                 `).join('');
             }
 
-            // Top Best-Selling Products Ranking
+            // Top Products
             const tally = {};
-            sales.forEach(s => {
+            pSales.forEach(s => {
                 (s.items || []).forEach(it => {
                     if (!tally[it.name]) tally[it.name] = { qty: 0, rev: 0 };
                     tally[it.name].qty += Number(it.qty || 1);
@@ -2336,26 +2934,35 @@ Thank you for shopping!`;
                 `).join('');
             }
 
-            // History List
+            // Sales History (Paginated)
             const hist = document.getElementById('salesHistoryList');
-            if (sales.length === 0) {
+            if (pSales.length === 0) {
                 hist.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 14px;">${t('noSalesYet')}</div>`;
                 return;
             }
 
-            hist.innerHTML = sales.map(s => `
+            const slice = pSales.slice(0, viewLimit.sales);
+            let html = slice.map(s => `
                 <div class="item-card">
-                    <div>
-                        <div style="font-weight: 800; font-size: 13px;">${esc(s.receiptNo)} • <span style="color: var(--gold-light);">${Number(s.total).toLocaleString()} Ks</span> ${s.payMode === 'credit' ? `<span class="badge" style="color:var(--warning);">${lang === 'mm' ? 'အကြွေး' : 'CREDIT'}</span>` : ''}</div>
-                        <div style="font-size: 11px; color: var(--text-muted);">${esc(s.date)} • ${s.items.length} items</div>
+                    <div style="min-width: 0; flex: 1;">
+                        <div style="font-weight: 800; font-size: 13px;">
+                            ${esc(s.receiptNo)} • <span style="color: var(--gold-light);">${Number(s.total).toLocaleString()} Ks</span>
+                            ${s.payMode === 'credit' ? `<span class="badge badge-warn">${lang === 'mm' ? 'အကြွေး' : 'CREDIT'}</span>` : ''}
+                        </div>
+                        <div style="font-size: 11px; color: var(--text-muted);">${esc(s.date)} • ${(s.items || []).length} items${s.payMode === 'credit' && s.customer ? ` • ${esc(s.customer)}` : ''}</div>
                         <div class="sensitive" style="font-size: 11px; color: var(--success);">Profit: +${Number(s.profit || 0).toLocaleString()} Ks</div>
                     </div>
-                    <div style="display: flex; gap: 5px;">
+                    <div style="display: flex; gap: 5px; flex-shrink: 0;">
                         <button class="icon-btn" onclick="reopenSaleReceipt(${s.id})" title="Receipt">🧾</button>
-                        <button class="icon-btn" style="color: var(--danger);" onclick="deleteSale(${s.id})">🗑️</button>
+                        <button class="icon-btn" style="color: var(--danger);" onclick="deleteSale(${s.id})" title="Void Sale">🗑️</button>
                     </div>
                 </div>
             `).join('');
+
+            if (pSales.length > viewLimit.sales) {
+                html += `<button class="btn btn-outline btn-sm" style="margin-top: 4px;" onclick="loadMore('sales')">${t('showMore')} (${pSales.length - viewLimit.sales})</button>`;
+            }
+            hist.innerHTML = html;
         }
 
         function reopenSaleReceipt(id) {
@@ -2366,17 +2973,17 @@ Thank you for shopping!`;
                 dateStr: s.date,
                 mode: s.payMode || 'cash',
                 customer: s.payMode === 'credit' ? s.customer : '',
-                items: s.items,
+                items: s.items || [],
                 discount: s.discount || 0,
                 total: s.total,
-                paid: s.total,
-                change: 0
+                paid: s.paid !== undefined ? s.paid : s.total,
+                change: s.change !== undefined ? s.change : 0
             };
             showReceiptModal(lastReceiptObj);
         }
 
         function copyEndOfDayReport() {
-            const todayIso = new Date().toISOString().slice(0, 10);
+            const todayIso = getLocalISODate();
             const todaySales = sales.filter(s => (s.isoDate || '') === todayIso);
             const todayRev = todaySales.reduce((s, x) => s + Number(x.total || 0), 0);
             const todayExp = expenses.filter(e => (e.isoDate || '') === todayIso).reduce((s, e) => s + Number(e.amount || 0), 0);
@@ -2389,20 +2996,44 @@ Thank you for shopping!`;
 • Shop Expenses: ${todayExp.toLocaleString()} Ks
 • Net Profit: ${todayProfit.toLocaleString()} Ks
 • Credit Given: ${todayCredit.toLocaleString()} Ks`;
-            navigator.clipboard?.writeText(txt);
-            alert(lang === 'mm' ? "ဆိုင်ပိတ်စာရင်း Copy ကူးပြီးပါပြီ!" : "Closing report copied!");
+            copyText(txt, lang === 'mm' ? "📋 ဆိုင်ပိတ်စာရင်း Copy ကူးပြီးပါပြီ" : "📋 Closing report copied!");
         }
 
         function deleteSale(id) {
-            if (confirm(lang === 'mm' ? "ဒီအရောင်းမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?" : "Delete this sale record?")) {
-                sales = sales.filter(s => s.id !== id);
-                setStore('spe_sales', sales);
-                renderSalesAnalytics();
+            const s = sales.find(x => x.id === id);
+            if (!s) return;
+            if (!confirm(lang === 'mm' ? `ဘောင်ချာ ${s.receiptNo} ကို ဖျက်မှာ သေချာပါသလား?` : `Delete receipt ${s.receiptNo}?`)) return;
+
+            // Offer stock rollback
+            if ((s.items || []).length > 0 && confirm(lang === 'mm' ? 'ရောင်းထားသော ပစ္စည်း Stock များကို ပြန်ပေါင်းထည့်မလား?' : 'Restore sold items back to inventory stock?')) {
+                s.items.forEach(item => {
+                    const p = productById.get(item.id);
+                    if (p && typeof p.stock === 'number') p.stock += Number(item.qty || 0);
+                });
+                setStore('spe_products', products);
+                updateNavBadges();
             }
+
+            sales = sales.filter(x => x.id !== id);
+            setStore('spe_sales', sales);
+            markAllDirtyExcept('sales');
+            renderSalesAnalytics();
+            showToast(lang === 'mm' ? '🗑️ အရောင်းဘောင်ချာ ဖျက်ပြီးပါပြီ' : '🗑️ Sale deleted', 'warn');
+            triggerAutoUpload();
         }
 
-        // --- CLOUD SYNC & BACKGROUND AUTO-REFRESH ---
+        // ==================== CLOUD SYNC (QUEUED & ERROR-SAFE) ====================
         let isSyncBusy = false;
+        let pendingUpload = false;
+
+        function triggerAutoUpload() {
+            if (!autoSync || !cloudBin || !cloudKey) return;
+            if (isSyncBusy) {
+                pendingUpload = true;
+                return;
+            }
+            uploadToCloud(true);
+        }
 
         function saveCloudSettings() {
             cloudBin = document.getElementById('binId').value.trim();
@@ -2410,7 +3041,7 @@ Thank you for shopping!`;
             localStorage.setItem('spe_binId', cloudBin);
             localStorage.setItem('spe_apiKey', cloudKey);
             updateSettingsUI();
-            alert(lang === 'mm' ? "Cloud ဆက်တင် သိမ်းဆည်းပြီးပါပြီ!" : "Cloud settings saved!");
+            showToast(lang === 'mm' ? "☁️ Cloud ဆက်တင် သိမ်းဆည်းပြီး" : "☁️ Cloud settings saved!", 'ok');
         }
 
         function toggleAutoSync() {
@@ -2429,6 +3060,7 @@ Thank you for shopping!`;
             document.getElementById('apiKey').value = cloudKey;
             document.getElementById('autoSyncCheck').checked = autoSync;
             document.getElementById('livePollCheck').checked = livePoll;
+            document.getElementById('soundCheck').checked = soundEnabled;
             document.getElementById('currentPinLabel').innerText = storePin;
             document.getElementById('pinToggleBtn').innerText = `Startup Lock: ${lockOnStart ? 'ON' : 'OFF'}`;
 
@@ -2443,110 +3075,168 @@ Thank you for shopping!`;
         }
 
         async function uploadToCloud(silent = false) {
-            if (!cloudBin || !cloudKey || isSyncBusy) return;
+            if (!cloudBin || !cloudKey) {
+                if (!silent) showToast(lang === 'mm' ? 'Bin ID နှင့် API Key အရင်ထည့်ပါ' : 'Enter Bin ID & API Key first', 'warn');
+                return;
+            }
+            if (isSyncBusy) {
+                pendingUpload = true;
+                return;
+            }
             isSyncBusy = true;
+            pendingUpload = false;
             document.getElementById('cloudStatusText').innerText = '☁️ Uploading...';
             const stamp = new Date().toISOString();
             try {
-                const res = await fetch(`https://api.jsonbin.io/v3/b/${cloudBin}`, {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cloudBin)}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json', 'X-Master-Key': cloudKey },
                     body: JSON.stringify({ products, sales, credits, expenses, updatedAt: stamp })
                 });
-                if (!res.ok) throw new Error();
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 lastRemoteUpdated = stamp;
                 localStorage.setItem('spe_lastRemote', stamp);
                 updateSettingsUI();
-                if (!silent) alert(lang === 'mm' ? "✅ Cloud ပေါ်သို့ အောင်မြင်စွာ တင်ပြီးပါပြီ!" : "✅ Uploaded to Cloud!");
+                if (!silent) showToast(lang === 'mm' ? "✅ Cloud ပေါ်သို့ တင်ပြီးပါပြီ" : "✅ Uploaded to Cloud!", 'ok');
             } catch (e) {
                 updateSettingsUI();
-                if (!silent) alert(lang === 'mm' ? "Upload မအောင်မြင်ပါ။ Bin ID နှင့် API Key ပြန်စစ်ပါ။" : "Upload failed. Check Bin ID & API Key.");
+                if (!silent) showToast(lang === 'mm' ? `Upload မအောင်မြင်ပါ (${e.message})` : `Upload failed (${e.message})`, 'err');
             } finally {
                 isSyncBusy = false;
+                if (pendingUpload) {
+                    pendingUpload = false;
+                    uploadToCloud(true);
+                }
             }
         }
 
         async function downloadFromCloud(silent = false) {
-            if (!cloudBin || !cloudKey || isSyncBusy) return;
+            if (!cloudBin || !cloudKey) {
+                if (!silent) showToast(lang === 'mm' ? 'ဆက်တင်တွင် Bin ID နှင့် API Key အရင်ထည့်ပါ' : 'Setup Cloud keys in Settings first', 'warn');
+                return;
+            }
+            if (isSyncBusy) return;
             isSyncBusy = true;
             if (!silent) document.getElementById('cloudStatusText').innerText = '☁️ Syncing...';
             try {
-                const res = await fetch(`https://api.jsonbin.io/v3/b/${cloudBin}/latest`, {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cloudBin)}/latest`, {
                     headers: { 'X-Master-Key': cloudKey }
                 });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
-                if (data.record) {
-                    const remoteStamp = data.record.updatedAt || '';
-                    if (silent && remoteStamp && remoteStamp === lastRemoteUpdated) {
-                        isSyncBusy = false;
-                        return;
-                    }
-                    if (Array.isArray(data.record.products)) {
-                        products = data.record.products;
-                        setStore('spe_products', products);
-                    }
-                    if (Array.isArray(data.record.sales)) {
-                        sales = data.record.sales;
-                        setStore('spe_sales', sales);
-                    }
-                    if (Array.isArray(data.record.credits)) {
-                        credits = data.record.credits;
-                        setStore('spe_credits', credits);
-                    }
-                    if (Array.isArray(data.record.expenses)) {
-                        expenses = data.record.expenses;
-                        setStore('spe_expenses', expenses);
-                    }
-                    if (remoteStamp) {
-                        lastRemoteUpdated = remoteStamp;
-                        localStorage.setItem('spe_lastRemote', remoteStamp);
-                    }
-                    renderProducts();
-                    renderInventory();
-                    renderCredits();
-                    renderSalesAnalytics();
-                    updateSettingsUI();
-                    if (!silent) alert(lang === 'mm' ? "✅ Cloud ပေါ်မှ နောက်ဆုံးစာရင်းများ ရယူပြီးပါပြီ!" : "✅ Synced latest store data!");
+                if (!data || !data.record) throw new Error('Empty record');
+
+                const remoteStamp = data.record.updatedAt || '';
+                if (silent && remoteStamp && remoteStamp === lastRemoteUpdated) {
+                    return;
                 }
+                if (Array.isArray(data.record.products)) {
+                    products = data.record.products;
+                    setStore('spe_products', products);
+                    rebuildProductIndex();
+                }
+                if (Array.isArray(data.record.sales)) {
+                    sales = data.record.sales;
+                    setStore('spe_sales', sales);
+                }
+                if (Array.isArray(data.record.credits)) {
+                    credits = data.record.credits;
+                    setStore('spe_credits', credits);
+                }
+                if (Array.isArray(data.record.expenses)) {
+                    expenses = data.record.expenses;
+                    setStore('spe_expenses', expenses);
+                }
+                if (remoteStamp) {
+                    lastRemoteUpdated = remoteStamp;
+                    localStorage.setItem('spe_lastRemote', remoteStamp);
+                }
+                updateNavBadges();
+                markAllDirtyExcept(activePage);
+                renderActivePage();
+                updateSettingsUI();
+                if (!silent) showToast(lang === 'mm' ? "✅ Cloud မှ နောက်ဆုံးစာရင်း ရယူပြီး" : "✅ Synced latest data!", 'ok');
             } catch (e) {
                 updateSettingsUI();
-                if (!silent) alert(lang === 'mm' ? "Download မအောင်မြင်ပါ။ အင်တာနက်နှင့် Key ပြန်စစ်ပါ။" : "Download failed. Check connection & keys.");
+                if (!silent) showToast(lang === 'mm' ? `Download မအောင်မြင်ပါ (${e.message})` : `Download failed (${e.message})`, 'err');
             } finally {
                 isSyncBusy = false;
             }
         }
 
-        // Background Live Sync every 15 seconds if enabled
+        // Live Poll only when online and visible
         setInterval(() => {
-            if (livePoll && cloudBin && cloudKey && document.visibilityState === 'visible') {
+            if (livePoll && cloudBin && cloudKey && navigator.onLine && document.visibilityState === 'visible') {
                 downloadFromCloud(true);
             }
         }, 15000);
 
-        // --- CALCULATOR MODAL ---
+        // ==================== UPGRADED CALCULATOR ====================
         let calcStr = '';
+        let calcLastVal = 0;
         function openCalc() { document.getElementById('calcModal').classList.add('open'); }
-        function calcKey(k) {
-            if (k === 'C') calcStr = '';
-            else if (k === 'DEL') calcStr = calcStr.slice(0, -1);
-            else if (k === '=') {
-                try {
-                    const clean = calcStr.replace(/[^0-9+\-*/.]/g, '');
-                    const val = Function('"use strict";return (' + clean + ')')();
-                    calcStr = isFinite(val) ? String(Math.round(val)) : '';
-                } catch (e) { calcStr = ''; }
-            } else calcStr += k;
-            document.getElementById('calcExpr').innerText = calcStr || '0';
-            document.getElementById('calcRes').innerText = calcStr || '0';
+
+        function evalCalcExpr(str) {
+            const clean = str.replace(/[^0-9+\-*/.]/g, '').replace(/[+\-*/.]+$/, '');
+            if (!clean) return 0;
+            const val = Function('"use strict";return (' + clean + ')')();
+            return isFinite(val) ? Math.round(val * 100) / 100 : null;
         }
 
-        // --- BACKUP & RESET ---
+        function calcKey(k) {
+            if (k === 'C') {
+                calcStr = '';
+                calcLastVal = 0;
+            } else if (k === 'DEL') {
+                calcStr = calcStr.slice(0, -1);
+            } else if (k === '=') {
+                try {
+                    const val = evalCalcExpr(calcStr);
+                    if (val !== null) {
+                        calcStr = String(val);
+                        calcLastVal = val;
+                    }
+                } catch (e) {}
+            } else {
+                // Prevent duplicate consecutive operators
+                if (/[+\-*/]/.test(k) && /[+\-*/]$/.test(calcStr)) {
+                    calcStr = calcStr.slice(0, -1) + k;
+                } else {
+                    calcStr += k;
+                }
+            }
+            document.getElementById('calcExpr').innerText = calcStr || '0';
+            try {
+                const live = evalCalcExpr(calcStr);
+                if (live !== null) {
+                    calcLastVal = live;
+                    document.getElementById('calcRes').innerText = live.toLocaleString();
+                } else {
+                    document.getElementById('calcRes').innerText = 'Error';
+                }
+            } catch (e) {
+                document.getElementById('calcRes').innerText = calcStr || '0';
+            }
+        }
+
+        function sendCalcToPaid() {
+            const val = Math.max(0, Math.round(calcLastVal || 0));
+            document.getElementById('customerPaid').value = val;
+            renderCartTotalsOnly();
+            closeModal('calcModal');
+            showToast((lang === 'mm' ? 'ပေးငွေထဲ ထည့်ပြီး: ' : 'Sent to Paid: ') + val.toLocaleString() + ' Ks', 'ok');
+        }
+
+        // ==================== BACKUP & RESET ====================
         function exportBackupJSON() {
             const blob = new Blob([JSON.stringify({ products, sales, credits, expenses }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `ShwePhyoEain_UltimateBackup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.href = url;
+            a.download = `ShwePhyoEain_Backup_${getLocalISODate()}.json`;
             a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(lang === 'mm' ? '📦 Backup JSON ထုတ်ပြီးပါပြီ' : '📦 Backup JSON exported', 'ok');
         }
 
         function importBackupJSON(e) {
@@ -2564,12 +3254,14 @@ Thank you for shopping!`;
                     setStore('spe_sales', sales);
                     setStore('spe_credits', credits);
                     setStore('spe_expenses', expenses);
-                    renderProducts();
-                    renderInventory();
-                    renderCredits();
-                    renderSalesAnalytics();
-                    alert(lang === 'mm' ? "Backup ပြန်သွင်းပြီးပါပြီ!" : "Backup restored!");
-                } catch (err) { alert(lang === 'mm' ? "ဖိုင်မှားယွင်းနေပါသည်။" : "Invalid backup file."); }
+                    rebuildProductIndex();
+                    markAllDirtyExcept(activePage);
+                    renderActivePage();
+                    showToast(lang === 'mm' ? "✅ Backup ပြန်သွင်းပြီးပါပြီ" : "✅ Backup restored!", 'ok');
+                } catch (err) {
+                    showToast(lang === 'mm' ? "ဖိုင်မှားယွင်းနေပါသည်" : "Invalid backup file", 'err');
+                }
+                e.target.value = '';
             };
             r.readAsText(f);
         }
@@ -2583,19 +3275,26 @@ Thank you for shopping!`;
                 sales = [];
                 credits = [];
                 expenses = [];
+                heldBills = [];
                 setStore('spe_products', products);
                 setStore('spe_sales', sales);
                 setStore('spe_credits', credits);
                 setStore('spe_expenses', expenses);
-                renderProducts();
-                renderInventory();
-                renderCredits();
-                renderSalesAnalytics();
-                alert(lang === 'mm' ? "စာရင်းအားလုံး ရှင်းလင်းပြီးပါပြီ။" : "All store data reset!");
+                setStore('spe_held_bills', heldBills);
+                rebuildProductIndex();
+                markAllDirtyExcept(activePage);
+                renderActivePage();
+                showToast(lang === 'mm' ? "🗑️ စာရင်းအားလုံး ရှင်းလင်းပြီးပါပြီ" : "🗑️ All store data reset!", 'warn');
             }
         }
 
-        // --- BOOT ---
+        // Redraw chart smoothly on resize
+        window.addEventListener('resize', debounce(() => {
+            if (activePage === 'sales') drawSalesChart();
+        }, 150));
+
+        // ==================== BOOT ====================
+        rebuildProductIndex();
         applyLang();
     </script>
 </body>
