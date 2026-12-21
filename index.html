@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="my" data-theme="dark">
 <head>
@@ -8,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Shwe Phyo Eain — Ultimate POS</title>
     <script>
-        // Dynamic PWA Manifest with Midnight Emerald Shwe Phyo Eain Emblem
+        // Dynamic PWA Manifest with Custom Emerald & Gold Shwe Phyo Eain Emblem
         (function() {
             const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                 <defs>
@@ -24,11 +25,11 @@
                 <rect width="512" height="512" rx="116" fill="url(#bg)"/>
                 <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="url(#em)" stroke-width="12" stroke-opacity="0.5"/>
                 <path d="M118 228 L256 112 L394 228" fill="none" stroke="url(#em)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M358 124 L367 148 L391 157 L367 166 L358 190 L349 166 L325 157 L349 148 Z" fill="#06b6d4"/>
+                <path d="M358 124 L367 148 L391 157 L367 166 L358 190 L349 166 L325 157 L349 148 Z" fill="#f59e0b"/>
                 <path d="M162 248 H350 L324 358 H188 Z" fill="none" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
                 <path d="M196 326 C226 266, 296 256, 326 276 C306 326, 246 342, 196 326 Z" fill="url(#em)"/>
                 <circle cx="212" cy="396" r="18" fill="#34d399"/>
-                <circle cx="302" cy="396" r="18" fill="#06b6d4"/>
+                <circle cx="302" cy="396" r="18" fill="#f59e0b"/>
             </svg>`;
             const manifest = {
                 name: "Shwe Phyo Eain Mini Mart POS",
@@ -53,30 +54,28 @@
         /* ==================== 1. MIDNIGHT EMERALD & PEARL GLASS TOKENS ==================== */
         :root, [data-theme="dark"] {
             --bg-canvas: #070d0e;
-            --bg-glow: radial-gradient(ellipse 80% 35% at 50% 0%, rgba(16, 185, 129, 0.11), transparent 70%);
+            --bg-glow: radial-gradient(ellipse 80% 35% at 50% 0%, rgba(16, 185, 129, 0.12), transparent 70%);
             --surface-1: #0e1719;
             --surface-2: #152225;
             --surface-3: #1c2d31;
-            --glass: rgba(14, 23, 25, 0.84);
-            --glass-strong: rgba(14, 23, 25, 0.94);
+            --glass: rgba(14, 23, 25, 0.86);
+            --glass-strong: rgba(14, 23, 25, 0.96);
             --border: #22363b;
-            --border-strong: rgba(16, 185, 129, 0.45);
+            --border-strong: rgba(16, 185, 129, 0.48);
             --text-main: #f1f5f9;
             --text-muted: #8ba3a7;
             --accent: #10b981;
             --accent-light: #34d399;
             --accent-grad: linear-gradient(135deg, #10b981, #34d399);
-            --accent-soft: rgba(16, 185, 129, 0.14);
+            --accent-soft: rgba(16, 185, 129, 0.15);
             --cyan: #06b6d4;
             --cyan-soft: rgba(6, 182, 212, 0.15);
             --amber: #f59e0b;
             --amber-soft: rgba(245, 158, 11, 0.15);
             --danger: #f43f5e;
-            --danger-soft: rgba(244, 63, 94, 0.14);
-            --violet: #8b5cf6;
-            --violet-soft: rgba(139, 92, 246, 0.16);
-            --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.34);
-            --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.52);
+            --danger-soft: rgba(244, 63, 94, 0.15);
+            --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.32);
+            --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.54);
             --btn-on-accent: #041c15;
         }
 
@@ -86,9 +85,9 @@
             --surface-1: #ffffff;
             --surface-2: #e7efed;
             --surface-3: #dbe7e4;
-            --glass: rgba(255, 255, 255, 0.86);
-            --glass-strong: rgba(255, 255, 255, 0.96);
-            --border: #d5e2df;
+            --glass: rgba(255, 255, 255, 0.88);
+            --glass-strong: rgba(255, 255, 255, 0.97);
+            --border: #d4e1de;
             --border-strong: rgba(5, 150, 105, 0.45);
             --text-main: #0f1f22;
             --text-muted: #526b6e;
@@ -102,8 +101,6 @@
             --amber-soft: rgba(217, 119, 6, 0.12);
             --danger: #e11d48;
             --danger-soft: rgba(225, 29, 72, 0.11);
-            --violet: #7c3aed;
-            --violet-soft: rgba(124, 58, 237, 0.12);
             --shadow-card: 0 6px 20px rgba(15, 31, 34, 0.07);
             --shadow-float: 0 12px 30px rgba(15, 31, 34, 0.16);
             --btn-on-accent: #ffffff;
@@ -117,6 +114,13 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        /* Eliminate 300ms double-tap delay on all interactive controls */
+        button, .prod-tile, .quick-chip, .chip, .qty-btn, .qty-val, .pin-key, .c-key, .nav-item, .tool-pill, .mobile-cart-bar {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
         body {
             background-color: var(--bg-canvas);
             background-image: var(--bg-glow);
@@ -124,48 +128,22 @@
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background-color 0.22s ease, color 0.22s ease;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .num { font-variant-numeric: tabular-nums; }
         body.privacy-mode .sensitive { filter: blur(7px); user-select: none; }
 
-        /* ==================== 2. ULTRA-FAST SPLASH (220ms) ==================== */
-        #splashScreen {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-canvas);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            transition: opacity 0.22s ease, visibility 0.22s ease;
-        }
-        #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-        .splash-badge {
-            width: 82px;
-            height: 82px;
-            border-radius: 24px;
-            background: var(--surface-1);
-            border: 1.5px solid var(--border-strong);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.25);
-        }
-
-        /* ==================== 3. TOAST STACK ==================== */
+        /* ==================== 2. TOAST STACK ==================== */
         #toastContainer {
             position: fixed;
-            top: 68px;
+            top: 66px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 9600;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
             width: calc(100% - 28px);
             max-width: 390px;
             pointer-events: none;
@@ -177,7 +155,7 @@
             border: 1px solid var(--border);
             border-left: 4px solid var(--accent);
             color: var(--text-main);
-            padding: 11px 14px;
+            padding: 10px 14px;
             border-radius: 14px;
             font-size: 12.5px;
             font-weight: 700;
@@ -185,17 +163,17 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            animation: toastSlide 0.2s cubic-bezier(.22,1,.36,1);
+            animation: toastSlide 0.18s cubic-bezier(.22,1,.36,1);
         }
         .toast.warn { border-left-color: var(--amber); }
         .toast.error { border-left-color: var(--danger); }
         .toast.info { border-left-color: var(--cyan); }
         @keyframes toastSlide {
-            from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+            from { opacity: 0; transform: translateY(-8px) scale(0.96); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* ==================== 4. PIN LOCK OVERLAY ==================== */
+        /* ==================== 3. PIN LOCK OVERLAY ==================== */
         #pinLockScreen {
             position: fixed;
             inset: 0;
@@ -209,7 +187,19 @@
             padding: 20px;
         }
         #pinLockScreen.show { display: flex; }
-        .pin-dots { display: flex; gap: 16px; margin: 20px 0 26px; }
+        .pin-badge {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: var(--surface-1);
+            border: 1.5px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22);
+        }
+        .pin-dots { display: flex; gap: 16px; margin: 18px 0 24px; }
         .pin-dots.shake { animation: shakeX 0.34s ease; }
         @keyframes shakeX {
             0%, 100% { transform: translateX(0); }
@@ -221,7 +211,7 @@
             height: 15px;
             border-radius: 50%;
             border: 2px solid var(--accent);
-            transition: transform 0.14s ease, background 0.14s ease;
+            transition: transform 0.12s ease, background 0.12s ease;
         }
         .pin-dot.filled {
             background: var(--accent);
@@ -238,20 +228,20 @@
             font-size: 21px;
             font-weight: 800;
             cursor: pointer;
-            transition: transform 0.1s ease, background 0.12s ease;
+            transition: transform 0.08s ease, background 0.1s ease;
         }
         .pin-key:active { transform: scale(0.93); background: var(--accent); color: var(--btn-on-accent); }
 
-        /* ==================== 5. FLOATING GLASS TOP BAR ==================== */
+        /* ==================== 4. FLOATING GLASS TOP BAR ==================== */
         .topbar {
             position: sticky;
             top: 0;
-            z-index: 200;
+            z-index: 220;
             background: var(--glass);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
-            padding: 10px 14px;
+            padding: 9px 14px;
         }
         .topbar-inner {
             max-width: 1400px;
@@ -259,13 +249,13 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
-        .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .brand-group { display: flex; align-items: center; gap: 9px; min-width: 0; }
         .brand-emblem {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
             background: var(--accent-soft);
             border: 1px solid var(--border-strong);
             display: flex;
@@ -273,15 +263,9 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .brand-title { font-size: 14.5px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .brand-status { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
-        .sync-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--text-muted);
-            flex-shrink: 0;
-        }
+        .brand-title { font-size: 14px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .brand-status { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--text-muted); margin-top: 1px; cursor: pointer; }
+        .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
         .sync-dot.connected { background: var(--accent); }
         .sync-dot.live { background: var(--accent-light); animation: pulseDot 1.8s infinite; }
         .sync-dot.pending { background: var(--amber); animation: pulseDot 1.2s infinite; }
@@ -293,31 +277,29 @@
         .tool-pill {
             height: 34px;
             min-width: 34px;
-            padding: 0 9px;
-            border-radius: 11px;
+            padding: 0 8px;
+            border-radius: 10px;
             background: var(--surface-2);
             border: 1px solid var(--border);
             color: var(--text-main);
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.12s ease, border-color 0.15s ease;
+            transition: transform 0.1s ease, border-color 0.14s ease;
         }
-        .tool-pill:active { transform: scale(0.93); }
+        .tool-pill:active { transform: scale(0.92); }
         .tool-pill.accent { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent-light); }
 
-        /* ==================== 6. SHELL & NAVIGATION ==================== */
+        /* ==================== 5. APP SHELL & NAVIGATION ==================== */
         .app-shell {
             display: flex;
-            min-height: calc(100vh - 59px);
+            min-height: calc(100vh - 55px);
             max-width: 1400px;
             margin: 0 auto;
         }
-
-        /* Desktop Left Rail (hidden on mobile) */
         .nav-rail {
             display: none;
             width: 76px;
@@ -328,20 +310,19 @@
             flex-direction: column;
             gap: 8px;
             position: sticky;
-            top: 59px;
-            height: calc(100vh - 59px);
+            top: 55px;
+            height: calc(100vh - 55px);
         }
-
         .main-workspace {
             flex: 1;
             min-width: 0;
-            padding: 12px 12px 156px;
+            padding: 10px 12px 164px;
         }
 
-        /* Mobile Floating Capsule Bottom Dock */
+        /* Mobile Floating Capsule Bottom Nav */
         .mobile-dock {
             position: fixed;
-            bottom: 12px;
+            bottom: 10px;
             left: 12px;
             right: 12px;
             z-index: 250;
@@ -349,19 +330,18 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 6px;
+            border-radius: 22px;
+            padding: 5px;
             display: flex;
             justify-content: space-around;
             box-shadow: var(--shadow-float);
         }
-
         .nav-item {
             position: relative;
             background: transparent;
             border: none;
             color: var(--text-muted);
-            border-radius: 16px;
+            border-radius: 15px;
             padding: 7px 6px;
             flex: 1;
             display: flex;
@@ -372,9 +352,9 @@
             font-size: 10px;
             font-weight: 800;
             cursor: pointer;
-            transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+            transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
         }
-        .nav-item:active { transform: scale(0.94); }
+        .nav-item:active { transform: scale(0.93); }
         .nav-item.active {
             background: var(--accent-soft);
             color: var(--accent-light);
@@ -389,26 +369,24 @@
             height: 16px;
             padding: 0 4px;
             border-radius: 99px;
-            background: var(--danger);
-            color: #fff;
+            background: var(--amber);
+            color: #0b0d12;
             font-size: 9.5px;
             font-weight: 900;
             display: none;
             align-items: center;
             justify-content: center;
         }
-        .nav-badge.amber { background: var(--amber); color: #0b0d12; }
         .nav-badge.show { display: flex; }
 
-        /* Pages */
-        .page { display: none; animation: pageFade 0.18s ease; }
+        .page { display: none; animation: pageFade 0.15s ease; }
         .page.active { display: block; }
         @keyframes pageFade {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ==================== 7. COMMON UI COMPONENTS ==================== */
+        /* ==================== 6. COMMON UI COMPONENTS ==================== */
         .card {
             background: var(--surface-1);
             border: 1px solid var(--border);
@@ -422,7 +400,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
             flex-wrap: wrap;
         }
         .card-title { font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
@@ -434,13 +412,40 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             color: var(--text-main);
-            font-size: 13px;
+            font-size: 13.5px;
             outline: none;
-            transition: border-color 0.15s ease;
+            transition: border-color 0.14s ease;
         }
         input:focus, select:focus { border-color: var(--accent); }
         .field-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
         .field-group { margin-bottom: 10px; }
+
+        /* Search Input Wrapper with Inline Clear '✕' */
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        .search-wrap input { padding-right: 36px; }
+        .clear-x-btn {
+            position: absolute;
+            right: 7px;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: var(--surface-3);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .clear-x-btn.show { display: inline-flex; }
+        .clear-x-btn:active { transform: scale(0.9); }
 
         .btn {
             width: 100%;
@@ -449,33 +454,33 @@
             border: none;
             background: var(--accent-grad);
             color: var(--btn-on-accent);
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 900;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: transform 0.12s ease, opacity 0.15s ease;
+            transition: transform 0.1s ease, opacity 0.14s ease;
         }
-        .btn:active { transform: scale(0.96); }
+        .btn:active { transform: scale(0.95); }
         .btn-soft { background: var(--accent-soft); color: var(--accent-light); border: 1px solid var(--border-strong); }
         .btn-ghost { background: var(--surface-2); color: var(--text-main); border: 1px solid var(--border); }
         .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
         .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.45); }
-        .btn-sm { width: auto; padding: 7px 12px; font-size: 11.5px; border-radius: 10px; }
+        .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; border-radius: 10px; }
 
         .chip-bar {
             display: flex;
             gap: 7px;
             overflow-x: auto;
             padding-bottom: 2px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             scrollbar-width: none;
         }
         .chip-bar::-webkit-scrollbar { display: none; }
         .chip {
-            padding: 7px 13px;
+            padding: 7px 12px;
             border-radius: 99px;
             background: var(--surface-1);
             border: 1px solid var(--border);
@@ -486,19 +491,20 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
-            transition: all 0.14s ease;
+            transition: all 0.12s ease;
         }
-        .chip:active { transform: scale(0.95); }
+        .chip:active { transform: scale(0.94); }
         .chip.active { background: var(--accent); color: var(--btn-on-accent); border-color: var(--accent); }
+        .chip-count { font-size: 10px; opacity: 0.78; font-weight: 900; }
         .cat-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
         .pill-badge {
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 800;
             padding: 3px 7px;
             border-radius: 7px;
@@ -509,17 +515,85 @@
             align-items: center;
             gap: 4px;
         }
-        .pill-badge.low { background: var(--danger-soft); border-color: rgba(244, 63, 94, 0.45); color: var(--danger); }
         .pill-badge.emerald { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent-light); }
         .pill-badge.amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
-        .pill-badge.violet { background: var(--violet-soft); border-color: rgba(139, 92, 246, 0.45); color: var(--violet); }
-        .pill-badge.cyan { background: var(--cyan-soft); border-color: rgba(6, 182, 212, 0.45); color: var(--cyan); }
 
-        /* ==================== 8. POS WORKSPACE & PRODUCT TILES ==================== */
+        /* ==================== 7. ULTRA-FAST POS WORKSPACE ==================== */
         .pos-layout { display: block; }
-        .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
-        .search-row input { flex: 1; }
 
+        /* Sticky Smart Search Bar */
+        .sticky-search-bar {
+            position: sticky;
+            top: 55px;
+            z-index: 150;
+            background: var(--bg-canvas);
+            padding: 6px 0 8px;
+            margin: -6px 0 4px;
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        /* Quick-Tap Top Sellers Strip */
+        .quick-strip-wrap { margin-bottom: 9px; }
+        .quick-strip-head {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-light);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .quick-strip {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+        .quick-strip::-webkit-scrollbar { display: none; }
+        .quick-chip {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            border-radius: 13px;
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.08s ease, border-color 0.12s ease;
+        }
+        .quick-chip:active { transform: scale(0.93); border-color: var(--accent); }
+        .quick-chip-price { color: var(--accent-light); font-size: 11px; font-weight: 900; }
+
+        .cat-sort-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+        .cat-sort-row .chip-bar { flex: 1; margin-bottom: 0; }
+        .sort-btn {
+            flex-shrink: 0;
+            padding: 7px 11px;
+            border-radius: 99px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .sort-btn:active { transform: scale(0.94); }
+
+        /* Rapid-Tap Product Tiles */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -527,6 +601,7 @@
         }
         .prod-tile {
             position: relative;
+            min-height: 96px;
             background: var(--surface-1);
             border: 1px solid var(--border);
             border-radius: 16px;
@@ -537,79 +612,117 @@
             justify-content: space-between;
             gap: 8px;
             overflow: hidden;
-            transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            transition: transform 0.08s ease, border-color 0.12s ease, box-shadow 0.12s ease;
             box-shadow: var(--shadow-card);
-            user-select: none;
         }
-        .prod-tile:active { transform: scale(0.96); }
+        .prod-tile:active { transform: scale(0.95); }
         .prod-tile.in-cart {
             border-color: var(--accent);
-            box-shadow: 0 0 0 1px var(--accent), 0 8px 22px rgba(16, 185, 129, 0.18);
+            box-shadow: 0 0 0 1.5px var(--accent), 0 8px 22px rgba(16, 185, 129, 0.22);
         }
-        .prod-tile.out-stock { opacity: 0.58; }
         .tile-stripe { position: absolute; top: 0; left: 0; right: 0; height: 3.5px; }
         .tile-qty-badge {
             position: absolute;
-            top: 9px;
-            right: 9px;
-            min-width: 24px;
+            top: 8px;
+            right: 8px;
+            min-width: 28px;
             height: 24px;
-            padding: 0 6px;
+            padding: 0 7px;
             border-radius: 99px;
             background: var(--accent-grad);
             color: var(--btn-on-accent);
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
         }
-        .tile-name { font-size: 13px; font-weight: 800; line-height: 1.35; padding-right: 22px; word-break: break-word; }
-        .tile-price { font-size: 15px; font-weight: 900; color: var(--accent-light); }
-        .tile-meta { display: flex; justify-content: space-between; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .tile-name {
+            font-size: 13.5px;
+            font-weight: 800;
+            line-height: 1.35;
+            padding-right: 30px;
+            word-break: break-word;
+        }
+        .tile-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        .tile-price { font-size: 15.5px; font-weight: 900; color: var(--accent-light); }
+        .tile-cat { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+        .tile-minus-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            background: var(--danger-soft);
+            color: var(--danger);
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tile-minus-btn:active { transform: scale(0.88); }
 
-        /* Mobile Floating Smart Cart Bar */
+        /* Mobile Floating Smart Cart Bar with 1-Tap Instant Cash Checkout */
         .mobile-cart-bar {
             position: fixed;
-            bottom: 84px;
-            left: 14px;
-            right: 14px;
+            bottom: 80px;
+            left: 12px;
+            right: 12px;
             z-index: 240;
             background: var(--surface-1);
             border: 1.5px solid var(--border-strong);
             border-radius: 18px;
-            padding: 10px 12px;
+            padding: 8px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             box-shadow: var(--shadow-float);
-            cursor: pointer;
-            transition: transform 0.15s ease;
         }
-        .mobile-cart-bar:active { transform: scale(0.98); }
+        .mcb-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            min-width: 0;
+            padding: 2px 4px;
+        }
         .mcb-count {
-            min-width: 30px;
-            height: 30px;
+            min-width: 32px;
+            height: 32px;
             border-radius: 10px;
             background: var(--accent-soft);
             color: var(--accent-light);
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
-        .mcb-cta {
+        .mcb-instant-btn {
             background: var(--accent-grad);
             color: var(--btn-on-accent);
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 12px;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 13px;
+            font-size: 13px;
             font-weight: 900;
             white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
         }
+        .mcb-instant-btn:active { transform: scale(0.94); }
 
         /* Cart Terminal (Slide-up Sheet on Mobile, Sticky Panel on Desktop) */
         .cart-backdrop {
@@ -632,16 +745,16 @@
             border-top: 1px solid var(--border-strong);
             border-radius: 24px 24px 0 0;
             padding: 10px 14px 20px;
-            max-height: 88vh;
+            max-height: 90vh;
             display: flex;
             flex-direction: column;
             transform: translateY(105%);
-            transition: transform 0.26s cubic-bezier(.22,1,.36,1);
+            transition: transform 0.24s cubic-bezier(.22,1,.36,1);
             box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.45);
         }
         .cart-terminal.open { transform: translateY(0); }
         .sheet-handle {
-            width: 42px;
+            width: 44px;
             height: 4.5px;
             border-radius: 99px;
             background: var(--border);
@@ -651,8 +764,8 @@
         .cart-scroll {
             flex: 1;
             overflow-y: auto;
-            min-height: 90px;
-            max-height: 36vh;
+            min-height: 86px;
+            max-height: 34vh;
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 14px;
@@ -670,19 +783,21 @@
         .cart-row:last-child { border-bottom: none; }
         .qty-stepper { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
         .qty-btn {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 9px;
             border: 1px solid var(--border-strong);
             background: var(--surface-1);
             color: var(--accent-light);
+            font-size: 16px;
             font-weight: 900;
             cursor: pointer;
         }
+        .qty-btn:active { transform: scale(0.9); }
         .qty-val {
-            min-width: 28px;
+            min-width: 30px;
             text-align: center;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 900;
             padding: 4px 6px;
             border-radius: 8px;
@@ -691,34 +806,7 @@
             cursor: pointer;
         }
 
-        .pay-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-        .pay-pill {
-            padding: 8px 4px;
-            border-radius: 11px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.14s ease;
-        }
-        .pay-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-light); }
-        .pay-pill[data-pm="credit"].active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
-
-        /* ==================== 9. SUB-PAGE SPECIAL CARDS ==================== */
-        .kpi-strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-        .kpi-mini {
-            background: var(--surface-1);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 11px 10px;
-            cursor: pointer;
-        }
-        .kpi-mini-lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; }
-        .kpi-mini-val { font-size: 15px; font-weight: 900; margin-top: 4px; }
-
+        /* ==================== 8. SUB-PAGE COMPONENTS ==================== */
         .row-card {
             background: var(--surface-1);
             border: 1px solid var(--border);
@@ -730,27 +818,6 @@
             align-items: center;
             gap: 10px;
         }
-
-        .fab-btn {
-            position: fixed;
-            right: 16px;
-            bottom: 88px;
-            z-index: 230;
-            padding: 13px 18px;
-            border-radius: 99px;
-            border: none;
-            background: var(--accent-grad);
-            color: var(--btn-on-accent);
-            font-size: 13px;
-            font-weight: 900;
-            box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42);
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            gap: 6px;
-        }
-        .fab-btn.show { display: inline-flex; }
-        .fab-btn:active { transform: scale(0.95); }
 
         .credit-hero {
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(244, 63, 94, 0.12));
@@ -778,14 +845,7 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .progress-track {
-            width: 100%;
-            height: 5px;
-            background: var(--surface-3);
-            border-radius: 99px;
-            overflow: hidden;
-            margin-top: 6px;
-        }
+        .progress-track { width: 100%; height: 5px; background: var(--surface-3); border-radius: 99px; overflow: hidden; margin-top: 6px; }
         .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
 
         .eod-glass {
@@ -795,17 +855,10 @@
             padding: 15px;
             margin-bottom: 12px;
         }
-        .top-bar-track {
-            width: 100%;
-            height: 6px;
-            background: var(--surface-2);
-            border-radius: 99px;
-            overflow: hidden;
-            margin-top: 4px;
-        }
+        .top-bar-track { width: 100%; height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 4px; }
         .top-bar-fill { height: 100%; background: var(--accent-grad); border-radius: 99px; }
 
-        /* ==================== 10. MODALS ==================== */
+        /* ==================== 9. MODALS ==================== */
         .modal-bg {
             position: fixed;
             inset: 0;
@@ -828,7 +881,7 @@
             max-height: 90vh;
             overflow-y: auto;
             box-shadow: var(--shadow-float);
-            animation: modalPop 0.18s cubic-bezier(.22,1,.36,1);
+            animation: modalPop 0.16s cubic-bezier(.22,1,.36,1);
         }
         @keyframes modalPop {
             from { opacity: 0; transform: scale(0.95) translateY(8px); }
@@ -867,14 +920,13 @@
             font-weight: 800;
             cursor: pointer;
         }
-        .c-key:active { transform: scale(0.94); }
+        .c-key:active { transform: scale(0.93); }
 
-        /* ==================== 11. DESKTOP / TABLET (>= 920px) ==================== */
+        /* ==================== 10. DESKTOP / TABLET (>= 920px) ==================== */
         @media (min-width: 920px) {
             .nav-rail { display: flex; }
             .mobile-dock, .mobile-cart-bar, .cart-backdrop, .sheet-handle, #closeCartSheetBtn { display: none !important; }
-            .main-workspace { padding: 16px 20px 40px; }
-            .fab-btn { bottom: 26px; right: 26px; }
+            .main-workspace { padding: 14px 20px 40px; }
 
             .pos-layout {
                 display: grid;
@@ -886,50 +938,34 @@
 
             .cart-terminal {
                 position: sticky;
-                top: 75px;
+                top: 70px;
                 transform: none !important;
                 border-radius: 20px;
                 border: 1px solid var(--border);
-                max-height: calc(100vh - 92px);
+                max-height: calc(100vh - 86px);
                 z-index: 10;
                 box-shadow: var(--shadow-card);
             }
-            .cart-scroll { max-height: 40vh; }
-        }
-        @media (min-width: 1240px) {
-            .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .cart-scroll { max-height: 38vh; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==================== 1. ULTRA-FAST SPLASH ==================== -->
-    <div id="splashScreen">
-        <div class="splash-badge">
-            <svg width="46" height="46" viewBox="0 0 120 120" fill="none">
-                <path d="M22 52 L60 20 L98 52" stroke="#10b981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M88 22 L91 30 L99 33 L91 36 L88 44 L85 36 L77 33 L85 30 Z" fill="#06b6d4"/>
-                <path d="M34 58 H86 L79 86 H41 Z" stroke="#f1f5f9" stroke-width="6" stroke-linejoin="round"/>
-                <path d="M43 79 C52 63, 71 60, 80 66 C74 79, 57 83, 43 79 Z" fill="#34d399"/>
-            </svg>
-        </div>
-        <div style="font-size: 16px; font-weight: 900; letter-spacing: 1.5px; color: var(--accent-light);">SHWE PHYO EAIN</div>
-    </div>
-
     <!-- TOAST STACK -->
     <div id="toastContainer"></div>
 
-    <!-- ==================== 2. PIN LOCK SCREEN ==================== -->
+    <!-- ==================== 1. PIN LOCK SCREEN ==================== -->
     <div id="pinLockScreen">
-        <div class="splash-badge" style="width: 70px; height: 70px; border-radius: 20px; margin-bottom: 10px;">
-            <svg width="38" height="38" viewBox="0 0 120 120" fill="none">
+        <div class="pin-badge">
+            <svg width="36" height="36" viewBox="0 0 120 120" fill="none">
                 <path d="M22 52 L60 20 L98 52" stroke="#10b981" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M34 58 H86 L79 86 H41 Z" stroke="#f1f5f9" stroke-width="6" stroke-linejoin="round"/>
                 <path d="M43 79 C52 63, 71 60, 80 66 C74 79, 57 83, 43 79 Z" fill="#34d399"/>
             </svg>
         </div>
         <div style="font-size: 17px; font-weight: 900; color: var(--accent-light);">SHWE PHYO EAIN</div>
-        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="pinHint" data-i18n="enterPin">Enter 4-Digit Store PIN</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="pinHint" data-i18n="enterPin">ဆိုင်လုံခြုံရေး PIN ဂဏန်း ၄ လုံး ရိုက်ထည့်ပါ</div>
         <div class="pin-dots" id="pinDotsWrap">
             <div class="pin-dot" id="dot0"></div>
             <div class="pin-dot" id="dot1"></div>
@@ -952,12 +988,12 @@
         </div>
     </div>
 
-    <!-- ==================== 3. FLOATING GLASS TOP BAR ==================== -->
+    <!-- ==================== 2. TOP BAR ==================== -->
     <header class="topbar">
         <div class="topbar-inner">
             <div class="brand-group">
                 <div class="brand-emblem">
-                    <svg width="22" height="22" viewBox="0 0 120 120" fill="none">
+                    <svg width="21" height="21" viewBox="0 0 120 120" fill="none">
                         <path d="M22 52 L60 20 L98 52" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M34 58 H86 L79 86 H41 Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/>
                         <path d="M43 79 C52 63, 71 60, 80 66 C74 79, 57 83, 43 79 Z" fill="#34d399"/>
@@ -965,7 +1001,7 @@
                 </div>
                 <div style="min-width: 0;">
                     <div class="brand-title">SHWE PHYO EAIN</div>
-                    <div class="brand-status" onclick="downloadFromCloud(false)" style="cursor: pointer;">
+                    <div class="brand-status" onclick="downloadFromCloud(false)">
                         <span class="sync-dot" id="headerSyncDot"></span>
                         <span id="headerSyncText">Local Mode</span>
                     </div>
@@ -974,57 +1010,67 @@
             <div class="topbar-actions">
                 <button class="tool-pill accent" onclick="toggleLang()" id="langBtn" title="Language">EN</button>
                 <button class="tool-pill" onclick="toggleTheme()" id="themeBtn" title="Theme">☀️</button>
+                <button class="tool-pill" onclick="toggleSound()" id="soundBtn" title="Sound">🔊</button>
                 <button class="tool-pill" onclick="togglePrivacy()" id="privacyBtn" title="Privacy Blur">👁️</button>
                 <button class="tool-pill" onclick="openCalc()" title="Calculator">🧮</button>
-                <button class="tool-pill" onclick="toggleFullScreen()" title="Fullscreen">⛶</button>
                 <button class="tool-pill" onclick="lockStoreNow()" title="Lock POS">🔒</button>
             </div>
         </div>
     </header>
 
-    <!-- ==================== 4. APP SHELL (DESKTOP RAIL + WORKSPACE) ==================== -->
+    <!-- ==================== 3. APP SHELL ==================== -->
     <div class="app-shell">
         <aside class="nav-rail" id="desktopRail">
             <button class="nav-item active" data-page="pos" onclick="switchPage('pos')"><span class="nav-icon">🛒</span><span data-i18n="navPos">POS</span></button>
-            <button class="nav-item" data-page="inv" onclick="switchPage('inv')"><span class="nav-icon">📦</span><span data-i18n="navInv">ပစ္စည်း</span><span class="nav-badge" id="railLowBadge">0</span></button>
-            <button class="nav-item" data-page="credit" onclick="switchPage('credit')"><span class="nav-icon">📒</span><span data-i18n="navCredit">အကြွေး</span><span class="nav-badge amber" id="railCreditBadge">0</span></button>
+            <button class="nav-item" data-page="inv" onclick="switchPage('inv')"><span class="nav-icon">📦</span><span data-i18n="navInv">ပစ္စည်း</span></button>
+            <button class="nav-item" data-page="credit" onclick="switchPage('credit')"><span class="nav-icon">📒</span><span data-i18n="navCredit">အကြွေး</span><span class="nav-badge" id="railCreditBadge">0</span></button>
             <button class="nav-item" data-page="sales" onclick="switchPage('sales')"><span class="nav-icon">📈</span><span data-i18n="navProfit">အမြတ်</span></button>
             <button class="nav-item" data-page="cloud" onclick="switchPage('cloud')"><span class="nav-icon">☁️</span><span data-i18n="navSettings">ဆက်တင်</span></button>
         </aside>
 
         <main class="main-workspace">
 
-            <!-- ==================== PAGE 1: POS REGISTER ==================== -->
+            <!-- ==================== PAGE 1: ULTRA-FAST POS ==================== -->
             <section id="page-pos" class="page active">
                 <div class="pos-layout">
-                    <!-- Left Pane: Search, Categories & Product Tile Grid -->
+                    <!-- Left Pane: Sticky Smart Search, Top Sellers, Categories & Rapid-Tap Grid -->
                     <div>
-                        <div class="search-row">
-                            <input type="text" id="searchInput" data-i18n-ph="searchPosPh" placeholder="🔍 ပစ္စည်းအမည် / Barcode ရှာရန်..." oninput="debouncedRenderProducts()" onkeydown="handlePosSearchKey(event)">
-                            <button class="btn btn-soft" style="width: auto; padding: 0 15px;" onclick="openScanner('pos')">📷</button>
+                        <div class="sticky-search-bar">
+                            <div class="search-wrap">
+                                <input type="text" id="searchInput" data-i18n-ph="searchPosPh" placeholder="🔍 ပစ္စည်းအမည် / Barcode ရှာရန်..." oninput="onPosSearchInput()" onkeydown="handlePosSearchKey(event)">
+                                <button class="clear-x-btn" id="posSearchClearBtn" onclick="clearPosSearch()">✕</button>
+                            </div>
+                            <button class="btn btn-soft" style="width: auto; padding: 0 14px; height: 42px;" onclick="openScanner('pos')" title="Barcode Scan">📷</button>
                         </div>
 
-                        <div class="chip-bar" id="posCatChips">
-                            <button class="chip active" onclick="setPosCategory('ALL', this)"><span class="cat-dot" style="background: var(--accent);"></span><span data-i18n="catAll">အားလုံး</span></button>
-                            <button class="chip" onclick="setPosCategory('ကုန်ခြောက်', this)"><span class="cat-dot" style="background: #10b981;"></span><span data-i18n="catGrocery">ကုန်ခြောက်</span></button>
-                            <button class="chip" onclick="setPosCategory('အချိုရည်/မုန့်', this)"><span class="cat-dot" style="background: #06b6d4;"></span><span data-i18n="catSnack">အချိုရည်/မုန့်</span></button>
-                            <button class="chip" onclick="setPosCategory('လူသုံးကုန်', this)"><span class="cat-dot" style="background: #8b5cf6;"></span><span data-i18n="catPersonal">လူသုံးကုန်</span></button>
-                            <button class="chip" onclick="setPosCategory('အထွေထွေ', this)"><span class="cat-dot" style="background: #f59e0b;"></span><span data-i18n="catOther">အထွေထွေ</span></button>
+                        <!-- Quick-Tap Top Sellers Strip -->
+                        <div class="quick-strip-wrap" id="quickStripWrap" style="display: none;">
+                            <div class="quick-strip-head">
+                                <span>⚡ <span data-i18n="quickTapTitle">အမြန်နှိပ် (Top Sellers)</span></span>
+                            </div>
+                            <div class="quick-strip" id="quickStrip"></div>
                         </div>
 
+                        <!-- Category Chips with Live Counts + Sort Toggle -->
+                        <div class="cat-sort-row">
+                            <div class="chip-bar" id="posCatChips"></div>
+                            <button class="sort-btn" id="posSortBtn" onclick="cyclePosSort()">🔥 အရောင်းရဆုံး</button>
+                        </div>
+
+                        <!-- Rapid-Tap Product Grid -->
                         <div class="product-grid" id="productGrid"></div>
                     </div>
 
-                    <!-- Right Pane (Desktop) / Slide-Up Sheet (Mobile): Live Cart & Payment Terminal -->
+                    <!-- Right Pane (Desktop) / Slide-Up Sheet (Mobile): Cash Cart Terminal -->
                     <div class="cart-backdrop" id="cartBackdrop" onclick="closeCartSheet()"></div>
                     <div class="cart-terminal" id="cartTerminal">
                         <div class="sheet-handle" onclick="closeCartSheet()"></div>
-                        <div class="card-head" style="margin-bottom: 9px;">
+                        <div class="card-head" style="margin-bottom: 8px;">
                             <span class="card-title">🛒 <span data-i18n="currentBill">အရောင်းဘောင်ချာ</span></span>
                             <div style="display: flex; gap: 5px; align-items: center;">
-                                <button class="btn btn-ghost btn-sm" onclick="holdCurrentBill()" data-i18n="holdBtn">📌 Hold</button>
-                                <button class="btn btn-ghost btn-sm" onclick="openHeldBillsModal()"><span data-i18n="heldBtn">📂 Held</span> (<span id="heldCount">0</span>)</button>
-                                <button class="btn btn-danger btn-sm" onclick="clearCart()" data-i18n="clearBtn">Clear</button>
+                                <button class="btn btn-ghost btn-sm" onclick="holdCurrentBill()" data-i18n="holdBtn">📌 ခဏသိမ်း</button>
+                                <button class="btn btn-ghost btn-sm" onclick="openHeldBillsModal()"><span data-i18n="heldBtn">📂 သိမ်းထား</span> (<span id="heldCount">0</span>)</button>
+                                <button class="btn btn-danger btn-sm" onclick="clearCart()" data-i18n="clearBtn">ရှင်း</button>
                                 <button class="tool-pill" id="closeCartSheetBtn" onclick="closeCartSheet()">✖</button>
                             </div>
                         </div>
@@ -1042,67 +1088,54 @@
                             </div>
                         </div>
 
-                        <div class="chip-bar" style="margin-bottom: 9px;">
+                        <!-- Fast Cash Denomination Chips + Quick Add -->
+                        <div class="chip-bar" style="margin-bottom: 10px;">
                             <button class="chip" onclick="setQuickPaid('exact')" data-i18n="exactBtn">အတိအကျ</button>
+                            <button class="chip num" onclick="setQuickPaid(1000)">1,000</button>
                             <button class="chip num" onclick="setQuickPaid(5000)">5,000</button>
                             <button class="chip num" onclick="setQuickPaid(10000)">10,000</button>
                             <button class="chip num" onclick="setQuickPaid(20000)">20,000</button>
                             <button class="chip num" onclick="setQuickPaid(50000)">50,000</button>
-                        </div>
-
-                        <div class="pay-pills" id="payMethodRow">
-                            <button class="pay-pill active" data-pm="cash" onclick="setPayMethod('cash', this)">💵 Cash</button>
-                            <button class="pay-pill" data-pm="kpay" onclick="setPayMethod('kpay', this)">💙 KBZPay</button>
-                            <button class="pay-pill" data-pm="wave" onclick="setPayMethod('wave', this)">💛 Wave</button>
-                            <button class="pay-pill" data-pm="credit" onclick="setPayMethod('credit', this)">📒 Credit</button>
+                            <button class="chip num" style="border-color: var(--border-strong); color: var(--accent-light);" onclick="addQuickPaid(500)">+500</button>
+                            <button class="chip num" style="border-color: var(--border-strong); color: var(--accent-light);" onclick="addQuickPaid(1000)">+1,000</button>
                         </div>
 
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 13px;">
                             <span style="color: var(--text-muted);" data-i18n="grandTotal">ကျသင့်ငွေ စုစုပေါင်း:</span>
-                            <span class="num" style="font-size: 21px; font-weight: 900; color: var(--accent-light);" id="cartTotal">0 Ks</span>
+                            <span class="num" style="font-size: 22px; font-weight: 900; color: var(--accent-light);" id="cartTotal">0 Ks</span>
                         </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-size: 13px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px;">
                             <span style="color: var(--text-muted);" id="changeLabel" data-i18n="changeDue">ပြန်အမ်းငွေ (Change):</span>
-                            <span class="num" style="font-size: 15px; font-weight: 900; color: var(--accent);" id="changeDueDisplay">0 Ks</span>
+                            <span class="num" style="font-size: 15.5px; font-weight: 900; color: var(--accent);" id="changeDueDisplay">0 Ks</span>
                         </div>
 
-                        <button class="btn" id="primaryCheckoutBtn" onclick="triggerPrimaryCheckout()">✅ <span data-i18n="checkoutBtn">ငွေရှင်းမည်</span></button>
+                        <div class="grid-2">
+                            <button class="btn" onclick="checkout('cash')">💵 <span data-i18n="checkoutCashBtn">ငွေသားရှင်းမည်</span></button>
+                            <button class="btn btn-amber" onclick="openCreditCheckoutModal()">📒 <span data-i18n="creditBtn">အကြွေးမှတ်မည်</span></button>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ==================== PAGE 2: INVENTORY ==================== -->
+            <!-- ==================== PAGE 2: INVENTORY (CLEAN, NO LOW-STOCK) ==================== -->
             <section id="page-inv" class="page">
-                <div class="kpi-strip-3">
-                    <div class="kpi-mini" onclick="setInvFilter('ALL')">
-                        <div class="kpi-mini-lbl" data-i18n="kpiTotalProd">စုစုပေါင်းပစ္စည်း</div>
-                        <div class="kpi-mini-val num" id="invCount">0</div>
-                    </div>
-                    <div class="kpi-mini" style="border-color: rgba(244, 63, 94, 0.35);" onclick="setInvFilter('LOW')">
-                        <div class="kpi-mini-lbl" style="color: var(--danger);" data-i18n="kpiLowStock">ပြတ်လပ်ခါနီး (≤5)</div>
-                        <div class="kpi-mini-val num" style="color: var(--danger);" id="lowStockCountText">0</div>
-                    </div>
-                    <div class="kpi-mini">
-                        <div class="kpi-mini-lbl" data-i18n="kpiInvValue">လက်ကျန်အရင်းတန်ဖိုး</div>
-                        <div class="kpi-mini-val num sensitive" style="color: var(--accent-light); font-size: 13px;" id="invCostVal">0 Ks</div>
-                    </div>
-                </div>
-
                 <div class="card" style="padding: 12px;">
-                    <div class="search-row" style="margin-bottom: 9px;">
-                        <input type="text" id="invSearch" data-i18n-ph="searchInvPh" placeholder="🔍 ပစ္စည်းအမည် သို့မဟုတ် Barcode ရှာရန်..." oninput="debouncedRenderInventory()">
-                        <button class="btn btn-soft btn-sm" onclick="openRestockModal()" data-i18n="restockListBtn">📋 အဝယ်စာရင်း</button>
+                    <div class="card-head" style="margin-bottom: 10px;">
+                        <span class="card-title">📦 <span data-i18n="invTitle">ကုန်ပစ္စည်းစာရင်း</span> (<span class="num" id="invCount">0</span>)</span>
+                        <button class="btn btn-sm" onclick="openProductModal()">+ <span data-i18n="addProdShort">ပစ္စည်းအသစ်</span></button>
+                    </div>
+                    <div class="search-wrap" style="margin-bottom: 10px;">
+                        <input type="text" id="invSearch" data-i18n-ph="searchInvPh" placeholder="🔍 ပစ္စည်းအမည် သို့မဟုတ် Barcode ရှာရန်..." oninput="onInvSearchInput()">
+                        <button class="clear-x-btn" id="invSearchClearBtn" onclick="clearInvSearch()">✕</button>
                     </div>
                     <div class="chip-bar" id="invFilterChips" style="margin-bottom: 0;">
-                        <button class="chip active" data-invf="ALL" onclick="setInvFilter('ALL')" data-i18n="filterAllItems">အားလုံးပြမည်</button>
-                        <button class="chip" data-invf="LOW" onclick="setInvFilter('LOW')" data-i18n="filterLowItems">ပြတ်လပ်ခါနီး (≤5)</button>
+                        <button class="chip active" data-invf="ALL" onclick="setInvFilter('ALL')" data-i18n="catAll">အားလုံး</button>
                         <button class="chip" data-invf="ကုန်ခြောက်" onclick="setInvFilter('ကုန်ခြောက်')" data-i18n="catGrocery">ကုန်ခြောက်</button>
                         <button class="chip" data-invf="အချိုရည်/မုန့်" onclick="setInvFilter('အချိုရည်/မုန့်')" data-i18n="catSnack">အချိုရည်/မုန့်</button>
                         <button class="chip" data-invf="လူသုံးကုန်" onclick="setInvFilter('လူသုံးကုန်')" data-i18n="catPersonal">လူသုံးကုန်</button>
                         <button class="chip" data-invf="အထွေထွေ" onclick="setInvFilter('အထွေထွေ')" data-i18n="catOther">အထွေထွေ</button>
                     </div>
                 </div>
-
                 <div id="invList"></div>
             </section>
 
@@ -1122,13 +1155,14 @@
                     <button class="chip" onclick="setCreditFilter('UNPAID', this)" data-i18n="creditUnpaid">အကြွေးကျန်</button>
                     <button class="chip" onclick="setCreditFilter('SETTLED', this)" data-i18n="creditSettledTab">ကျေပြီး</button>
                 </div>
-                <div class="field-group">
-                    <input type="text" id="creditSearch" data-i18n-ph="searchCreditPh" placeholder="🔍 ဖောက်သည်အမည် ရှာရန်..." oninput="debouncedRenderCredits()">
+                <div class="search-wrap" style="margin-bottom: 10px;">
+                    <input type="text" id="creditSearch" data-i18n-ph="searchCreditPh" placeholder="🔍 ဖောက်သည်အမည် ရှာရန်..." oninput="onCreditSearchInput()">
+                    <button class="clear-x-btn" id="creditSearchClearBtn" onclick="clearCreditSearch()">✕</button>
                 </div>
                 <div id="creditList"></div>
             </section>
 
-            <!-- ==================== PAGE 4: ANALYTICS & EOD ==================== -->
+            <!-- ==================== PAGE 4: PROFIT & ANALYTICS ==================== -->
             <section id="page-sales" class="page">
                 <div class="chip-bar" id="analyticsPeriodChips">
                     <button class="chip" onclick="setAnalyticsPeriod('today', this)" data-i18n="periodToday">ယနေ့</button>
@@ -1137,22 +1171,21 @@
                     <button class="chip active" onclick="setAnalyticsPeriod('all', this)" data-i18n="periodAll">အားလုံး</button>
                 </div>
 
-                <!-- EOD Highlight Card -->
+                <!-- Today's Closing Report -->
                 <div class="eod-glass">
                     <div class="card-head" style="margin-bottom: 10px;">
                         <span class="card-title">🌙 <span data-i18n="eodTitle">ယနေ့ ဆိုင်ပိတ်စာရင်းချုပ်</span></span>
                         <button class="btn btn-soft btn-sm" onclick="copyEndOfDayReport()">📋 Copy Report</button>
                     </div>
-                    <div class="grid-2" style="font-size: 12.5px; line-height: 1.85; margin-bottom: 10px;">
+                    <div class="grid-2" style="font-size: 12.5px; line-height: 1.85;">
                         <div>• <span data-i18n="eodBillsLbl">ယနေ့ဘောင်ချာ:</span> <strong class="num" id="eodSalesCount">0</strong></div>
                         <div>• <span data-i18n="eodRevLbl">ယနေ့ရောင်းရငွေ:</span> <strong class="num sensitive" id="eodRev" style="color: var(--accent-light);">0 Ks</strong></div>
                         <div>• <span data-i18n="eodProfitLbl">ယနေ့အသားတင်အမြတ်:</span> <strong class="num sensitive" id="eodProfit" style="color: var(--cyan);">0 Ks</strong></div>
                         <div>• <span data-i18n="eodCreditLbl">ယနေ့အကြွေးပေးငွေ:</span> <strong class="num" id="eodCredit" style="color: var(--amber);">0 Ks</strong></div>
                     </div>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="eodPayBreakdown"></div>
                 </div>
 
-                <!-- 2x2 Bento KPI Grid -->
+                <!-- 4 KPI Cards -->
                 <div class="grid-2" style="margin-bottom: 12px;">
                     <div class="card" style="margin-bottom: 0; padding: 13px;">
                         <div class="field-label" data-i18n="revLbl">စုစုပေါင်းရောင်းရငွေ</div>
@@ -1172,7 +1205,7 @@
                     </div>
                 </div>
 
-                <!-- Interactive HiDPI Chart Card -->
+                <!-- HiDPI Chart -->
                 <div class="card">
                     <div class="card-head">
                         <span class="card-title">📊 <span data-i18n="chartTitle">အရောင်းနှင့် အမြတ် ဂရပ်</span></span>
@@ -1186,7 +1219,19 @@
                     </div>
                 </div>
 
-                <!-- Shop Expenses Card -->
+                <!-- Excel CSV Exports -->
+                <div class="card" style="padding: 12px;">
+                    <div class="card-head" style="margin-bottom: 9px;">
+                        <span class="card-title">📥 <span data-i18n="csvExportTitle">Excel CSV ထုတ်ယူရန်</span></span>
+                    </div>
+                    <div class="grid-3">
+                        <button class="btn btn-soft btn-sm" style="width: 100%;" onclick="exportCSV('sales')">Sales CSV</button>
+                        <button class="btn btn-soft btn-sm" style="width: 100%;" onclick="exportCSV('inventory')">Items CSV</button>
+                        <button class="btn btn-soft btn-sm" style="width: 100%;" onclick="exportCSV('credits')">Credit CSV</button>
+                    </div>
+                </div>
+
+                <!-- Shop Expenses -->
                 <div class="card">
                     <div class="card-head">
                         <span class="card-title">💸 <span data-i18n="expTrackerTitle">ဆိုင်အသုံးစရိတ် မှတ်တမ်း</span></span>
@@ -1195,7 +1240,7 @@
                     <div id="shopExpenseList"></div>
                 </div>
 
-                <!-- Top 5 Best Sellers -->
+                <!-- Top Best Sellers -->
                 <div class="card">
                     <div class="card-head">
                         <span class="card-title">🏆 <span data-i18n="topProductsTitle">အရောင်းရဆုံး ပစ္စည်းများ (Top 5)</span></span>
@@ -1218,7 +1263,7 @@
                 <div class="card">
                     <div class="card-head">
                         <span class="card-title">☁️ <span data-i18n="cloudTitle">Cloud Sync (JSONBin.io)</span></span>
-                        <span class="pill-badge" id="pendingSyncBadge" style="display: none;">⏳ Pending Upload</span>
+                        <span class="pill-badge amber" id="pendingSyncBadge" style="display: none;">⏳ Pending Upload</span>
                     </div>
                     <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.55;" data-i18n="cloudDesc">
                         JSONBin.io မှ Bin ID နှင့် API Master Key ထည့်ထားပါက ဆိုင်ရှိ ဖုန်းတိုင်းတွင် ပစ္စည်းစာရင်း၊ အရောင်းနှင့် အကြွေးစာရင်းအားလုံး တိုက်ရိုက်ချိတ်ဆက်သွားပါမည်။
@@ -1240,7 +1285,7 @@
                     </label>
                     <label style="display: flex; align-items: center; gap: 9px; font-size: 12.5px; margin-bottom: 13px; cursor: pointer;">
                         <input type="checkbox" id="livePollCheck" style="width: auto;" onchange="toggleLivePoll()">
-                        <span data-i18n="livePollLbl">🔄 Live Auto-Refresh (၁၅ စက္ကန့်တိုင်း အလိုအလျောက် စာရင်းစစ်မည်)</span>
+                        <span data-i18n="livePollLbl">🔄 Live Auto-Refresh (၁၅ စက္ကန့်တိုင်း စာရင်းစစ်မည်)</span>
                     </label>
                     <button class="btn" style="margin-bottom: 9px;" onclick="saveCloudSettings()">💾 <span data-i18n="saveCloudBtn">Save Cloud Settings</span></button>
                     <div class="grid-2">
@@ -1265,12 +1310,7 @@
 
                 <div class="card">
                     <div class="card-head">
-                        <span class="card-title">📊 <span data-i18n="backupTitle">Data Backup &amp; Excel CSV Export</span></span>
-                    </div>
-                    <div class="grid-3" style="margin-bottom: 9px;">
-                        <button class="btn btn-soft btn-sm" style="width: 100%;" onclick="exportCSV('sales')">Sales CSV</button>
-                        <button class="btn btn-soft btn-sm" style="width: 100%;" onclick="exportCSV('inventory')">Items CSV</button>
-                        <button class="btn btn-soft btn-sm" style="width: 100%;" onclick="exportCSV('credits')">Credit CSV</button>
+                        <span class="card-title">💾 <span data-i18n="backupTitle">Data Backup &amp; Restore</span></span>
                     </div>
                     <div class="grid-2" style="margin-bottom: 9px;">
                         <button class="btn btn-ghost" onclick="exportBackupJSON()">📦 Backup JSON</button>
@@ -1284,33 +1324,30 @@
         </main>
     </div>
 
-    <!-- MOBILE FLOATING SMART CART BAR -->
-    <div class="mobile-cart-bar" id="mobileCartBar" onclick="openCartSheet()">
-        <div style="display: flex; align-items: center; gap: 10px;">
+    <!-- MOBILE FLOATING SMART CART BAR (1-TAP INSTANT CASH CHECKOUT) -->
+    <div class="mobile-cart-bar" id="mobileCartBar">
+        <div class="mcb-left" onclick="openCartSheet()">
             <div class="mcb-count num" id="mcbCount">0</div>
-            <div>
-                <div style="font-size: 11px; color: var(--text-muted);" data-i18n="currentBill">အရောင်းဘောင်ချာ</div>
-                <div class="num" style="font-size: 16px; font-weight: 900; color: var(--accent-light);" id="mcbTotal">0 Ks</div>
+            <div style="min-width: 0;">
+                <div style="font-size: 10.5px; color: var(--text-muted);" data-i18n="tapToEditBill">ဘောင်ချာကြည့်ရန် နှိပ်ပါ</div>
+                <div class="num" style="font-size: 16.5px; font-weight: 900; color: var(--accent-light);" id="mcbTotal">0 Ks</div>
             </div>
         </div>
-        <div class="mcb-cta" data-i18n="checkoutArrow">Checkout →</div>
+        <button class="mcb-instant-btn" onclick="instantCashCheckout()">⚡ <span data-i18n="instantPayBtn">ငွေရှင်း</span></button>
     </div>
-
-    <!-- INVENTORY FLOATING ADD PRODUCT BUTTON -->
-    <button class="fab-btn" id="invFabBtn" onclick="openProductModal()">+ <span data-i18n="addProdShort">ပစ္စည်းအသစ်</span></button>
 
     <!-- MOBILE FLOATING CAPSULE BOTTOM NAVIGATION -->
     <nav class="mobile-dock" id="mobileDock">
         <button class="nav-item active" data-page="pos" onclick="switchPage('pos')"><span class="nav-icon">🛒</span><span data-i18n="navPos">POS</span></button>
-        <button class="nav-item" data-page="inv" onclick="switchPage('inv')"><span class="nav-icon">📦</span><span data-i18n="navInv">ပစ္စည်း</span><span class="nav-badge" id="mobLowBadge">0</span></button>
-        <button class="nav-item" data-page="credit" onclick="switchPage('credit')"><span class="nav-icon">📒</span><span data-i18n="navCredit">အကြွေး</span><span class="nav-badge amber" id="mobCreditBadge">0</span></button>
+        <button class="nav-item" data-page="inv" onclick="switchPage('inv')"><span class="nav-icon">📦</span><span data-i18n="navInv">ပစ္စည်း</span></button>
+        <button class="nav-item" data-page="credit" onclick="switchPage('credit')"><span class="nav-icon">📒</span><span data-i18n="navCredit">အကြွေး</span><span class="nav-badge" id="mobCreditBadge">0</span></button>
         <button class="nav-item" data-page="sales" onclick="switchPage('sales')"><span class="nav-icon">📈</span><span data-i18n="navProfit">အမြတ်</span></button>
         <button class="nav-item" data-page="cloud" onclick="switchPage('cloud')"><span class="nav-icon">☁️</span><span data-i18n="navSettings">ဆက်တင်</span></button>
     </nav>
 
     <!-- ==================== MODALS ==================== -->
 
-    <!-- ADD / EDIT PRODUCT MODAL -->
+    <!-- ADD / EDIT PRODUCT MODAL (NO STOCK FIELD) -->
     <div class="modal-bg" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
         <div class="modal-box">
             <div class="card-head">
@@ -1338,20 +1375,14 @@
                     <input type="number" id="pPrice" min="0" placeholder="0">
                 </div>
             </div>
-            <div class="grid-2 field-group">
-                <div>
-                    <label class="field-label" data-i18n="pStockPh">လက်ကျန် (Stock)</label>
-                    <input type="number" id="pStock" min="0" placeholder="0">
-                </div>
-                <div>
-                    <label class="field-label" data-i18n="catLbl">အမျိုးအစား</label>
-                    <select id="pCat">
-                        <option value="ကုန်ခြောက်" data-i18n="catGrocery">ကုန်ခြောက်</option>
-                        <option value="အချိုရည်/မုန့်" data-i18n="catSnack">အချိုရည်/မုန့်</option>
-                        <option value="လူသုံးကုန်" data-i18n="catPersonal">လူသုံးကုန်</option>
-                        <option value="အထွေထွေ" data-i18n="catOther">အထွေထွေ</option>
-                    </select>
-                </div>
+            <div class="field-group">
+                <label class="field-label" data-i18n="catLbl">အမျိုးအစား</label>
+                <select id="pCat">
+                    <option value="ကုန်ခြောက်" data-i18n="catGrocery">ကုန်ခြောက်</option>
+                    <option value="အချိုရည်/မုန့်" data-i18n="catSnack">အချိုရည်/မုန့်</option>
+                    <option value="လူသုံးကုန်" data-i18n="catPersonal">လူသုံးကုန်</option>
+                    <option value="အထွေထွေ" data-i18n="catOther">အထွေထွေ</option>
+                </select>
             </div>
             <button class="btn" onclick="saveProduct()">💾 <span data-i18n="saveProdBtn">ပစ္စည်းစာရင်း သိမ်းမည်</span></button>
         </div>
@@ -1385,7 +1416,7 @@
         </div>
     </div>
 
-    <!-- RECEIPT MODAL (2x HIDPI PNG + WEB SHARE) -->
+    <!-- RECEIPT MODAL (CASH OR CREDIT ONLY) -->
     <div class="modal-bg" id="receiptModal" onclick="if(event.target===this) closeModal('receiptModal')">
         <div class="modal-box" style="text-align: center;">
             <div style="font-size: 17px; font-weight: 900; color: var(--accent-light);">SHWE PHYO EAIN</div>
@@ -1417,7 +1448,7 @@
         </div>
     </div>
 
-    <!-- BARCODE SCANNER MODAL (CONTINUOUS + TORCH) -->
+    <!-- BARCODE SCANNER MODAL -->
     <div class="modal-bg" id="scannerModal" onclick="if(event.target===this) closeScanner()">
         <div class="modal-box">
             <div class="card-head">
@@ -1436,21 +1467,6 @@
             <div style="display: flex; gap: 7px;">
                 <input type="text" id="manualBarcodeInput" data-i18n-ph="manualBarcodePh" placeholder="သို့မဟုတ် Barcode နံပါတ် ရိုက်ထည့်ပါ" onkeydown="if(event.key==='Enter') submitManualBarcode()">
                 <button class="btn btn-sm" onclick="submitManualBarcode()">OK</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- RESTOCK LIST MODAL -->
-    <div class="modal-bg" id="restockModal" onclick="if(event.target===this) closeModal('restockModal')">
-        <div class="modal-box">
-            <div class="card-head">
-                <span class="card-title">📋 <span data-i18n="restockModalTitle">ဈေးဝယ်ထွက်ရန် အဝယ်စာရင်း</span></span>
-                <button class="tool-pill" onclick="closeModal('restockModal')">✖</button>
-            </div>
-            <div id="restockContent" style="background: var(--surface-2); border: 1px dashed var(--border-strong); border-radius: 12px; padding: 12px; font-size: 12px; line-height: 1.7; margin-bottom: 12px; white-space: pre-wrap;"></div>
-            <div class="grid-2">
-                <button class="btn btn-soft" onclick="copyRestockList()">📋 Copy List</button>
-                <button class="btn" onclick="closeModal('restockModal')">Close</button>
             </div>
         </div>
     </div>
@@ -1503,29 +1519,6 @@
         </div>
     </div>
 
-    <!-- QUICK RESTOCK MODAL -->
-    <div class="modal-bg" id="quickRestockModal" onclick="if(event.target===this) closeModal('quickRestockModal')">
-        <div class="modal-box">
-            <div class="card-head">
-                <span class="card-title">➕ <span id="qrProdName">Quick Restock</span></span>
-                <button class="tool-pill" onclick="closeModal('quickRestockModal')">✖</button>
-            </div>
-            <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
-                <span data-i18n="curStockLbl">လက်ရှိလက်ကျန်:</span> <strong class="num" id="qrCurStock" style="color: var(--accent-light);">0</strong>
-            </div>
-            <div class="grid-2" style="margin-bottom: 10px;">
-                <button class="btn btn-soft" onclick="applyQuickRestock(1)">+1</button>
-                <button class="btn btn-soft" onclick="applyQuickRestock(5)">+5</button>
-                <button class="btn btn-soft" onclick="applyQuickRestock(10)">+10</button>
-                <button class="btn btn-soft" onclick="applyQuickRestock(24)">+24</button>
-            </div>
-            <div style="display: flex; gap: 7px;">
-                <input type="number" id="qrCustomInput" data-i18n-ph="qrCustomPh" placeholder="အရေအတွက် ရိုက်ထည့်ပါ" onkeydown="if(event.key==='Enter') applyCustomRestock()">
-                <button class="btn btn-sm" onclick="applyCustomRestock()">Add</button>
-            </div>
-        </div>
-    </div>
-
     <!-- CHANGE PIN MODAL -->
     <div class="modal-bg" id="changePinModal" onclick="if(event.target===this) closeModal('changePinModal')">
         <div class="modal-box">
@@ -1556,12 +1549,6 @@
             <div id="dialogInputWrap" class="field-group" style="display: none;">
                 <input type="text" id="dialogInput" onkeydown="if(event.key==='Enter') confirmDialog()">
             </div>
-            <div id="dialogCheckWrap" style="display: none; margin-bottom: 12px;">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer;">
-                    <input type="checkbox" id="dialogCheck" style="width: auto;" checked>
-                    <span id="dialogCheckLbl"></span>
-                </label>
-            </div>
             <div class="grid-2">
                 <button class="btn btn-ghost" id="dialogCancelBtn" onclick="resolveDialog(null)">Cancel</button>
                 <button class="btn" id="dialogOkBtn" onclick="confirmDialog()">OK</button>
@@ -1570,14 +1557,13 @@
     </div>
 
     <script>
-        /* ==================== 1. CORE HELPERS & BUG FIXES ==================== */
+        /* ==================== 1. CORE HELPERS ==================== */
         function getLocalISODate(d = new Date()) {
             const y = d.getFullYear();
             const m = String(d.getMonth() + 1).padStart(2, '0');
             const day = String(d.getDate()).padStart(2, '0');
             return `${y}-${m}-${day}`;
         }
-
         function getStore(k, def) {
             try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }
             catch (e) { return def; }
@@ -1588,7 +1574,7 @@
         function esc(s) {
             return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
         }
-        function debounce(fn, delay = 100) {
+        function debounce(fn, delay = 80) {
             let timer;
             return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
         }
@@ -1596,11 +1582,8 @@
         async function copyText(text) {
             try {
                 const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.focus(); ta.select();
+                ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+                document.body.appendChild(ta); ta.focus(); ta.select();
                 const ok = document.execCommand('copy');
                 document.body.removeChild(ta);
                 if (ok) return true;
@@ -1611,9 +1594,11 @@
             return false;
         }
 
-        // AudioContext Singleton
+        // Singleton AudioContext + Mute Toggle
         let sharedAudioCtx = null;
-        function playBeep(freq = 880, dur = 0.08) {
+        let soundEnabled = localStorage.getItem('spe_sound') !== 'false';
+        function playBeep(freq = 880, dur = 0.065) {
+            if (!soundEnabled) return;
             try {
                 if (!sharedAudioCtx) sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
@@ -1621,12 +1606,18 @@
                 const gain = sharedAudioCtx.createGain();
                 osc.type = 'sine';
                 osc.frequency.value = freq;
-                gain.gain.value = 0.065;
+                gain.gain.value = 0.06;
                 osc.connect(gain);
                 gain.connect(sharedAudioCtx.destination);
                 osc.start();
                 osc.stop(sharedAudioCtx.currentTime + dur);
             } catch (e) {}
+        }
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('spe_sound', String(soundEnabled));
+            document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playBeep(900, 0.05);
         }
 
         // Toast Stack
@@ -1640,27 +1631,19 @@
             setTimeout(() => {
                 el.style.opacity = '0';
                 el.style.transform = 'translateY(-8px)';
-                el.style.transition = 'all 0.2s ease';
-                setTimeout(() => el.remove(), 220);
-            }, 2400);
+                el.style.transition = 'all 0.18s ease';
+                setTimeout(() => el.remove(), 200);
+            }, 2200);
         }
 
         // Custom Confirm & Input Modals
         let _dialogResolver = null;
-        function openConfirmModal({ title, msg, okText, cancelText, danger = false, checkboxLabel = '' }) {
+        function openConfirmModal({ title, msg, okText, cancelText, danger = false }) {
             return new Promise(resolve => {
                 _dialogResolver = resolve;
                 document.getElementById('dialogTitle').innerText = title || (lang === 'mm' ? 'အတည်ပြုပါ' : 'Confirm');
                 document.getElementById('dialogMsg').innerText = msg || '';
                 document.getElementById('dialogInputWrap').style.display = 'none';
-                const chkWrap = document.getElementById('dialogCheckWrap');
-                if (checkboxLabel) {
-                    chkWrap.style.display = 'block';
-                    document.getElementById('dialogCheckLbl').innerText = checkboxLabel;
-                    document.getElementById('dialogCheck').checked = true;
-                } else {
-                    chkWrap.style.display = 'none';
-                }
                 const okBtn = document.getElementById('dialogOkBtn');
                 okBtn.innerText = okText || (lang === 'mm' ? 'အတည်ပြုမည်' : 'Confirm');
                 okBtn.className = danger ? 'btn btn-danger' : 'btn';
@@ -1668,13 +1651,11 @@
                 document.getElementById('dialogModal').classList.add('open');
             });
         }
-
         function openInputModal({ title, msg, value = '', type = 'text', placeholder = '', okText }) {
             return new Promise(resolve => {
                 _dialogResolver = resolve;
                 document.getElementById('dialogTitle').innerText = title || '';
                 document.getElementById('dialogMsg').innerText = msg || '';
-                document.getElementById('dialogCheckWrap').style.display = 'none';
                 document.getElementById('dialogInputWrap').style.display = 'block';
                 const inp = document.getElementById('dialogInput');
                 inp.type = type; inp.value = value; inp.placeholder = placeholder;
@@ -1683,23 +1664,28 @@
                 okBtn.className = 'btn';
                 document.getElementById('dialogCancelBtn').innerText = lang === 'mm' ? 'မလုပ်တော့ပါ' : 'Cancel';
                 document.getElementById('dialogModal').classList.add('open');
-                setTimeout(() => { inp.focus(); inp.select(); }, 40);
+                setTimeout(() => { inp.focus(); inp.select(); }, 30);
             });
         }
-
         function resolveDialog(res) {
             document.getElementById('dialogModal').classList.remove('open');
             if (_dialogResolver) { const r = _dialogResolver; _dialogResolver = null; r(res); }
         }
         function confirmDialog() {
             const isInput = document.getElementById('dialogInputWrap').style.display === 'block';
-            const hasCheck = document.getElementById('dialogCheckWrap').style.display === 'block';
-            resolveDialog({
-                confirmed: true,
-                value: isInput ? document.getElementById('dialogInput').value : null,
-                checked: hasCheck ? document.getElementById('dialogCheck').checked : false
-            });
+            resolveDialog({ confirmed: true, value: isInput ? document.getElementById('dialogInput').value : null });
         }
+
+        // Global Escape key closes top modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('dialogModal').classList.contains('open')) { resolveDialog(null); return; }
+                document.querySelectorAll('.modal-bg.open').forEach(m => {
+                    if (m.id === 'scannerModal') closeScanner();
+                    else m.classList.remove('open');
+                });
+            }
+        });
 
         /* ==================== 2. STATE (100% SPE_* COMPATIBLE) ==================== */
         let products = getStore('spe_products', []);
@@ -1708,12 +1694,12 @@
         let expenses = getStore('spe_expenses', []);
         let heldBills = getStore('spe_held_bills', []);
 
-        const savedDraft = getStore('spe_draft_cart', null);
+        const savedDraft = getStore('spe_cart_draft', getStore('spe_draft_cart', null));
         let cart = Array.isArray(savedDraft) ? savedDraft : (savedDraft && Array.isArray(savedDraft.cart) ? savedDraft.cart : []);
-        let selectedPayMethod = (savedDraft && savedDraft.payMethod) || 'cash';
         let draftDiscount = (savedDraft && savedDraft.discount) || '';
 
         let posCategory = 'ALL';
+        let posSortMode = 'popular'; // 'popular' | 'az' | 'newest'
         let invFilter = 'ALL';
         let creditFilter = 'ALL';
         let analyticsPeriod = 'all';
@@ -1739,20 +1725,25 @@
         const dict = {
             mm: {
                 enterPin: "ဆိုင်လုံခြုံရေး PIN ဂဏန်း ၄ လုံး ရိုက်ထည့်ပါ",
+                quickTapTitle: "အမြန်နှိပ် (Top Sellers)",
+                sortPopular: "🔥 အရောင်းရဆုံး",
+                sortAZ: "🔤 A-Z",
+                sortNewest: "🆕 အသစ်ဆုံး",
                 currentBill: "အရောင်းဘောင်ချာ",
-                holdBtn: "📌 Hold",
-                heldBtn: "📂 Held",
-                clearBtn: "ရှင်းမည်",
+                holdBtn: "📌 ခဏသိမ်း",
+                heldBtn: "📂 သိမ်းထား",
+                clearBtn: "ရှင်း",
                 emptyCart: "ပစ္စည်းကတ်များကို နှိပ်၍ ထည့်ပါ (သို့) 📷 Scan ဖတ်ပါ",
                 discountLbl: "လျှော့ဈေး (Discount Ks)",
                 paidLbl: "ဝယ်သူပေးငွေ (Paid Ks)",
                 exactBtn: "အတိအကျ",
                 grandTotal: "ကျသင့်ငွေ စုစုပေါင်း:",
                 changeDue: "ပြန်အမ်းငွေ (Change):",
-                shortfallLbl: "လိုငွေ (Shortfall):",
-                checkoutBtn: "ငွေရှင်းမည်",
+                shortfallLbl: "ငွေလိုနေပါသည်:",
+                checkoutCashBtn: "ငွေသားရှင်းမည်",
                 creditBtn: "အကြွေးမှတ်မည်",
-                checkoutArrow: "Checkout →",
+                tapToEditBill: "ဘောင်ချာကြည့်ရန် နှိပ်ပါ",
+                instantPayBtn: "ငွေရှင်း",
                 searchPosPh: "🔍 ပစ္စည်းအမည် / Barcode ရှာရန်...",
                 catAll: "အားလုံး",
                 catGrocery: "ကုန်ခြောက်",
@@ -1761,10 +1752,7 @@
                 catOther: "အထွေထွေ",
                 catLbl: "အမျိုးအစား",
                 noProductFound: "ပစ္စည်း မတွေ့ပါ",
-                kpiTotalProd: "စုစုပေါင်းပစ္စည်း",
-                kpiLowStock: "ပြတ်လပ်ခါနီး (≤5)",
-                kpiInvValue: "လက်ကျန်အရင်းတန်ဖိုး",
-                restockListBtn: "📋 အဝယ်စာရင်း",
+                invTitle: "ကုန်ပစ္စည်းစာရင်း",
                 addProdTitle: "ကုန်ပစ္စည်း အသစ်ထည့်ရန်",
                 addProdShort: "ပစ္စည်းအသစ်",
                 editProdTitle: "ပြင်ဆင်ရန်:",
@@ -1772,10 +1760,7 @@
                 pBarcodePh: "Barcode နံပါတ် (Optional)",
                 pCostPh: "အရင်းဈေး (Cost Ks)",
                 pPricePh: "ရောင်းဈေး (Price Ks)",
-                pStockPh: "လက်ကျန် (Stock)",
                 saveProdBtn: "ပစ္စည်းစာရင်း သိမ်းမည်",
-                filterAllItems: "အားလုံးပြမည်",
-                filterLowItems: "ပြတ်လပ်ခါနီး (≤5)",
                 searchInvPh: "🔍 ပစ္စည်းအမည် သို့မဟုတ် Barcode ရှာရန်...",
                 noInvFound: "ပစ္စည်းစာရင်း မရှိပါ",
                 totalCreditTitle: "စုစုပေါင်း ရရန်ရှိ အကြွေးငွေ",
@@ -1809,6 +1794,7 @@
                 chartTitle: "အရောင်းနှင့် အမြတ် ဂရပ်",
                 chartSummary: "Summary",
                 chartTrend: "7-Day Trend",
+                csvExportTitle: "Excel CSV ထုတ်ယူရန်",
                 expTrackerTitle: "ဆိုင်အသုံးစရိတ် မှတ်တမ်း",
                 expTitlePh: "အကြောင်းအရာ (ဥပမာ - အိတ်ဖိုး၊ မီးဖိုး)",
                 expAmtPh: "ကုန်ကျငွေ (Ks)",
@@ -1832,7 +1818,7 @@
                 curPinLbl: "လက်ရှိ PIN (ဂဏန်း ၄ လုံး)",
                 newPinLbl: "PIN အသစ် (ဂဏန်း ၄ လုံး)",
                 savePinBtn: "PIN ပြောင်းမည်",
-                backupTitle: "Data Backup & Excel CSV Export",
+                backupTitle: "Data Backup & Restore",
                 resetAllBtn: "စာရင်းအားလုံး အသစ်ပြန်စမည်",
                 navPos: "POS",
                 navInv: "ပစ္စည်း",
@@ -1845,14 +1831,15 @@
                 ccNotePh: "မှတ်ချက် (Optional)",
                 confirmCreditBtn: "အကြွေးဘောင်ချာ အတည်ပြုမည်",
                 manualBarcodePh: "သို့မဟုတ် Barcode နံပါတ် ရိုက်ထည့်ပါ",
-                restockModalTitle: "ဈေးဝယ်ထွက်ရန် အဝယ်စာရင်း",
                 sendToPaidBtn: "Paid",
-                heldModalTitle: "ခဏသိမ်းထားသော ဘောင်ချာများ",
-                curStockLbl: "လက်ရှိလက်ကျန်:",
-                qrCustomPh: "အရေအတွက် ရိုက်ထည့်ပါ"
+                heldModalTitle: "ခဏသိမ်းထားသော ဘောင်ချာများ"
             },
             en: {
                 enterPin: "Enter 4-Digit Store PIN",
+                quickTapTitle: "Quick Tap (Top Sellers)",
+                sortPopular: "🔥 Most Sold",
+                sortAZ: "🔤 A-Z",
+                sortNewest: "🆕 Newest",
                 currentBill: "Current Bill",
                 holdBtn: "📌 Hold",
                 heldBtn: "📂 Held",
@@ -1864,9 +1851,10 @@
                 grandTotal: "Grand Total:",
                 changeDue: "Change Due:",
                 shortfallLbl: "Shortfall:",
-                checkoutBtn: "Complete Sale",
+                checkoutCashBtn: "Cash Checkout",
                 creditBtn: "Save as Credit",
-                checkoutArrow: "Checkout →",
+                tapToEditBill: "Tap to view bill",
+                instantPayBtn: "Pay Cash",
                 searchPosPh: "🔍 Search product name or barcode...",
                 catAll: "All",
                 catGrocery: "Grocery",
@@ -1875,10 +1863,7 @@
                 catOther: "General",
                 catLbl: "Category",
                 noProductFound: "No products found",
-                kpiTotalProd: "Total Products",
-                kpiLowStock: "Low Stock (≤5)",
-                kpiInvValue: "Stock Cost Value",
-                restockListBtn: "📋 Restock List",
+                invTitle: "Inventory",
                 addProdTitle: "Add New Product",
                 addProdShort: "Add Product",
                 editProdTitle: "Edit Product:",
@@ -1886,10 +1871,7 @@
                 pBarcodePh: "Barcode Number (Optional)",
                 pCostPh: "Cost Price (Ks)",
                 pPricePh: "Selling Price (Ks)",
-                pStockPh: "Stock Quantity",
                 saveProdBtn: "Save Product",
-                filterAllItems: "All Items",
-                filterLowItems: "Low Stock (≤5)",
                 searchInvPh: "🔍 Search product name or barcode...",
                 noInvFound: "No inventory items found",
                 totalCreditTitle: "Total Receivable Credit",
@@ -1923,6 +1905,7 @@
                 chartTitle: "Sales & Profit Analytics",
                 chartSummary: "Summary",
                 chartTrend: "7-Day Trend",
+                csvExportTitle: "Export Excel CSV",
                 expTrackerTitle: "Shop Expenses Tracker",
                 expTitlePh: "Expense description (e.g. Bags, Power)",
                 expAmtPh: "Amount (Ks)",
@@ -1946,7 +1929,7 @@
                 curPinLbl: "Current PIN (4 digits)",
                 newPinLbl: "New PIN (4 digits)",
                 savePinBtn: "Update PIN",
-                backupTitle: "Data Backup & Excel CSV Export",
+                backupTitle: "Data Backup & Restore",
                 resetAllBtn: "Reset All Store Data",
                 navPos: "POS",
                 navInv: "Items",
@@ -1959,16 +1942,14 @@
                 ccNotePh: "Note (Optional)",
                 confirmCreditBtn: "Confirm Credit Receipt",
                 manualBarcodePh: "Or type barcode number manually",
-                restockModalTitle: "Restock Shopping List",
                 sendToPaidBtn: "Paid",
-                heldModalTitle: "Held / Parked Bills",
-                curStockLbl: "Current Stock:",
-                qrCustomPh: "Enter quantity"
+                heldModalTitle: "Held / Parked Bills"
             }
         };
 
         function t(k) { return (dict[lang] && dict[lang][k]) || dict.mm[k] || k; }
 
+        const CATEGORIES = ['ကုန်ခြောက်', 'အချိုရည်/မုန့်', 'လူသုံးကုန်', 'အထွေထွေ'];
         const catColors = {
             'ကုန်ခြောက်': '#10b981',
             'အချိုရည်/မုန့်': '#06b6d4',
@@ -2006,9 +1987,12 @@
                 const k = el.getAttribute('data-i18n-ph');
                 if (dict[lang][k]) el.placeholder = dict[lang][k];
             });
+            updateSortBtnLabel();
+            renderPosCategories();
+            renderQuickStrip();
+            renderProducts();
             renderCartItems();
             updateCartTotals();
-            renderProducts();
             renderInventory();
             renderCredits();
             if (activePage === 'sales') renderSalesAnalytics();
@@ -2020,25 +2004,11 @@
             applyLang();
         }
 
-        /* ==================== 4. INSTANT 220ms SPLASH ==================== */
-        setTimeout(() => {
-            document.getElementById('splashScreen').classList.add('hide');
-            if (lockOnStart) lockStoreNow();
-        }, 220);
-
-        /* ==================== 5. FULLSCREEN, PRIVACY & PIN ==================== */
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {
-                    showToast(lang === 'mm' ? "Chrome ⋮ ➔ Add to Home screen ဖြင့် Full-Screen App သုံးနိုင်သည်" : "Use Chrome menu (⋮) ➔ Add to Home screen", 'info');
-                });
-            } else { document.exitFullscreen(); }
-        }
+        /* ==================== 4. PRIVACY & PIN LOCK ==================== */
         function togglePrivacy() {
             document.body.classList.toggle('privacy-mode');
             document.getElementById('privacyBtn').innerText = document.body.classList.contains('privacy-mode') ? '🙈' : '👁️';
         }
-
         function lockStoreNow() {
             enteredPin = '';
             updatePinDots();
@@ -2099,15 +2069,9 @@
             showToast(lang === 'mm' ? "PIN ပြောင်းလဲပြီးပါပြီ" : "PIN updated", 'success');
         }
 
-        /* ==================== 6. NAVIGATION & BADGES ==================== */
-        function updateNavBadges() {
-            const lowCount = products.filter(p => typeof p.stock === 'number' && !isNaN(p.stock) && p.stock <= 5).length;
+        /* ==================== 5. NAVIGATION ==================== */
+        function updateCreditBadge() {
             const unpaidCount = credits.filter(c => !c.settled && (c.amount - (c.paid || 0)) > 0).length;
-            ['railLowBadge', 'mobLowBadge'].forEach(id => {
-                const el = document.getElementById(id);
-                el.innerText = lowCount > 99 ? '99+' : lowCount;
-                el.classList.toggle('show', lowCount > 0);
-            });
             ['railCreditBadge', 'mobCreditBadge'].forEach(id => {
                 const el = document.getElementById(id);
                 el.innerText = unpaidCount > 99 ? '99+' : unpaidCount;
@@ -2122,13 +2086,12 @@
             document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.getAttribute('data-page') === pageId));
 
             document.getElementById('mobileCartBar').style.display = pageId === 'pos' ? 'flex' : 'none';
-            document.getElementById('invFabBtn').classList.toggle('show', pageId === 'inv');
             if (pageId !== 'pos') closeCartSheet();
 
             if (pageId === 'sales') renderSalesAnalytics();
             if (pageId === 'credit') renderCredits();
             if (pageId === 'inv') renderInventory();
-            if (pageId === 'pos') renderProducts();
+            if (pageId === 'pos') { renderPosCategories(); renderQuickStrip(); renderProducts(); }
         }
 
         function openCartSheet() {
@@ -2140,63 +2103,130 @@
             document.getElementById('cartTerminal').classList.remove('open');
         }
 
-        /* ==================== 7. POS, TILES, CART & HOLD BILLS ==================== */
-        function saveDraftCart() {
-            const disc = document.getElementById('cartDiscount')?.value || '';
-            setStore('spe_draft_cart', { cart, discount: disc, payMethod: selectedPayMethod });
-        }
-        function onDraftInputChange() { saveDraftCart(); updateCartTotals(); }
-
-        function setPayMethod(pm, btn) {
-            selectedPayMethod = pm;
-            document.querySelectorAll('#payMethodRow .pay-pill').forEach(b => b.classList.remove('active'));
-            const target = btn || document.querySelector(`#payMethodRow .pay-pill[data-pm="${pm}"]`);
-            if (target) target.classList.add('active');
-            const cta = document.getElementById('primaryCheckoutBtn');
-            if (pm === 'credit') {
-                cta.className = 'btn btn-amber';
-                cta.innerHTML = `📒 <span>${t('creditBtn')}</span>`;
-            } else {
-                cta.className = 'btn';
-                cta.innerHTML = `✅ <span>${t('checkoutBtn')}</span>`;
-            }
-            saveDraftCart();
+        /* ==================== 6. ULTRA-FAST POS & SMART SEARCH ==================== */
+        function getSalesPopularityMap() {
+            const map = {};
+            sales.forEach(s => (s.items || []).forEach(it => {
+                map[it.id] = (map[it.id] || 0) + Number(it.qty || 1);
+            }));
+            return map;
         }
 
-        function triggerPrimaryCheckout() {
-            if (selectedPayMethod === 'credit') openCreditCheckoutModal();
-            else checkout(selectedPayMethod);
+        function matchesTokens(prod, query) {
+            if (!query) return true;
+            const hay = `${prod.name || ''} ${prod.barcode || ''} ${prod.category || ''} ${getCatLabel(prod.category)}`.toLowerCase();
+            const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+            return tokens.every(tok => hay.includes(tok));
         }
 
-        function setPosCategory(cat, btn) {
+        function renderPosCategories() {
+            const box = document.getElementById('posCatChips');
+            const counts = { ALL: products.length };
+            CATEGORIES.forEach(c => { counts[c] = 0; });
+            products.forEach(p => {
+                const c = p.category || 'ကုန်ခြောက်';
+                counts[c] = (counts[c] || 0) + 1;
+            });
+
+            const items = [
+                { key: 'ALL', label: t('catAll'), dot: 'var(--accent)' },
+                ...CATEGORIES.map(c => ({ key: c, label: getCatLabel(c), dot: catColors[c] || '#10b981' }))
+            ];
+            box.innerHTML = items.map(it => `
+                <button class="chip ${posCategory === it.key ? 'active' : ''}" onclick="setPosCategory('${it.key}')">
+                    <span class="cat-dot" style="background: ${it.dot};"></span>
+                    <span>${esc(it.label)}</span>
+                    <span class="chip-count num">(${counts[it.key] || 0})</span>
+                </button>
+            `).join('');
+        }
+
+        function setPosCategory(cat) {
             posCategory = cat;
-            document.querySelectorAll('#posCatChips .chip').forEach(c => c.classList.remove('active'));
-            btn.classList.add('active');
+            renderPosCategories();
             renderProducts();
         }
 
-        const debouncedRenderProducts = debounce(renderProducts, 100);
+        function updateSortBtnLabel() {
+            const btn = document.getElementById('posSortBtn');
+            btn.innerText = posSortMode === 'popular' ? t('sortPopular') : posSortMode === 'az' ? t('sortAZ') : t('sortNewest');
+        }
+        function cyclePosSort() {
+            posSortMode = posSortMode === 'popular' ? 'az' : posSortMode === 'az' ? 'newest' : 'popular';
+            updateSortBtnLabel();
+            renderProducts();
+        }
+
+        function renderQuickStrip() {
+            const wrap = document.getElementById('quickStripWrap');
+            const strip = document.getElementById('quickStrip');
+            if (products.length === 0) { wrap.style.display = 'none'; return; }
+            const pop = getSalesPopularityMap();
+            const top8 = [...products].sort((a, b) => (pop[b.id] || 0) - (pop[a.id] || 0)).slice(0, 8);
+            wrap.style.display = 'block';
+            strip.innerHTML = top8.map(p => `
+                <button class="quick-chip" onclick="addToCart(${p.id})">
+                    <span>${esc(p.name)}</span>
+                    <span class="quick-chip-price num">${Number(p.price).toLocaleString()}</span>
+                </button>
+            `).join('');
+        }
+
+        function onPosSearchInput() {
+            const inp = document.getElementById('searchInput');
+            const val = inp.value;
+            document.getElementById('posSearchClearBtn').classList.toggle('show', val.length > 0);
+
+            // Instant exact barcode match auto-adds to cart & clears
+            const trimmed = val.trim().toLowerCase();
+            if (trimmed.length >= 4) {
+                const exact = products.find(p => p.barcode && p.barcode.trim().toLowerCase() === trimmed);
+                if (exact) {
+                    addToCart(exact.id);
+                    clearPosSearch();
+                    showToast(`+1 ${exact.name}`, 'success');
+                    return;
+                }
+            }
+            renderProducts();
+        }
+
+        function clearPosSearch() {
+            const inp = document.getElementById('searchInput');
+            inp.value = '';
+            document.getElementById('posSearchClearBtn').classList.remove('show');
+            renderProducts();
+        }
 
         function handlePosSearchKey(e) {
             if (e.key !== 'Enter') return;
-            const q = e.target.value.trim().toLowerCase();
+            const q = e.target.value.trim();
             if (!q) return;
-            const exact = products.find(p => p.barcode && p.barcode.trim().toLowerCase() === q);
-            if (exact) {
-                addToCart(exact.id);
-                e.target.value = '';
-                renderProducts();
+            const exact = products.find(p => p.barcode && p.barcode.trim().toLowerCase() === q.toLowerCase());
+            if (exact) { addToCart(exact.id); clearPosSearch(); return; }
+            const matched = products.filter(p => matchesTokens(p, q) && (posCategory === 'ALL' || (p.category || 'ကုန်ခြောက်') === posCategory));
+            if (matched.length === 1) {
+                addToCart(matched[0].id);
+                clearPosSearch();
             }
         }
 
         function renderProducts() {
-            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const q = document.getElementById('searchInput').value.trim();
             const grid = document.getElementById('productGrid');
-            const filtered = products.filter(p => {
-                const matchText = !q || p.name.toLowerCase().includes(q) || (p.barcode && p.barcode.toLowerCase().includes(q));
+            let filtered = products.filter(p => {
                 const matchCat = posCategory === 'ALL' || (p.category || 'ကုန်ခြောက်') === posCategory;
-                return matchText && matchCat;
+                return matchCat && matchesTokens(p, q);
             });
+
+            if (posSortMode === 'popular') {
+                const pop = getSalesPopularityMap();
+                filtered.sort((a, b) => (pop[b.id] || 0) - (pop[a.id] || 0));
+            } else if (posSortMode === 'az') {
+                filtered.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+            } else {
+                filtered.sort((a, b) => (b.id || 0) - (a.id || 0));
+            }
 
             if (filtered.length === 0) {
                 grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); font-size: 13px; padding: 26px;">${t('noProductFound')}</div>`;
@@ -2207,52 +2237,39 @@
             cart.forEach(c => { cartQtyMap[c.id] = c.qty; });
 
             grid.innerHTML = filtered.map(p => {
-                const isTracked = typeof p.stock === 'number' && !isNaN(p.stock);
-                const stock = isTracked ? p.stock : '∞';
-                const low = isTracked && p.stock <= 5;
-                const out = isTracked && p.stock <= 0;
                 const inQty = cartQtyMap[p.id] || 0;
                 const stripe = catColors[p.category] || '#10b981';
-
                 return `
-                    <div class="prod-tile ${inQty > 0 ? 'in-cart' : ''} ${out ? 'out-stock' : ''}" onclick="addToCart(${p.id})">
+                    <div class="prod-tile ${inQty > 0 ? 'in-cart' : ''}" onclick="addToCart(${p.id})">
                         <div class="tile-stripe" style="background: ${stripe};"></div>
-                        ${inQty > 0 ? `<div class="tile-qty-badge num">${inQty}</div>` : ''}
+                        ${inQty > 0 ? `<div class="tile-qty-badge num">×${inQty}</div>` : ''}
                         <div class="tile-name">${esc(p.name)}</div>
-                        <div>
-                            <div class="tile-price num">${Number(p.price).toLocaleString()} Ks</div>
-                            <div class="tile-meta" style="margin-top: 6px;">
-                                <span class="pill-badge ${low ? 'low' : ''}">Stock: ${stock}</span>
-                                <span style="font-size: 10px; color: var(--text-muted);">${esc(getCatLabel(p.category))}</span>
+                        <div class="tile-bottom">
+                            <div>
+                                <div class="tile-price num">${Number(p.price).toLocaleString()} Ks</div>
+                                <div class="tile-cat">${esc(getCatLabel(p.category))}</div>
                             </div>
+                            ${inQty > 0 ? `<button class="tile-minus-btn" onclick="event.stopPropagation(); updateQty(${p.id}, -1)" aria-label="Minus 1">−</button>` : ''}
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
+        /* ==================== 7. CART, DRAFT & HOLD BILLS ==================== */
+        function saveDraftCart() {
+            const disc = document.getElementById('cartDiscount')?.value || '';
+            setStore('spe_cart_draft', { cart, discount: disc });
+        }
+        function onDraftInputChange() { saveDraftCart(); updateCartTotals(); }
+
         function addToCart(id) {
             const prod = products.find(p => p.id === id);
             if (!prod) return;
-            const isTracked = typeof prod.stock === 'number' && !isNaN(prod.stock);
             const exists = cart.find(c => c.id === id);
-            const nextQty = (exists ? exists.qty : 0) + 1;
-
-            if (isTracked && prod.stock <= 0) {
-                playBeep(260, 0.1);
-                showToast(lang === 'mm' ? `"${prod.name}" လက်ကျန် (0) ကုန်နေပါသည်` : `"${prod.name}" is out of stock`, 'warn');
-                return;
-            }
-            if (isTracked && nextQty > prod.stock) {
-                playBeep(260, 0.1);
-                showToast(lang === 'mm' ? `"${prod.name}" လက်ကျန် ${prod.stock} ခုသာ ရှိပါသည်` : `Only ${prod.stock} left in stock`, 'warn');
-                return;
-            }
-
             if (exists) exists.qty++;
             else cart.push({ id: prod.id, name: prod.name, cost: Number(prod.cost || 0), price: Number(prod.price), qty: 1 });
-
-            playBeep(780, 0.05);
+            playBeep(820, 0.045);
             saveDraftCart();
             renderCartItems();
             updateCartTotals();
@@ -2262,16 +2279,9 @@
         function updateQty(id, delta) {
             const item = cart.find(c => c.id === id);
             if (!item) return;
-            const prod = products.find(p => p.id === id);
-            const isTracked = prod && typeof prod.stock === 'number' && !isNaN(prod.stock);
-
-            if (delta > 0 && isTracked && item.qty + delta > prod.stock) {
-                playBeep(260, 0.1);
-                showToast(lang === 'mm' ? `လက်ကျန် ${prod.stock} ခုသာ ရှိပါသည်` : `Stock limit (${prod.stock})`, 'warn');
-                return;
-            }
             item.qty += delta;
             if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+            playBeep(delta > 0 ? 820 : 520, 0.04);
             saveDraftCart();
             renderCartItems();
             updateCartTotals();
@@ -2289,15 +2299,8 @@
             });
             if (!res || !res.confirmed) return;
             const n = parseInt(res.value, 10);
-            if (isNaN(n) || n <= 0) {
-                cart = cart.filter(c => c.id !== id);
-            } else {
-                const prod = products.find(p => p.id === id);
-                if (prod && typeof prod.stock === 'number' && !isNaN(prod.stock) && n > prod.stock) {
-                    showToast(lang === 'mm' ? `လက်ကျန် ${prod.stock} ခုသာ ရှိပါသည်` : `Stock limit is ${prod.stock}`, 'warn');
-                    item.qty = prod.stock;
-                } else { item.qty = n; }
-            }
+            if (isNaN(n) || n <= 0) cart = cart.filter(c => c.id !== id);
+            else item.qty = n;
             saveDraftCart();
             renderCartItems();
             updateCartTotals();
@@ -2333,12 +2336,17 @@
             document.getElementById('customerPaid').value = val === 'exact' ? grandTotal : val;
             updateCartTotals();
         }
+        function addQuickPaid(delta) {
+            const cur = Math.max(0, Number(document.getElementById('customerPaid').value) || 0);
+            document.getElementById('customerPaid').value = cur + delta;
+            updateCartTotals();
+        }
 
         function renderCartItems() {
             const box = document.getElementById('cartContainer');
             document.getElementById('heldCount').innerText = heldBills.length;
             if (cart.length === 0) {
-                box.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 20px 6px;">${t('emptyCart')}</div>`;
+                box.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 18px 6px;">${t('emptyCart')}</div>`;
             } else {
                 box.innerHTML = cart.map(c => `
                     <div class="cart-row">
@@ -2347,7 +2355,7 @@
                             <div class="num" style="font-size: 11px; color: var(--accent-light);">${c.price.toLocaleString()} × ${c.qty} = ${(c.price * c.qty).toLocaleString()} Ks</div>
                         </div>
                         <div class="qty-stepper">
-                            <button class="qty-btn" onclick="updateQty(${c.id}, -1)">-</button>
+                            <button class="qty-btn" onclick="updateQty(${c.id}, -1)">−</button>
                             <span class="qty-val num" onclick="setExactQty(${c.id})">${c.qty}</span>
                             <button class="qty-btn" onclick="updateQty(${c.id}, 1)">+</button>
                         </div>
@@ -2377,11 +2385,19 @@
             }
         }
 
+        function instantCashCheckout() {
+            if (cart.length === 0) {
+                showToast(lang === 'mm' ? "ဘောင်ချာထဲ ပစ္စည်းမရှိသေးပါ" : "Cart is empty", 'warn');
+                return;
+            }
+            checkout('cash');
+        }
+
         async function holdCurrentBill() {
             if (cart.length === 0) { showToast(lang === 'mm' ? "ဘောင်ချာထဲ ပစ္စည်းမရှိသေးပါ" : "Cart is empty", 'warn'); return; }
             const res = await openInputModal({
                 title: lang === 'mm' ? '📌 ဘောင်ချာ ခဏသိမ်းမည်' : '📌 Hold Bill',
-                msg: lang === 'mm' ? 'ဖောက်သည်အမည် / မှတ်ချက် (Optional):' : 'Customer / Table label (Optional):',
+                msg: lang === 'mm' ? 'ဖောက်သည်အမည် / မှတ်ချက် (Optional):' : 'Customer label (Optional):',
                 placeholder: lang === 'mm' ? 'ဥပမာ - ဒေါ်မြ' : 'e.g. Customer 1'
             });
             if (!res || !res.confirmed) return;
@@ -2439,7 +2455,7 @@
             openHeldBillsModal();
         }
 
-        /* ==================== 8. CHECKOUT & 2x HIDPI RECEIPT + SHARE ==================== */
+        /* ==================== 8. CHECKOUT (CASH OR CREDIT ONLY) & RECEIPT ==================== */
         let lastReceiptObj = null;
 
         function openCreditCheckoutModal() {
@@ -2461,15 +2477,13 @@
         }
 
         function formatPayLabel(pm) {
-            const m = (pm || 'cash').toLowerCase();
-            if (m === 'kpay') return 'KBZPay';
-            if (m === 'wave') return 'WavePay';
-            if (m === 'credit') return lang === 'mm' ? 'အကြွေး (Credit)' : 'Credit';
-            return 'Cash';
+            const isCredit = String(pm || '').toLowerCase() === 'credit';
+            return isCredit ? (lang === 'mm' ? 'အကြွေး' : 'CREDIT') : (lang === 'mm' ? 'ငွေသား' : 'CASH');
         }
 
         function checkout(mode = 'cash', creditInfo = null) {
             if (cart.length === 0) { showToast(lang === 'mm' ? "ဘောင်ချာထဲ ပစ္စည်းမရှိသေးပါ" : "Cart is empty", 'warn'); return; }
+            const isCredit = mode === 'credit';
             const tt = getCartTotals();
             const profit = tt.grandTotal - tt.totalCost;
             const receiptNo = 'SPE-' + String(Date.now()).slice(-6);
@@ -2477,26 +2491,21 @@
             const isoDate = getLocalISODate(now);
             const dateStr = now.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
 
-            cart.forEach(item => {
-                const p = products.find(x => x.id === item.id);
-                if (p && typeof p.stock === 'number' && !isNaN(p.stock)) p.stock = Math.max(0, p.stock - item.qty);
-            });
-
-            const actualPaid = mode === 'credit' ? 0 : (tt.paid > 0 ? tt.paid : tt.grandTotal);
-            const actualChange = mode === 'credit' ? 0 : Math.max(0, actualPaid - tt.grandTotal);
+            const actualPaid = isCredit ? 0 : (tt.paid > 0 ? tt.paid : tt.grandTotal);
+            const actualChange = isCredit ? 0 : Math.max(0, actualPaid - tt.grandTotal);
             const itemsSummary = cart.map(c => `${c.name} x${c.qty}`).join(', ');
 
             const saleRecord = {
                 id: Date.now(), receiptNo, isoDate, date: dateStr,
-                payMode: mode, payMethod: mode,
-                customer: creditInfo ? creditInfo.customerName : formatPayLabel(mode),
+                payMode: isCredit ? 'credit' : 'cash',
+                customer: creditInfo ? creditInfo.customerName : (lang === 'mm' ? 'ငွေသား' : 'Cash'),
                 items: JSON.parse(JSON.stringify(cart)),
                 subtotal: tt.subtotal, discount: tt.discount, total: tt.grandTotal,
                 paid: actualPaid, change: actualChange, cost: tt.totalCost, profit
             };
             sales.unshift(saleRecord);
 
-            if (mode === 'credit' && creditInfo) {
+            if (isCredit && creditInfo) {
                 credits.unshift({
                     id: Date.now() + 2, customer: creditInfo.customerName, phone: creditInfo.phone,
                     amount: tt.grandTotal, paid: 0,
@@ -2506,12 +2515,12 @@
                 setStore('spe_credits', credits);
             }
 
-            setStore('spe_products', products);
             setStore('spe_sales', sales);
-            playBeep(1040, 0.12);
+            playBeep(1040, 0.1);
 
             lastReceiptObj = {
-                receiptNo, dateStr, mode, customer: creditInfo ? creditInfo.customerName : '',
+                receiptNo, dateStr, mode: isCredit ? 'credit' : 'cash',
+                customer: creditInfo ? creditInfo.customerName : '',
                 items: saleRecord.items, subtotal: tt.subtotal, discount: tt.discount,
                 total: tt.grandTotal, paid: actualPaid, change: actualChange
             };
@@ -2519,11 +2528,13 @@
             closeCartSheet();
             showReceiptModal(lastReceiptObj);
             clearCart();
-            updateNavBadges();
+            renderQuickStrip();
+            updateCreditBadge();
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
         }
 
         function formatReceiptText(r) {
+            const isCredit = r.mode === 'credit';
             const lines = r.items.map(c => `• ${c.name} (${c.qty} × ${c.price.toLocaleString()}) = ${(c.price * c.qty).toLocaleString()} Ks`);
             return `SHWE PHYO EAIN MINI MART
 Receipt: ${r.receiptNo}
@@ -2533,7 +2544,7 @@ Payment: ${formatPayLabel(r.mode)}${r.customer ? `\nCustomer: ${r.customer}` : '
 ${lines.join('\n')}
 ------------------------
 ${Number(r.discount || 0) > 0 ? `Subtotal: ${Number(r.subtotal ?? r.total).toLocaleString()} Ks\nDiscount: -${Number(r.discount).toLocaleString()} Ks\n` : ''}TOTAL: ${Number(r.total).toLocaleString()} Ks
-${r.mode === 'credit' ? 'STATUS: UNPAID (အကြွေးမှတ်ထားသည်)' : `Paid: ${Number(r.paid ?? r.total).toLocaleString()} Ks\nChange: ${Number(r.change ?? 0).toLocaleString()} Ks`}
+${isCredit ? 'STATUS: UNPAID (အကြွေးမှတ်ထားသည်)' : `Paid: ${Number(r.paid ?? r.total).toLocaleString()} Ks\nChange: ${Number(r.change ?? 0).toLocaleString()} Ks`}
 Thank you for shopping!`;
         }
 
@@ -2541,7 +2552,6 @@ Thank you for shopping!`;
             document.getElementById('receiptContent').innerText = formatReceiptText(r);
             document.getElementById('receiptModal').classList.add('open');
         }
-
         async function copyReceiptText() {
             if (!lastReceiptObj) return;
             const ok = await copyText(formatReceiptText(lastReceiptObj));
@@ -2627,7 +2637,6 @@ Thank you for shopping!`;
             a.download = `${lastReceiptObj.receiptNo}.png`;
             a.click();
         }
-
         async function shareReceipt() {
             if (!lastReceiptObj) return;
             const canvas = buildReceiptCanvas(lastReceiptObj);
@@ -2647,10 +2656,9 @@ Thank you for shopping!`;
                 showToast(lang === 'mm' ? "PNG ဘောင်ချာ သိမ်းပြီးပါပြီ" : "Receipt PNG saved", 'info');
             }
         }
-
         function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-        /* ==================== 9. BARCODE SCANNER (COOLDOWN + CONTINUOUS + TORCH) ==================== */
+        /* ==================== 9. BARCODE SCANNER ==================== */
         let scannerStream = null, scannerTarget = 'pos', scanLoopActive = false, continuousScan = false, torchOn = false;
         let lastScanCode = '', lastScanTime = 0;
 
@@ -2660,11 +2668,8 @@ Thank you for shopping!`;
             btn.innerText = continuousScan ? '🔁 Multi' : '🔁 Single';
             btn.className = continuousScan ? 'btn btn-soft btn-sm' : 'btn btn-ghost btn-sm';
         }
-
         async function openScanner(target) {
-            scannerTarget = target;
-            torchOn = false;
-            lastScanCode = ''; lastScanTime = 0;
+            scannerTarget = target; torchOn = false; lastScanCode = ''; lastScanTime = 0;
             document.getElementById('torchBtn').style.display = 'none';
             document.getElementById('contScanBtn').style.display = target === 'pos' ? 'inline-flex' : 'none';
             document.getElementById('manualBarcodeInput').value = '';
@@ -2676,11 +2681,8 @@ Thank you for shopping!`;
                 const video = document.getElementById('scannerVideo');
                 video.srcObject = scannerStream;
                 await video.play();
-
                 const track = scannerStream.getVideoTracks()[0];
-                if (track && track.getCapabilities && track.getCapabilities().torch) {
-                    document.getElementById('torchBtn').style.display = 'inline-flex';
-                }
+                if (track && track.getCapabilities && track.getCapabilities().torch) document.getElementById('torchBtn').style.display = 'inline-flex';
 
                 if ('BarcodeDetector' in window) {
                     const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
@@ -2710,7 +2712,6 @@ Thank you for shopping!`;
                 document.getElementById('scannerStatus').innerText = lang === 'mm' ? 'ကင်မရာ မရပါ — အောက်တွင် Barcode ရိုက်ထည့်ပါ' : 'Camera unavailable — enter manually';
             }
         }
-
         async function toggleTorch() {
             if (!scannerStream) return;
             const track = scannerStream.getVideoTracks()[0];
@@ -2721,7 +2722,6 @@ Thank you for shopping!`;
                 document.getElementById('torchBtn').className = torchOn ? 'btn btn-soft btn-sm' : 'btn btn-ghost btn-sm';
             } catch (e) {}
         }
-
         function closeScanner() {
             scanLoopActive = false;
             if (scannerStream) { scannerStream.getTracks().forEach(tr => tr.stop()); scannerStream = null; }
@@ -2731,9 +2731,8 @@ Thank you for shopping!`;
             const val = document.getElementById('manualBarcodeInput').value.trim();
             if (val) handleScannedCode(val);
         }
-
         async function handleScannedCode(code) {
-            playBeep(1100, 0.09);
+            playBeep(1100, 0.08);
             if (scannerTarget === 'inv') {
                 closeScanner();
                 document.getElementById('pBarcode').value = code;
@@ -2760,16 +2759,22 @@ Thank you for shopping!`;
             }
         }
 
-        /* ==================== 10. INVENTORY & QUICK RESTOCK ==================== */
-        const debouncedRenderInventory = debounce(renderInventory, 100);
-        let quickRestockProdId = null;
-
+        /* ==================== 10. INVENTORY (CLEAN, NO STOCK UI) ==================== */
+        function onInvSearchInput() {
+            const v = document.getElementById('invSearch').value;
+            document.getElementById('invSearchClearBtn').classList.toggle('show', v.length > 0);
+            renderInventory();
+        }
+        function clearInvSearch() {
+            document.getElementById('invSearch').value = '';
+            document.getElementById('invSearchClearBtn').classList.remove('show');
+            renderInventory();
+        }
         function setInvFilter(f) {
             invFilter = f;
             document.querySelectorAll('#invFilterChips .chip').forEach(c => c.classList.toggle('active', c.getAttribute('data-invf') === f));
             renderInventory();
         }
-
         function openProductModal(id = null) {
             editingProductId = id;
             if (id) {
@@ -2779,7 +2784,6 @@ Thank you for shopping!`;
                 document.getElementById('pBarcode').value = p.barcode || '';
                 document.getElementById('pCost').value = p.cost;
                 document.getElementById('pPrice').value = p.price;
-                document.getElementById('pStock').value = p.stock ?? 0;
                 document.getElementById('pCat').value = p.category || 'ကုန်ခြောက်';
                 document.getElementById('invFormTitle').innerHTML = `✏️ ${t('editProdTitle')} ${esc(p.name)}`;
             } else {
@@ -2787,11 +2791,11 @@ Thank you for shopping!`;
                 document.getElementById('pBarcode').value = '';
                 document.getElementById('pCost').value = '';
                 document.getElementById('pPrice').value = '';
-                document.getElementById('pStock').value = '';
                 document.getElementById('pCat').value = 'ကုန်ခြောက်';
                 document.getElementById('invFormTitle').innerHTML = `➕ <span>${t('addProdTitle')}</span>`;
             }
             document.getElementById('productModal').classList.add('open');
+            setTimeout(() => document.getElementById('pName').focus(), 40);
         }
 
         function saveProduct() {
@@ -2799,8 +2803,6 @@ Thank you for shopping!`;
             const barcode = document.getElementById('pBarcode').value.trim();
             const cost = Math.max(0, Number(document.getElementById('pCost').value) || 0);
             const price = Math.max(0, Number(document.getElementById('pPrice').value) || 0);
-            const stockRaw = document.getElementById('pStock').value.trim();
-            const stock = stockRaw === '' ? 0 : Math.max(0, Number(stockRaw) || 0);
             const category = document.getElementById('pCat').value;
 
             if (!name || price <= 0) { showToast(lang === 'mm' ? "ပစ္စည်းအမည်နှင့် ရောင်းဈေး ထည့်ပါ" : "Enter name & price", 'warn'); return; }
@@ -2808,44 +2810,20 @@ Thank you for shopping!`;
             if (editingProductId) {
                 const p = products.find(x => x.id === editingProductId);
                 if (p) {
-                    p.name = name; p.barcode = barcode; p.cost = cost; p.price = price; p.stock = stock; p.category = category;
+                    // Silently preserve any existing p.stock property without displaying it
+                    p.name = name; p.barcode = barcode; p.cost = cost; p.price = price; p.category = category;
                     const inCart = cart.find(c => c.id === p.id);
                     if (inCart) { inCart.name = name; inCart.cost = cost; inCart.price = price; saveDraftCart(); renderCartItems(); updateCartTotals(); }
                 }
                 showToast(lang === 'mm' ? "ပစ္စည်း ပြင်ဆင်ပြီးပါပြီ" : "Product updated", 'success');
             } else {
-                products.unshift({ id: Date.now(), name, barcode, cost, price, stock, category });
+                products.unshift({ id: Date.now(), name, barcode, cost, price, category });
                 showToast(lang === 'mm' ? "ပစ္စည်းအသစ် သိမ်းပြီးပါပြီ" : "Product saved", 'success');
             }
             setStore('spe_products', products);
             closeModal('productModal');
-            renderProducts(); renderInventory(); updateNavBadges();
+            renderPosCategories(); renderQuickStrip(); renderProducts(); renderInventory();
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
-        }
-
-        function openQuickRestock(id) {
-            const p = products.find(x => x.id === id);
-            if (!p) return;
-            quickRestockProdId = id;
-            document.getElementById('qrProdName').innerText = p.name;
-            document.getElementById('qrCurStock').innerText = typeof p.stock === 'number' ? p.stock : 0;
-            document.getElementById('qrCustomInput').value = '';
-            document.getElementById('quickRestockModal').classList.add('open');
-        }
-        function applyQuickRestock(delta) {
-            const p = products.find(x => x.id === quickRestockProdId);
-            if (!p) return;
-            p.stock = Math.max(0, (typeof p.stock === 'number' && !isNaN(p.stock) ? p.stock : 0) + delta);
-            setStore('spe_products', products);
-            closeModal('quickRestockModal');
-            renderProducts(); renderInventory(); updateNavBadges();
-            showToast(`${p.name}: +${delta} (Stock: ${p.stock})`, 'success');
-            if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
-        }
-        function applyCustomRestock() {
-            const n = parseInt(document.getElementById('qrCustomInput').value, 10);
-            if (isNaN(n) || n <= 0) { showToast(lang === 'mm' ? "အရေအတွက် မှန်ကန်စွာ ထည့်ပါ" : "Invalid quantity", 'warn'); return; }
-            applyQuickRestock(n);
         }
 
         async function deleteProduct(id) {
@@ -2861,25 +2839,19 @@ Thank you for shopping!`;
             cart = cart.filter(c => c.id !== id);
             saveDraftCart();
             setStore('spe_products', products);
-            renderProducts(); renderInventory(); renderCartItems(); updateCartTotals(); updateNavBadges();
+            renderPosCategories(); renderQuickStrip(); renderProducts(); renderInventory(); renderCartItems(); updateCartTotals();
             showToast(lang === 'mm' ? "ပစ္စည်း ဖျက်ပြီးပါပြီ" : "Product deleted", 'success');
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
         }
 
         function renderInventory() {
-            const q = document.getElementById('invSearch').value.toLowerCase().trim();
+            const q = document.getElementById('invSearch').value.trim();
             const list = document.getElementById('invList');
-            const lowItems = products.filter(p => typeof p.stock === 'number' && p.stock <= 5);
-            const totalCostVal = products.reduce((s, p) => s + (Number(p.cost || 0) * Math.max(0, Number(p.stock || 0))), 0);
-
             document.getElementById('invCount').innerText = products.length;
-            document.getElementById('lowStockCountText').innerText = lowItems.length;
-            document.getElementById('invCostVal').innerText = totalCostVal.toLocaleString() + ' Ks';
 
             const filtered = products.filter(p => {
-                const matchText = !q || p.name.toLowerCase().includes(q) || (p.barcode && p.barcode.toLowerCase().includes(q));
-                const matchF = invFilter === 'ALL' ? true : invFilter === 'LOW' ? (typeof p.stock === 'number' && p.stock <= 5) : (p.category || 'ကုန်ခြောက်') === invFilter;
-                return matchText && matchF;
+                const matchF = invFilter === 'ALL' || (p.category || 'ကုန်ခြောက်') === invFilter;
+                return matchF && matchesTokens(p, q);
             });
 
             if (filtered.length === 0) {
@@ -2889,8 +2861,6 @@ Thank you for shopping!`;
 
             list.innerHTML = filtered.map(p => {
                 const profit = Number(p.price) - Number(p.cost || 0);
-                const isTracked = typeof p.stock === 'number' && !isNaN(p.stock);
-                const low = isTracked && p.stock <= 5;
                 return `
                     <div class="row-card">
                         <div style="min-width: 0;">
@@ -2899,13 +2869,11 @@ Thank you for shopping!`;
                                 Cost: ${Number(p.cost || 0).toLocaleString()} • Price: <strong style="color: var(--accent-light);">${Number(p.price).toLocaleString()}</strong> • <span style="color: var(--cyan);">+${profit.toLocaleString()}</span>
                             </div>
                             <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px;">
-                                <span class="pill-badge ${low ? 'low' : 'emerald'}">Stock: ${isTracked ? p.stock : '∞'}</span>
                                 <span class="pill-badge">${esc(getCatLabel(p.category))}</span>
                                 ${p.barcode ? `<span class="pill-badge">🏷️ ${esc(p.barcode)}</span>` : ''}
                             </div>
                         </div>
                         <div style="display: flex; gap: 5px; flex-shrink: 0;">
-                            <button class="tool-pill accent" onclick="openQuickRestock(${p.id})" title="Quick Restock">+ Stock</button>
                             <button class="tool-pill" onclick="openProductModal(${p.id})">✏️</button>
                             <button class="tool-pill" style="color: var(--danger);" onclick="deleteProduct(${p.id})">🗑️</button>
                         </div>
@@ -2914,25 +2882,17 @@ Thank you for shopping!`;
             }).join('');
         }
 
-        let lastRestockText = '';
-        function openRestockModal() {
-            const lowItems = products.filter(p => typeof p.stock === 'number' && p.stock <= 5);
-            if (lowItems.length === 0) {
-                lastRestockText = lang === 'mm' ? "✅ လက်ရှိတွင် ပြတ်လပ်ခါနီး ပစ္စည်းမရှိပါ။" : "✅ All items are well-stocked.";
-            } else {
-                const rows = lowItems.map((p, i) => `${i + 1}. ${p.name} (Stock: ${p.stock} | Cost: ${Number(p.cost || 0).toLocaleString()} Ks)`);
-                lastRestockText = `SHWE PHYO EAIN — RESTOCK LIST (${getLocalISODate()})\n------------------------\n${rows.join('\n')}`;
-            }
-            document.getElementById('restockContent').innerText = lastRestockText;
-            document.getElementById('restockModal').classList.add('open');
-        }
-        async function copyRestockList() {
-            const ok = await copyText(lastRestockText);
-            showToast(ok ? (lang === 'mm' ? "အဝယ်စာရင်း Copy ကူးပြီးပါပြီ" : "Copied!") : "Copy failed", ok ? 'success' : 'error');
-        }
-
         /* ==================== 11. CREDIT BOOK ==================== */
-        const debouncedRenderCredits = debounce(renderCredits, 100);
+        function onCreditSearchInput() {
+            const v = document.getElementById('creditSearch').value;
+            document.getElementById('creditSearchClearBtn').classList.toggle('show', v.length > 0);
+            renderCredits();
+        }
+        function clearCreditSearch() {
+            document.getElementById('creditSearch').value = '';
+            document.getElementById('creditSearchClearBtn').classList.remove('show');
+            renderCredits();
+        }
         function setCreditFilter(mode, btn) {
             creditFilter = mode;
             document.querySelectorAll('#creditFilterChips .chip').forEach(c => c.classList.remove('active'));
@@ -2959,11 +2919,10 @@ Thank you for shopping!`;
             });
             setStore('spe_credits', credits);
             closeModal('addCreditModal');
-            renderCredits(); updateNavBadges();
+            renderCredits(); updateCreditBadge();
             showToast(lang === 'mm' ? "အကြွေးစာရင်း သွင်းပြီးပါပြီ" : "Credit saved", 'success');
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
         }
-
         async function repayCredit(id) {
             const c = credits.find(x => x.id === id);
             if (!c) return;
@@ -2980,11 +2939,10 @@ Thank you for shopping!`;
             c.paid = (c.paid || 0) + payAmt;
             if (c.paid >= c.amount) c.settled = true;
             setStore('spe_credits', credits);
-            renderCredits(); updateNavBadges();
+            renderCredits(); updateCreditBadge();
             showToast(lang === 'mm' ? "အကြွေးဆပ်ငွေ မှတ်ပြီးပါပြီ" : "Repayment recorded", 'success');
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
         }
-
         async function deleteCredit(id) {
             const res = await openConfirmModal({
                 title: lang === 'mm' ? 'အကြွေးမှတ်တမ်းဖျက်မည်' : 'Delete Credit',
@@ -2994,10 +2952,9 @@ Thank you for shopping!`;
             if (!res || !res.confirmed) return;
             credits = credits.filter(x => x.id !== id);
             setStore('spe_credits', credits);
-            renderCredits(); updateNavBadges();
+            renderCredits(); updateCreditBadge();
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
         }
-
         function renderCredits() {
             const q = document.getElementById('creditSearch').value.toLowerCase().trim();
             const activeCredits = credits.filter(c => !c.settled && (c.amount - (c.paid || 0)) > 0);
@@ -3017,7 +2974,6 @@ Thank you for shopping!`;
                 box.innerHTML = `<div class="card" style="text-align: center; color: var(--text-muted); font-size: 12.5px; padding: 20px;">${t('noCreditFound')}</div>`;
                 return;
             }
-
             box.innerHTML = filtered.map(c => {
                 const rem = Math.max(0, c.amount - (c.paid || 0));
                 const done = c.settled || rem === 0;
@@ -3036,19 +2992,17 @@ Thank you for shopping!`;
                                 <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
                             </div>
                         </div>
-                        <div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-end;">
-                            <div style="display: flex; gap: 5px;">
-                                ${c.phone ? `<a class="tool-pill" href="tel:${esc(c.phone)}" style="text-decoration:none;">📞</a>` : ''}
-                                ${!done ? `<button class="btn btn-soft btn-sm" onclick="repayCredit(${c.id})">${t('repayBtn')}</button>` : ''}
-                                <button class="tool-pill" style="color: var(--danger);" onclick="deleteCredit(${c.id})">🗑️</button>
-                            </div>
+                        <div style="display: flex; gap: 5px; flex-shrink: 0;">
+                            ${c.phone ? `<a class="tool-pill" href="tel:${esc(c.phone)}" style="text-decoration:none;">📞</a>` : ''}
+                            ${!done ? `<button class="btn btn-soft btn-sm" onclick="repayCredit(${c.id})">${t('repayBtn')}</button>` : ''}
+                            <button class="tool-pill" style="color: var(--danger);" onclick="deleteCredit(${c.id})">🗑️</button>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        /* ==================== 12. ANALYTICS, 7-DAY TREND & PAGINATION ==================== */
+        /* ==================== 12. ANALYTICS, CHART & SALES HISTORY ==================== */
         function setAnalyticsPeriod(p, btn) {
             analyticsPeriod = p; salesPageLimit = 25;
             document.querySelectorAll('#analyticsPeriodChips .chip').forEach(c => c.classList.remove('active'));
@@ -3105,7 +3059,6 @@ Thank you for shopping!`;
             ctx.quadraticCurveTo(x, y + h, x, y + h - rad); ctx.lineTo(x, y + rad);
             ctx.quadraticCurveTo(x, y, x + rad, y); ctx.closePath(); ctx.fill();
         }
-
         function loadMoreSales() { salesPageLimit += 25; renderSalesHistory(); }
 
         function renderSalesAnalytics() {
@@ -3120,16 +3073,6 @@ Thank you for shopping!`;
             document.getElementById('eodRev').innerText = `${todayRev.toLocaleString()} Ks`;
             document.getElementById('eodProfit').innerText = `${todayProfit.toLocaleString()} Ks`;
             document.getElementById('eodCredit').innerText = `${todayCredit.toLocaleString()} Ks`;
-
-            // Payment Breakdown pills for today
-            const pmTotals = { cash: 0, kpay: 0, wave: 0, credit: 0 };
-            todaySales.forEach(s => { const m = (s.payMethod || s.payMode || 'cash').toLowerCase(); pmTotals[m] = (pmTotals[m] || 0) + Number(s.total || 0); });
-            document.getElementById('eodPayBreakdown').innerHTML = `
-                <span class="pill-badge emerald num">💵 Cash: ${pmTotals.cash.toLocaleString()}</span>
-                <span class="pill-badge violet num">💙 KPay: ${pmTotals.kpay.toLocaleString()}</span>
-                <span class="pill-badge cyan num">💛 Wave: ${pmTotals.wave.toLocaleString()}</span>
-                <span class="pill-badge amber num">📒 Credit: ${pmTotals.credit.toLocaleString()}</span>
-            `;
 
             const pSales = filterByPeriod(sales);
             const pExp = filterByPeriod(expenses);
@@ -3215,7 +3158,7 @@ Thank you for shopping!`;
                 `).join('');
             }
 
-            // Top 5 Best Sellers with horizontal percentage bars
+            // Top 5 Best Sellers
             const tally = {};
             pSales.forEach(s => (s.items || []).forEach(it => {
                 if (!tally[it.name]) tally[it.name] = { qty: 0, rev: 0 };
@@ -3253,12 +3196,11 @@ Thank you for shopping!`;
                 return;
             }
             hist.innerHTML = pSales.slice(0, salesPageLimit).map(s => {
-                const pm = s.payMethod || s.payMode || 'cash';
-                const badgeCls = pm === 'credit' ? 'amber' : pm === 'kpay' ? 'violet' : pm === 'wave' ? 'cyan' : 'emerald';
+                const isCredit = String(s.payMode || s.payMethod || '').toLowerCase() === 'credit';
                 return `
                     <div class="row-card">
                         <div>
-                            <div style="font-weight: 800; font-size: 13px;">${esc(s.receiptNo)} • <span class="num" style="color: var(--accent-light);">${Number(s.total).toLocaleString()} Ks</span> <span class="pill-badge ${badgeCls}">${formatPayLabel(pm)}</span></div>
+                            <div style="font-weight: 800; font-size: 13px;">${esc(s.receiptNo)} • <span class="num" style="color: var(--accent-light);">${Number(s.total).toLocaleString()} Ks</span> <span class="pill-badge ${isCredit ? 'amber' : 'emerald'}">${formatPayLabel(isCredit ? 'credit' : 'cash')}</span></div>
                             <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${esc(s.date)} • ${(s.items || []).length} items</div>
                             <div class="num sensitive" style="font-size: 11px; color: var(--cyan);">Profit: +${Number(s.profit || 0).toLocaleString()} Ks</div>
                         </div>
@@ -3275,12 +3217,12 @@ Thank you for shopping!`;
         function reopenSaleReceipt(id) {
             const s = sales.find(x => x.id === id);
             if (!s) return;
-            const pm = s.payMethod || s.payMode || 'cash';
+            const isCredit = String(s.payMode || s.payMethod || '').toLowerCase() === 'credit';
             lastReceiptObj = {
-                receiptNo: s.receiptNo, dateStr: s.date, mode: pm,
-                customer: pm === 'credit' ? s.customer : '',
+                receiptNo: s.receiptNo, dateStr: s.date, mode: isCredit ? 'credit' : 'cash',
+                customer: isCredit ? s.customer : '',
                 items: s.items || [], subtotal: s.subtotal ?? s.total, discount: s.discount || 0,
-                total: s.total, paid: s.paid ?? (pm === 'credit' ? 0 : s.total), change: s.change ?? 0
+                total: s.total, paid: s.paid ?? (isCredit ? 0 : s.total), change: s.change ?? 0
             };
             showReceiptModal(lastReceiptObj);
         }
@@ -3303,27 +3245,18 @@ Thank you for shopping!`;
             const res = await openConfirmModal({
                 title: lang === 'mm' ? 'အရောင်းမှတ်တမ်း ဖျက်မည်' : 'Delete Sale',
                 msg: `${s.receiptNo} (${Number(s.total).toLocaleString()} Ks)`,
-                checkboxLabel: lang === 'mm' ? 'ရောင်းထားသော ပစ္စည်းလက်ကျန် (Stock) ပြန်ထည့်မည်' : 'Restore items back to inventory stock?',
                 danger: true
             });
             if (!res || !res.confirmed) return;
-            if (res.checked && Array.isArray(s.items)) {
-                s.items.forEach(item => {
-                    const p = products.find(x => x.id === item.id);
-                    if (p && typeof p.stock === 'number' && !isNaN(p.stock)) p.stock += Number(item.qty || 0);
-                });
-                setStore('spe_products', products);
-            }
             sales = sales.filter(x => x.id !== id);
             setStore('spe_sales', sales);
-            renderProducts(); renderInventory(); renderSalesAnalytics(); updateNavBadges();
+            renderQuickStrip(); renderSalesAnalytics();
             showToast(lang === 'mm' ? "အရောင်းမှတ်တမ်း ဖျက်ပြီးပါပြီ" : "Sale deleted", 'success');
             if (autoSync && cloudBin && cloudKey) uploadToCloud(true);
         }
 
-        /* ==================== 13. CLOUD SYNC WITH PENDING QUEUE ==================== */
+        /* ==================== 13. CLOUD SYNC ==================== */
         let isSyncBusy = false;
-
         function setPendingSync(flag) {
             pendingCloudUpload = flag;
             localStorage.setItem('spe_pending_sync', String(flag));
@@ -3359,11 +3292,9 @@ Thank you for shopping!`;
             const txt = document.getElementById('headerSyncText');
             dot.className = 'sync-dot';
             if (pendingCloudUpload && cloudBin && cloudKey) {
-                dot.classList.add('pending');
-                txt.innerText = lang === 'mm' ? 'Pending Upload' : 'Pending Sync';
+                dot.classList.add('pending'); txt.innerText = lang === 'mm' ? 'Pending Upload' : 'Pending Sync';
             } else if (cloudBin && cloudKey) {
-                dot.classList.add(livePoll ? 'live' : 'connected');
-                txt.innerText = livePoll ? 'Cloud Live-Sync' : 'Cloud Connected';
+                dot.classList.add(livePoll ? 'live' : 'connected'); txt.innerText = livePoll ? 'Cloud Live-Sync' : 'Cloud Connected';
             } else {
                 txt.innerText = 'Local Mode';
             }
@@ -3388,10 +3319,9 @@ Thank you for shopping!`;
                 if (!silent) showToast(lang === 'mm' ? "Cloud ပေါ်သို့ တင်ပြီးပါပြီ" : "Uploaded to Cloud!", 'success');
             } catch (e) {
                 setPendingSync(true);
-                if (!silent) showToast(lang === 'mm' ? "Upload မအောင်မြင်ပါ" : "Upload failed — queued for retry", 'error');
+                if (!silent) showToast(lang === 'mm' ? "Upload မအောင်မြင်ပါ" : "Upload failed — queued", 'error');
             } finally {
-                isSyncBusy = false;
-                updateSettingsUI();
+                isSyncBusy = false; updateSettingsUI();
             }
         }
 
@@ -3412,24 +3342,22 @@ Thank you for shopping!`;
                     if (Array.isArray(data.record.credits)) { credits = data.record.credits; setStore('spe_credits', credits); }
                     if (Array.isArray(data.record.expenses)) { expenses = data.record.expenses; setStore('spe_expenses', expenses); }
                     if (remoteStamp) { lastRemoteUpdated = remoteStamp; localStorage.setItem('spe_lastRemote', remoteStamp); }
-                    renderProducts(); renderInventory(); renderCredits(); updateNavBadges();
+                    renderPosCategories(); renderQuickStrip(); renderProducts(); renderInventory(); renderCredits(); updateCreditBadge();
                     if (activePage === 'sales') renderSalesAnalytics();
                     if (!silent) showToast(lang === 'mm' ? "Cloud မှ နောက်ဆုံးစာရင်း ရယူပြီးပါပြီ" : "Synced latest data!", 'success');
                 }
             } catch (e) {
                 if (!silent) showToast(lang === 'mm' ? "Download မအောင်မြင်ပါ" : "Download failed", 'error');
             } finally {
-                isSyncBusy = false;
-                updateSettingsUI();
+                isSyncBusy = false; updateSettingsUI();
             }
         }
-
         window.addEventListener('online', () => { if (pendingCloudUpload && cloudBin && cloudKey) uploadToCloud(true); });
         setInterval(() => {
             if (livePoll && cloudBin && cloudKey && document.visibilityState === 'visible') downloadFromCloud(true);
         }, 15000);
 
-        /* ==================== 14. SAFE CALCULATOR + SEND TO PAID ==================== */
+        /* ==================== 14. SAFE CALCULATOR ==================== */
         let calcStr = '';
         function openCalc() { document.getElementById('calcModal').classList.add('open'); }
         function safeCalcEval(expr) {
@@ -3492,11 +3420,11 @@ Thank you for shopping!`;
             const date = getLocalISODate();
             if (type === 'sales') {
                 const head = ['ReceiptNo', 'Date', 'Payment', 'Customer', 'Items', 'Subtotal', 'Discount', 'Total', 'Paid', 'Change', 'Profit'];
-                const rows = sales.map(s => [s.receiptNo, s.date, formatPayLabel(s.payMethod || s.payMode), s.customer, (s.items || []).map(i => `${i.name} x${i.qty}`).join('; '), s.subtotal ?? s.total, s.discount || 0, s.total, s.paid ?? s.total, s.change ?? 0, s.profit || 0].map(csvEsc).join(','));
+                const rows = sales.map(s => [s.receiptNo, s.date, formatPayLabel(s.payMode || s.payMethod), s.customer, (s.items || []).map(i => `${i.name} x${i.qty}`).join('; '), s.subtotal ?? s.total, s.discount || 0, s.total, s.paid ?? s.total, s.change ?? 0, s.profit || 0].map(csvEsc).join(','));
                 triggerDownload('\uFEFF' + [head.join(','), ...rows].join('\n'), `SPE_Sales_${date}.csv`, 'text/csv;charset=utf-8;');
             } else if (type === 'inventory') {
-                const head = ['Name', 'Barcode', 'Category', 'Cost', 'Price', 'Profit', 'Stock'];
-                const rows = products.map(p => [p.name, p.barcode || '', p.category || '', p.cost || 0, p.price || 0, (Number(p.price || 0) - Number(p.cost || 0)), p.stock ?? 0].map(csvEsc).join(','));
+                const head = ['Name', 'Barcode', 'Category', 'Cost', 'Price', 'Profit'];
+                const rows = products.map(p => [p.name, p.barcode || '', p.category || '', p.cost || 0, p.price || 0, (Number(p.price || 0) - Number(p.cost || 0))].map(csvEsc).join(','));
                 triggerDownload('\uFEFF' + [head.join(','), ...rows].join('\n'), `SPE_Inventory_${date}.csv`, 'text/csv;charset=utf-8;');
             } else {
                 const head = ['Customer', 'Phone', 'Date', 'Note', 'Amount', 'Paid', 'Balance', 'Status'];
@@ -3522,7 +3450,7 @@ Thank you for shopping!`;
                     if (Array.isArray(d.credits)) credits = d.credits;
                     if (Array.isArray(d.expenses)) expenses = d.expenses;
                     setStore('spe_products', products); setStore('spe_sales', sales); setStore('spe_credits', credits); setStore('spe_expenses', expenses);
-                    renderProducts(); renderInventory(); renderCredits(); updateNavBadges();
+                    renderPosCategories(); renderQuickStrip(); renderProducts(); renderInventory(); renderCredits(); updateCreditBadge();
                     if (activePage === 'sales') renderSalesAnalytics();
                     showToast(lang === 'mm' ? "Backup ပြန်သွင်းပြီးပါပြီ" : "Backup restored!", 'success');
                 } catch (err) { showToast(lang === 'mm' ? "ဖိုင်မှားယွင်းနေပါသည်" : "Invalid backup file", 'error'); }
@@ -3539,20 +3467,21 @@ Thank you for shopping!`;
             if (!res || !res.confirmed) return;
             products = []; sales = []; credits = []; expenses = []; cart = []; heldBills = [];
             setStore('spe_products', products); setStore('spe_sales', sales); setStore('spe_credits', credits); setStore('spe_expenses', expenses);
-            setStore('spe_draft_cart', { cart: [], discount: '', payMethod: 'cash' }); setStore('spe_held_bills', heldBills);
-            renderProducts(); renderInventory(); renderCredits(); renderCartItems(); updateCartTotals(); updateNavBadges();
+            setStore('spe_cart_draft', { cart: [], discount: '' }); setStore('spe_held_bills', heldBills);
+            renderPosCategories(); renderQuickStrip(); renderProducts(); renderInventory(); renderCredits(); renderCartItems(); updateCartTotals(); updateCreditBadge();
             if (activePage === 'sales') renderSalesAnalytics();
             showToast(lang === 'mm' ? "စာရင်းအားလုံး ရှင်းလင်းပြီးပါပြီ" : "All data reset", 'success');
         }
 
         window.addEventListener('resize', debounce(() => { if (activePage === 'sales') renderSalesAnalytics(); }, 150));
 
-        /* ==================== 16. BOOT ==================== */
+        /* ==================== 16. INSTANT BOOT ==================== */
+        document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇';
         if (draftDiscount) document.getElementById('cartDiscount').value = draftDiscount;
         applyTheme();
-        setPayMethod(selectedPayMethod);
         applyLang();
-        updateNavBadges();
+        updateCreditBadge();
+        if (lockOnStart) lockStoreNow();
     </script>
 </body>
 </html>
